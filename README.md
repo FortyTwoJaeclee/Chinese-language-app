@@ -10,4 +10,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory pwa
 
 - 코드와 데이터의 위치, 빌드 및 배포 절차는 [개발 안내서](docs/DEVELOPMENT.md)에 정리했습니다.
 - 한국어 뜻풀이와 간체·번체 예문 작성 기준은 [현지화 가이드](docs/LOCALIZATION_GUIDE.md)에서 확인합니다.
-- 앱에 포함된 원천 자료와 고지문은 [데이터 출처](pwa/notices/index.html)에서 확인합니다.
+
+## 라이선스
+
+프로젝트에서 작성한 앱과 빌드 도구의 소스 코드에는 [MIT 라이선스](LICENSE)가 적용됩니다. 사전·획순·음원은 출처별 이용 조건을 따릅니다.
+
+Yue Tan의 원본 녹음과 일치하는 MP3 6,933개에는 CC BY-SA 3.0 미국판이 적용됩니다. 해당 파일 목록, 저작자 표시, 가공·합성 음원의 출처는 [음원 고지](pwa/notices/index.html#audio)에서 확인할 수 있습니다.
