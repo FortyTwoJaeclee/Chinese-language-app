@@ -2,1152 +2,150 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1E293B" />
+  <meta name="color-scheme" content="dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="HSK 3.0 (2025) 한자 9,574자·어휘 10,940개 쓰기·발음 학습 PWA" />
   <title>HSK 3.0 간체자 쓰기 스튜디오</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <style>
-    :root {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --surface-2: #273449;
-      --border: #334155;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --accent: #38BDF8;
-      --danger: #F87171;
-      --ok: #34D399;
-      --warn: #FBBF24;
-      --paper: #FFFDF7;
-      --grid-main: #EFA5A5;
-      --grid-sub: #F6D8D8;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      height: 100%;
-      overflow-x: hidden;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 15px;
-    }
-    .brand img { width: 28px; height: 28px; border-radius: 6px; }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .pill.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.4); }
-    .header-actions {
-      margin-left: auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    button, .file-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
-    }
-    button:active, .file-btn:active { transform: scale(0.97); }
-    button.primary { background: #0284C7; border-color: #38BDF8; color: #FFF; }
-    button.active { background: #1D4ED8; border-color: #60A5FA; color: #FFF; }
-    button.install-btn { background: #059669; border-color: #34D399; color: #FFF; display: none; }
-    button.install-btn.visible { display: inline-flex; }
-    input[type="file"] { display: none; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 14px;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 14px;
-      min-height: calc(100vh - 58px);
-    }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { order: 2; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: calc(100vh - 86px);
-    }
-    @media (max-width: 900px) {
-      .sidebar { max-height: 360px; }
-    }
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 12px;
-      flex: 1;
-    }
-    .progress-bar {
-      height: 7px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38BDF8, #34D399);
-      transition: width 0.25s ease;
-    }
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .char-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
-      gap: 6px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-    .char-tile {
-      position: relative;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 4px 6px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .char-tile.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
-    .char-tile.done::after {
-      content: "✓";
-      position: absolute;
-      top: 2px;
-      right: 5px;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--ok);
-    }
-    .char-tile .g { font-size: 24px; line-height: 1.1; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
-    .char-tile .p { font-size: 10px; color: var(--muted); margin-top: 2px; }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(290px, 440px) 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 1120px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-    .board-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-    }
-    .canvas-stage {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      aspect-ratio: 1 / 1;
-      background: var(--paper);
-      border: 2.5px solid #DC2626;
-      border-radius: 12px;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    .canvas-stage svg, .canvas-stage canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .canvas-stage canvas { cursor: crosshair; }
-
-    .feedback-bar {
-      width: 100%;
-      max-width: 430px;
-      min-height: 36px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .feedback-bar.ok { border-color: var(--ok); color: var(--ok); }
-    .feedback-bar.err { border-color: var(--danger); color: var(--danger); }
-
-    .controls {
-      width: 100%;
-      max-width: 430px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-    }
-
-    .info-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .hero-head {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .hero-char {
-      font-size: 52px;
-      line-height: 1;
-      font-family: "Noto Sans SC", "PingFang SC", sans-serif;
-    }
-    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .b-lvl { background: #1E40AF; color: #DBEAFE; }
-    .b-hw { background: #065F46; color: #D1FAE5; }
-    .b-poly { background: #92400E; color: #FEF3C7; }
-    .b-1n { background: #991B1B; color: #FEE2E2; }
-    .b-div { background: #5B21B6; color: #EDE9FE; }
-
-    .card-section {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .sec-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-    .reading-item { margin-bottom: 6px; }
-    .reading-item:last-child { margin-bottom: 0; }
-    .py { font-size: 17px; font-weight: 800; color: var(--accent); margin-right: 6px; }
-    .ko-mean { font-size: 14px; font-weight: 600; }
-    .note { font-size: 12px; color: var(--warn); margin-top: 3px; }
-    .trad-item {
-      padding: 6px 8px;
-      background: rgba(15, 23, 42, 0.55);
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-    .trad-item:last-child { margin-bottom: 0; }
-    .trad-glyph { font-size: 20px; font-weight: 700; margin-right: 6px; font-family: "Noto Sans TC", "Noto Sans SC", serif; }
-    .ex-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px;
-      padding: 4px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
-      font-size: 13.5px;
-    }
-    .ex-row:last-child { border-bottom: none; }
-    .ex-w { font-size: 16px; font-weight: 700; font-family: "Noto Sans SC", sans-serif; }
-    .ex-p { color: var(--accent); font-size: 12.5px; }
-    .ex-m { color: #E2E8F0; }
-
-    .step-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .step-mini {
-      width: 44px;
-      height: 44px;
-      background: var(--paper);
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      position: relative;
-      cursor: pointer;
-    }
-    .step-mini.active { border-color: #DC2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35); }
-    .step-mini span {
-      position: absolute;
-      top: 1px;
-      left: 3px;
-      font-size: 9px;
-      font-weight: 800;
-      color: #64748B;
-    }
-    .step-mini svg { width: 100%; height: 100%; display: block; }
-  </style>
+  <link rel="stylesheet" href="./css/app.css" />
 </head>
 <body>
-  <header>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="app-header">
     <div class="brand">
-      <img src="./icon-192.png" alt="아이콘" />
+      <img src="./icon-192.png" alt="" width="28" height="28" />
       <span>HSK 3.0 간체자 쓰기</span>
     </div>
     <span id="pwaStatus" class="pill">오프라인 확인 중...</span>
     <span id="datasetMeta" class="pill">데이터 로딩 중...</span>
+
+    <form id="searchForm" class="search" role="search" autocomplete="off">
+      <label for="globalSearch" class="sr-only">한자·어휘 통합 검색</label>
+      <input id="globalSearch" type="search" placeholder="검색: 爱 · ai · 사랑" spellcheck="false" enterkeyhint="search" aria-controls="searchPanel" aria-expanded="false" />
+    </form>
+
     <div class="header-actions">
-      <button id="btnInstall" class="install-btn" type="button">⬇ 앱 설치</button>
-      <button id="btnSpen" type="button" title="S펜 입력만 허용(손바닥 터치 무시)">✒ S펜 전용: OFF</button>
-      <label class="file-btn" title="전체 빌드된 master_hsk30_2025.json 불러오기">
-        📂 JSON 불러오기
-        <input id="jsonFileInput" type="file" accept=".json,application/json" />
-      </label>
+      <button id="btnInstall" class="install-btn" type="button" hidden>⬇ 앱 설치</button>
+      <button id="btnSpen" type="button" title="S펜 입력만 허용(손바닥 터치 무시)" aria-pressed="false">✒ S펜 전용: OFF</button>
+      <details id="moreMenu" class="more-menu">
+        <summary>더보기 ▸</summary>
+        <div class="more-pop">
+          <label class="file-btn" title="검증을 통과한 한자 JSON만 메모리에 불러옵니다">
+            📂 JSON 불러오기
+            <input id="jsonFileInput" type="file" accept=".json,application/json" />
+          </label>
+        </div>
+      </details>
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="panel sidebar">
-      <div class="filters">
-        <select id="levelFilter" aria-label="급수 필터">
-          <option value="all">전체 급수</option>
-        </select>
-        <select id="modeFilter" aria-label="유형 필터">
-          <option value="all">전체 한자</option>
-          <option value="handwritten">필기 지정만</option>
-          <option value="special">주의(1:N·다음자·의미차이)</option>
-          <option value="todo">미완료만</option>
-        </select>
-      </div>
-      <div class="progress-meta">
-        <span>학습 완료</span>
-        <span id="progressText">0 / 0</span>
-      </div>
-      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-      <div id="charGrid" class="char-grid"></div>
-    </aside>
+  <nav id="tablist" class="tabbar" role="tablist" aria-label="학습 범주">
+    <button id="tab-hsk" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-hanzi">HSK 한자 (1~9급)</button>
+    <button id="tab-ext" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-hanzi" tabindex="-1">확장 간체자</button>
+    <button id="tab-trad" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-hanzi" tabindex="-1">번체 전용</button>
+    <button id="tab-words" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-words" tabindex="-1">HSK 공식 어휘</button>
+  </nav>
 
-    <section class="panel workspace">
-      <div class="board-wrap">
-        <div id="canvasStage" class="canvas-stage">
-          <svg id="guideSvg" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
-          <canvas id="drawCanvas" width="1024" height="1024"></canvas>
+  <div id="searchPanel" class="search-panel" role="region" aria-label="검색 결과" aria-live="polite" hidden></div>
+
+  <div id="backChip" class="back-chip" hidden>
+    <button id="btnBack" type="button">← 어휘로 돌아가기</button>
+  </div>
+
+  <p id="bootMsg" class="boot-msg" role="status"></p>
+
+  <main id="main">
+    <section id="panel-hanzi" class="layout" role="tabpanel" aria-labelledby="tab-hsk">
+      <aside class="panel sidebar" aria-label="한자 목록">
+        <div class="filters">
+          <label class="sr-only" for="chunkSelect">데이터 묶음</label>
+          <select id="chunkSelect"></select>
+          <label class="sr-only" for="modeFilter">유형 필터</label>
+          <select id="modeFilter">
+            <option value="all">전체 한자</option>
+            <option value="handwritten">필기 지정만</option>
+            <option value="special">주의(1:N·다음자·의미차이)</option>
+            <option value="todo">미완료만</option>
+          </select>
         </div>
-
-        <div id="feedbackBar" class="feedback-bar">
-          <span id="feedbackMsg">1획부터 순서대로 따라 써 보세요.</span>
-          <span id="strokeCounter">0 / 0획</span>
+        <label class="sr-only" for="listFilter">목록 안에서 찾기</label>
+        <input id="listFilter" class="list-filter" type="search" placeholder="목록 필터: 글자 · 병음 · 뜻" spellcheck="false" />
+        <div class="progress-meta">
+          <span>학습 완료</span>
+          <span id="progressText">0 / 0</span>
         </div>
+        <progress id="progressBar" class="progress" max="1" value="0" aria-label="학습 진도"></progress>
+        <div id="charGrid" class="char-grid"></div>
+      </aside>
 
-        <div class="controls">
-          <button id="btnPrev" type="button">◀ 이전</button>
-          <button id="btnAnimate" class="primary" type="button">▶ 필순 보기</button>
-          <button id="btnGuide" class="active" type="button">가이드: ON</button>
-          <button id="btnHint" type="button">💡 다음 획 힌트</button>
-          <button id="btnReset" type="button">↺ 다시 쓰기</button>
-          <button id="btnSpeak" type="button">🔊 발음</button>
-          <button id="btnNext" type="button">다음 ▶</button>
-        </div>
-      </div>
+      <section class="panel workspace" aria-label="쓰기 연습">
+        <div class="board-wrap">
+          <div id="canvasStage" class="canvas-stage" tabindex="0" aria-label="한자 쓰기 판 (←/→ 키로 이전·다음 한자)">
+            <svg id="guideSvg" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"></svg>
+            <canvas id="drawCanvas" width="1024" height="1024" role="img" aria-label="한자 쓰기 판"></canvas>
+          </div>
 
-      <div class="info-col">
-        <div class="hero-head">
-          <div id="heroChar" class="hero-char">-</div>
-          <div>
-            <div id="heroBadges" class="badges"></div>
-            <div id="heroSub" style="font-size:12.5px; color:var(--muted); margin-top:6px;"></div>
+          <div id="feedbackBar" class="feedback-bar" aria-live="polite">
+            <span id="feedbackMsg">1획부터 순서대로 따라 써 보세요.</span>
+            <span id="strokeCounter">0 / 0획</span>
+          </div>
+
+          <div class="controls">
+            <button id="btnPrev" type="button">◀ 이전</button>
+            <button id="btnAnimate" class="primary" type="button" aria-pressed="false">▶ 필순 보기</button>
+            <button id="btnGuide" class="active" type="button" aria-pressed="true">가이드: ON</button>
+            <button id="btnHint" type="button">💡 다음 획 힌트</button>
+            <button id="btnReset" type="button">↺ 다시 쓰기</button>
+            <button id="btnSpeak" type="button">🔊 발음</button>
+            <button id="btnNext" type="button">다음 ▶</button>
           </div>
         </div>
 
-        <div class="card-section">
-          <div class="sec-title">현대 중국어 병음 · 뜻</div>
-          <div id="readingsBox"></div>
+        <div class="info-col">
+          <div class="hero-head">
+            <div id="heroChar" class="hero-char" lang="zh-Hans">-</div>
+            <div>
+              <div id="heroBadges" class="badges"></div>
+              <div id="heroSub" class="hero-sub"></div>
+            </div>
+          </div>
+          <div id="infoSections" class="info-sections"></div>
+          <div class="card-section">
+            <div class="sec-title">단계별 필순 (정규화 0..1024 좌표)</div>
+            <div id="stepStrip" class="step-strip"></div>
+          </div>
         </div>
+      </section>
+    </section>
 
-        <div class="card-section">
-          <div class="sec-title">대응 번체자 · 한국 훈음 (Unihan 1:N 매핑)</div>
-          <div id="tradBox"></div>
+    <section id="panel-words" class="words-layout" role="tabpanel" aria-labelledby="tab-words" hidden>
+      <div class="panel words-main">
+        <div class="filters">
+          <label class="sr-only" for="bandSelect">어휘 급수</label>
+          <select id="bandSelect"></select>
+          <label class="sr-only" for="wordFilter">급수 안에서 찾기</label>
+          <input id="wordFilter" class="list-filter" type="search" placeholder="어휘 필터: 단어 · 병음 · 뜻" spellcheck="false" />
         </div>
-
-        <div class="card-section">
-          <div class="sec-title">대표 활용 단어</div>
-          <div id="examplesBox"></div>
+        <div class="progress-meta">
+          <span id="wordStatus" role="status"></span>
+          <span id="wordCount"></span>
         </div>
-
-        <div class="card-section">
-          <div class="sec-title">단계별 필순 (정규화 0..1024 좌표)</div>
-          <div id="stepStrip" class="step-strip"></div>
-        </div>
+        <div id="wordList" class="word-list"></div>
       </div>
+      <aside id="wordDetail" class="panel word-detail" aria-label="어휘 상세" aria-live="polite"></aside>
     </section>
   </main>
+  <footer><a href="./notices/index.html">학습 데이터 출처</a></footer>
 
-  <script>
-    // -----------------------------------------------------------------------
-    // 1. PWA Service Worker Registration & Install Prompt (Relative ./ paths)
-    // -----------------------------------------------------------------------
-    const pwaStatusEl = document.getElementById('pwaStatus');
-    const btnInstall = document.getElementById('btnInstall');
-    let deferredInstallPrompt = null;
+  <div id="toast" class="toast" role="status" hidden></div>
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => {
-            pwaStatusEl.textContent = '오프라인 PWA 준비됨';
-            pwaStatusEl.classList.add('ok');
-          })
-          .catch(() => {
-            pwaStatusEl.textContent = '로컬 미리보기 (HTTPS 배포 시 오프라인 지원)';
-          });
-      });
-    } else {
-      pwaStatusEl.textContent = 'SW 미지원 브라우저';
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      btnInstall.classList.add('visible');
-    });
-
-    btnInstall.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice.outcome === 'accepted') {
-        btnInstall.classList.remove('visible');
-      }
-      deferredInstallPrompt = null;
-    });
-
-    // -----------------------------------------------------------------------
-    // 2. Application State
-    // -----------------------------------------------------------------------
-    const STORAGE_KEY = 'hsk30_hanzi_progress_v1';
-    let masterData = null;
-    let filteredChars = [];
-    let currentIdx = 0;
-    let currentStroke = 0;
-    let showGuide = true;
-    let showHintArrow = false;
-    let spenOnly = false;
-    let animating = false;
-    let completedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-
-    const canvas = document.getElementById('drawCanvas');
-    const ctx = canvas.getContext('2d');
-    const guideSvg = document.getElementById('guideSvg');
-
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSet]));
-      updateProgressUI();
-    }
-
-    function updateProgressUI() {
-      if (!masterData) return;
-      const total = masterData.characters.length;
-      const done = masterData.characters.filter(c => completedSet.has(c.char)).length;
-      document.getElementById('progressText').textContent = `${done} / ${total}`;
-      document.getElementById('progressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
-    }
-
-    // -----------------------------------------------------------------------
-    // 3. Split-Level Master JSON Loader (./data/hsk_level_{1..6}.json)
-    // -----------------------------------------------------------------------
-    const SPLIT_LEVELS = [1, 2, 3, 4, 5, 6];
-    const LEVEL_COUNTS = { 1: 246, 2: 125, 3: 284, 4: 441, 5: 431, 6: 413 };
-    const loadedLevels = new Map();
-    let isManualDataset = false;
-    let audioAvailableSet = new Set();
-    let currentAudio = null;
-
-    async function loadAudioIndex() {
-      try {
-        const res = await fetch('./audio/index.json');
-        if (res.ok) {
-          const list = await res.json();
-          if (Array.isArray(list)) audioAvailableSet = new Set(list);
-        }
-      } catch (_) {}
-    }
-
-    async function fetchLevel(lvl) {
-      if (loadedLevels.has(lvl)) return loadedLevels.get(lvl);
-      const res = await fetch(`./data/hsk_level_${lvl}.json`);
-      if (!res.ok) throw new Error(`HSK ${lvl}급 데이터 로드 실패 (HTTP ${res.status})`);
-      const json = await res.json();
-      if (!json || !Array.isArray(json.characters)) {
-        throw new Error(`HSK ${lvl}급 JSON 형식이 올바르지 않습니다.`);
-      }
-      loadedLevels.set(lvl, json.characters);
-      return json.characters;
-    }
-
-    function rebuildSplitMasterData() {
-      const merged = [];
-      for (const lvl of SPLIT_LEVELS) {
-        if (loadedLevels.has(lvl)) merged.push(...loadedLevels.get(lvl));
-      }
-      masterData = {
-        meta: { hsk_standard: 'HSK 3.0 (2025)' },
-        characters: merged,
-      };
-      const loadedLabel = [...loadedLevels.keys()].sort((a, b) => a - b).join(',');
-      document.getElementById('datasetMeta').textContent =
-        `HSK 3.0 (2025) · ${merged.length}자 로드 (${loadedLabel}급)`;
-      updateProgressUI();
-    }
-
-    async function loadDefaultDataset() {
-      isManualDataset = false;
-      const lvlSel = document.getElementById('levelFilter');
-      lvlSel.innerHTML =
-        SPLIT_LEVELS.map(l => `<option value="${l}">HSK ${l}급 (${LEVEL_COUNTS[l]}자)</option>`).join('') +
-        '<option value="all">전체 1~6급 (1,940자)</option>';
-      lvlSel.value = '1';
-
-      loadAudioIndex();
-      try {
-        setFeedback('HSK 1급 데이터를 불러오는 중...', '');
-        await fetchLevel(1);
-        rebuildSplitMasterData();
-        applyFilters(true);
-      } catch (err) {
-        document.getElementById('datasetMeta').textContent = 'JSON 수동 로드 필요';
-        setFeedback('로컬 file:// 환경이거나 JSON을 찾을 수 없습니다. 상단 [JSON 불러오기]로 master_hsk30_2025 JSON을 열어주세요.', 'err');
-      }
-    }
-
-    async function handleLevelChange() {
-      if (isManualDataset) {
-        applyFilters(true);
-        return;
-      }
-      const val = document.getElementById('levelFilter').value;
-      const needed = val === 'all' ? SPLIT_LEVELS : [Number(val)];
-      const missing = needed.filter(l => !loadedLevels.has(l));
-      if (missing.length) {
-        setFeedback(`HSK ${missing.join(', ')}급 데이터를 불러오는 중...`, '');
-        try {
-          await Promise.all(missing.map(l => fetchLevel(l)));
-          rebuildSplitMasterData();
-        } catch (err) {
-          setFeedback(err.message, 'err');
-          return;
-        }
-      }
-      applyFilters(true);
-    }
-
-    function initDataset(json) {
-      if (!json || !Array.isArray(json.characters) || !json.characters.length) {
-        setFeedback('유효한 master_hsk30_2025.json 형식이 아닙니다.', 'err');
-        return;
-      }
-      isManualDataset = true;
-      masterData = json;
-      const meta = json.meta || {};
-      document.getElementById('datasetMeta').textContent =
-        `${meta.hsk_standard || 'HSK 3.0'} · ${json.characters.length}자`;
-
-      const levels = [...new Set(json.characters.map(c => c.hsk_level))].sort((a, b) => a - b);
-      const lvlSel = document.getElementById('levelFilter');
-      lvlSel.innerHTML = '<option value="all">전체 급수</option>' +
-        levels.map(l => `<option value="${l}">HSK ${l}급</option>`).join('');
-
-      updateProgressUI();
-      applyFilters(true);
-    }
-
-    document.getElementById('jsonFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        initDataset(JSON.parse(text));
-        setFeedback(`"${file.name}" 불러오기 완료`, 'ok');
-      } catch (err) {
-        setFeedback('JSON 파싱 오류: ' + err.message, 'err');
-      }
-      e.target.value = '';
-    });
-
-    // -----------------------------------------------------------------------
-    // 4. Filtering & Character List Rendering
-    // -----------------------------------------------------------------------
-    function applyFilters(resetSelection = false) {
-      if (!masterData) return;
-      const lvl = document.getElementById('levelFilter').value;
-      const mode = document.getElementById('modeFilter').value;
-      const prevChar = filteredChars[currentIdx]?.char;
-
-      filteredChars = masterData.characters.filter(c => {
-        if (lvl !== 'all' && String(c.hsk_level) !== lvl) return false;
-        if (mode === 'handwritten' && !c.is_handwritten) return false;
-        if (mode === 'special' && !(c.is_polyphone || c.qa_flags?.has_1_to_n_traditional || c.qa_flags?.has_meaning_divergence_ko_zh)) return false;
-        if (mode === 'todo' && completedSet.has(c.char)) return false;
-        return true;
-      });
-
-      if (resetSelection || !prevChar) {
-        currentIdx = 0;
-      } else {
-        const found = filteredChars.findIndex(c => c.char === prevChar);
-        currentIdx = found >= 0 ? found : 0;
-      }
-
-      renderCharGrid();
-      if (filteredChars.length) {
-        selectChar(currentIdx);
-      } else {
-        setFeedback('필터 조건에 맞는 한자가 없습니다.', 'err');
-      }
-    }
-
-    function renderCharGrid() {
-      const grid = document.getElementById('charGrid');
-      grid.innerHTML = '';
-      filteredChars.forEach((c, idx) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'char-tile' +
-          (idx === currentIdx ? ' selected' : '') +
-          (completedSet.has(c.char) ? ' done' : '');
-        const firstPy = c.readings?.[0]?.pinyin || '';
-        tile.innerHTML = `<div class="g">${c.char}</div><div class="p">${firstPy}</div>`;
-        tile.addEventListener('click', () => selectChar(idx));
-        grid.appendChild(tile);
-      });
-    }
-
-    document.getElementById('levelFilter').addEventListener('change', handleLevelChange);
-    document.getElementById('modeFilter').addEventListener('change', () => applyFilters(true));
-
-    // -----------------------------------------------------------------------
-    // 5. Render Active Character (NO runtime Y-flip: native 0..1024 top-left)
-    // -----------------------------------------------------------------------
-    function buildArrowSvg(pts, color = '#DC2626') {
-      if (!pts || pts.length < 2) return '';
-      const poly = pts.map(p => `${p[0]},${p[1]}`).join(' ');
-      const [x1, y1] = pts[pts.length - 2];
-      const [x2, y2] = pts[pts.length - 1];
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      const len = 56, spread = 0.5;
-      const ax1 = x2 - len * Math.cos(ang - spread);
-      const ay1 = y2 - len * Math.sin(ang - spread);
-      const ax2 = x2 - len * Math.cos(ang + spread);
-      const ay2 = y2 - len * Math.sin(ang + spread);
-      return `
-        <polyline points="${poly}" fill="none" stroke="${color}" stroke-width="18"
-          stroke-dasharray="30 22" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
-        <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="26" fill="${color}"/>
-        <polygon points="${x2},${y2} ${ax1},${ay1} ${ax2},${ay2}" fill="${color}"/>
-      `;
-    }
-
-    function renderBoardSvg() {
-      const c = filteredChars[currentIdx];
-      if (!c) return;
-      const strokes = c.geometry?.strokes || [];
-      const medians = c.geometry?.medians || [];
-
-      let html = `
-        <line x1="512" y1="0" x2="512" y2="1024" stroke="#EFA5A5" stroke-width="6" stroke-dasharray="22 18"/>
-        <line x1="0" y1="512" x2="1024" y2="512" stroke="#EFA5A5" stroke-width="6" stroke-dasharray="22 18"/>
-        <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F6D8D8" stroke-width="4" stroke-dasharray="18 22"/>
-        <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F6D8D8" stroke-width="4" stroke-dasharray="18 22"/>
-      `;
-
-      // Ghost guide for remaining strokes
-      if (showGuide) {
-        for (let i = currentStroke; i < strokes.length; i++) {
-          html += `<path d="${strokes[i]}" fill="#CBD5E1" opacity="0.72"/>`;
-        }
-      }
-
-      // Completed strokes rendered in dark ink
-      for (let i = 0; i < currentStroke && i < strokes.length; i++) {
-        html += `<path d="${strokes[i]}" fill="#0F172A"/>`;
-      }
-
-      // Active stroke hint arrow if requested or guide enabled on current stroke
-      if (currentStroke < strokes.length && (showHintArrow || showGuide)) {
-        if (showHintArrow) {
-          html += `<path d="${strokes[currentStroke]}" fill="#FCA5A5" opacity="0.7"/>`;
-          html += buildArrowSvg(medians[currentStroke], '#DC2626');
-        } else if (medians[currentStroke]?.length) {
-          const [sx, sy] = medians[currentStroke][0];
-          html += `<circle cx="${sx}" cy="${sy}" r="22" fill="#DC2626" opacity="0.75"/>`;
-        }
-      }
-
-      guideSvg.innerHTML = html;
-      document.getElementById('strokeCounter').textContent = `${currentStroke} / ${strokes.length}획`;
-
-      // Highlight active step thumbnail
-      document.querySelectorAll('.step-mini').forEach((el, idx) => {
-        el.classList.toggle('active', idx === currentStroke);
-      });
-    }
-
-    function selectChar(idx) {
-      currentIdx = idx;
-      currentStroke = 0;
-      showHintArrow = false;
-      animating = false;
-      clearCanvas();
-      renderCharGrid();
-
-      const c = filteredChars[currentIdx];
-      if (!c) return;
-
-      document.getElementById('heroChar').textContent = c.char;
-      document.getElementById('heroSub').textContent =
-        `#${String(c.id).padStart(4, '0')} · ${c.codepoint} · 부수 ${c.radical} · ${c.stroke_count}획` +
-        (c.frequency_rank ? ` · 빈도 #${c.frequency_rank}` : '');
-
-      // Badges
-      const badges = [`<span class="badge b-lvl">HSK ${c.hsk_level}급</span>`];
-      if (c.is_handwritten) badges.push('<span class="badge b-hw">필기 지정</span>');
-      if (c.is_polyphone) badges.push('<span class="badge b-poly">다음자(多音字)</span>');
-      if (c.qa_flags?.has_1_to_n_traditional) badges.push('<span class="badge b-1n">1:N 번체 주의</span>');
-      if (c.qa_flags?.has_meaning_divergence_ko_zh) badges.push('<span class="badge b-div">한·중 의미 분화</span>');
-      document.getElementById('heroBadges').innerHTML = badges.join('');
-
-      // Readings
-      document.getElementById('readingsBox').innerHTML = (c.readings || []).map(r => `
-        <div class="reading-item">
-          <span class="py">${r.pinyin}</span>
-          <span class="ko-mean">${(r.modern_meanings_ko || []).join(', ')}</span>
-          ${r.usage_note_ko ? `<div class="note">※ ${r.usage_note_ko}</div>` : ''}
-        </div>
-      `).join('');
-
-      // 1:N Traditional variants
-      document.getElementById('tradBox').innerHTML = (c.traditional_variants || []).map(tv => {
-        const kh = (tv.unihan_khangul || []).join('/');
-        const sameTag = tv.is_same_as_simplified ? '간·번 동일' : '번체';
-        return `
-          <div class="trad-item">
-            <span class="trad-glyph">${tv.trad}</span>
-            <strong>${tv.hun_eum_ko}</strong>
-            <span style="color:var(--muted); font-size:11.5px;">(${sameTag} · Unihan: ${kh || '-'})</span>
-            ${tv.distinction_note_ko ? `<div class="note">${tv.distinction_note_ko}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-
-      // Examples
-      document.getElementById('examplesBox').innerHTML = (c.examples || []).map(ex => `
-        <div class="ex-row">
-          <span class="ex-w">${ex.word}</span>
-          ${ex.trad_word && ex.trad_word !== ex.word ? `<span style="color:var(--muted); font-size:12px;">(${ex.trad_word})</span>` : ''}
-          <span class="ex-p">${ex.pinyin}</span>
-          <span class="ex-m">${ex.meaning_ko}</span>
-        </div>
-      `).join('');
-
-      // Step-by-step thumbnails
-      const strokes = c.geometry?.strokes || [];
-      const medians = c.geometry?.medians || [];
-      const strip = document.getElementById('stepStrip');
-      strip.innerHTML = '';
-      strokes.forEach((_, sIdx) => {
-        const div = document.createElement('div');
-        div.className = 'step-mini';
-        const prev = strokes.slice(0, sIdx).map(d => `<path d="${d}" fill="#334155"/>`).join('');
-        const curr = `<path d="${strokes[sIdx]}" fill="#DC2626"/>`;
-        const arrow = buildArrowSvg(medians[sIdx], '#991B1B');
-        div.innerHTML = `<span>${sIdx + 1}</span><svg viewBox="0 0 1024 1024">${prev}${curr}${arrow}</svg>`;
-        div.addEventListener('click', () => {
-          currentStroke = sIdx;
-          showHintArrow = true;
-          renderBoardSvg();
-          setFeedback(`${sIdx + 1}획부터 다시 연습합니다.`, '');
-        });
-        strip.appendChild(div);
-      });
-
-      renderBoardSvg();
-      setFeedback('1획 시작점(빨간 점)에서 순서대로 써 보세요.', '');
-    }
-
-    function setFeedback(msg, cls = '') {
-      const bar = document.getElementById('feedbackBar');
-      bar.className = 'feedback-bar' + (cls ? ' ' + cls : '');
-      document.getElementById('feedbackMsg').textContent = msg;
-    }
-
-    function clearCanvas() {
-      ctx.clearRect(0, 0, 1024, 1024);
-    }
-
-    // -----------------------------------------------------------------------
-    // 6. Pointer Drawing & Normalized Median Stroke Grading (0..1024 space)
-    // -----------------------------------------------------------------------
-    let drawing = false;
-    let activePointerId = null;
-    let userPts = [];
-
-    function toBoardCoords(e) {
-      const rect = canvas.getBoundingClientRect();
-      return [
-        ((e.clientX - rect.left) / rect.width) * 1024,
-        ((e.clientY - rect.top) / rect.height) * 1024,
-      ];
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
-      if (animating) return;
-      if (spenOnly && e.pointerType !== 'pen') return;
-      const c = filteredChars[currentIdx];
-      if (!c || currentStroke >= (c.geometry?.medians?.length || 0)) return;
-
-      e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
-      activePointerId = e.pointerId;
-      drawing = true;
-      userPts = [toBoardCoords(e)];
-
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0284C7';
-      ctx.lineWidth = e.pointerType === 'pen' ? Math.max(24, (e.pressure || 0.5) * 44) : 34;
-      ctx.beginPath();
-      ctx.moveTo(userPts[0][0], userPts[0][1]);
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-      if (!drawing || e.pointerId !== activePointerId) return;
-      e.preventDefault();
-      const pt = toBoardCoords(e);
-      const last = userPts[userPts.length - 1];
-      if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) < 6) return;
-      userPts.push(pt);
-      ctx.lineTo(pt[0], pt[1]);
-      ctx.stroke();
-    });
-
-    function finishStroke(e) {
-      if (!drawing || e.pointerId !== activePointerId) return;
-      drawing = false;
-      activePointerId = null;
-      evaluateUserStroke(userPts);
-      userPts = [];
-    }
-
-    canvas.addEventListener('pointerup', finishStroke);
-    canvas.addEventListener('pointercancel', () => {
-      drawing = false;
-      activePointerId = null;
-      userPts = [];
-      clearCanvas();
-    });
-
-    function distPointToSegment(p, a, b) {
-      const dx = b[0] - a[0], dy = b[1] - a[1];
-      const lenSq = dx * dx + dy * dy;
-      if (lenSq === 0) return Math.hypot(p[0] - a[0], p[1] - a[1]);
-      let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / lenSq;
-      t = Math.max(0, Math.min(1, t));
-      return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
-    }
-
-    function distToPolyline(p, poly) {
-      let best = Infinity;
-      for (let i = 1; i < poly.length; i++) {
-        best = Math.min(best, distPointToSegment(p, poly[i - 1], poly[i]));
-      }
-      return best;
-    }
-
-    function polylineLength(poly) {
-      let total = 0;
-      for (let i = 1; i < poly.length; i++) {
-        total += Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]);
-      }
-      return total;
-    }
-
-    function evaluateUserStroke(pts) {
-      const c = filteredChars[currentIdx];
-      const medians = c?.geometry?.medians || [];
-      const expected = medians[currentStroke];
-      clearCanvas();
-      if (!expected || pts.length < 2) return;
-
-      const uLen = polylineLength(pts);
-      const eLen = Math.max(40, polylineLength(expected));
-      if (uLen < Math.min(45, eLen * 0.25)) {
-        setFeedback('획이 너무 짧습니다. 끝까지 이어서 써 주세요.', 'err');
-        return;
-      }
-
-      const startDist = Math.hypot(pts[0][0] - expected[0][0], pts[0][1] - expected[0][1]);
-      const endDist = Math.hypot(
-        pts[pts.length - 1][0] - expected[expected.length - 1][0],
-        pts[pts.length - 1][1] - expected[expected.length - 1][1]
-      );
-
-      // Net direction cosine similarity
-      const udx = pts[pts.length - 1][0] - pts[0][0];
-      const udy = pts[pts.length - 1][1] - pts[0][1];
-      const edx = expected[expected.length - 1][0] - expected[0][0];
-      const edy = expected[expected.length - 1][1] - expected[0][1];
-      const dot = (udx * edx + udy * edy) / ((Math.hypot(udx, udy) * Math.hypot(edx, edy)) || 1);
-
-      // Average path deviation
-      const avgDev = pts.reduce((acc, p) => acc + distToPolyline(p, expected), 0) / pts.length;
-
-      // Check reverse stroke specifically for clear coaching
-      const revStartDist = Math.hypot(pts[0][0] - expected[expected.length - 1][0], pts[0][1] - expected[expected.length - 1][1]);
-      if (dot < -0.35 && revStartDist < 220) {
-        showHintArrow = true;
-        renderBoardSvg();
-        setFeedback(`${currentStroke + 1}획 방향이 반대입니다! 화살표 방향을 확인하세요.`, 'err');
-        return;
-      }
-
-      const pass = startDist < 235 && endDist < 260 && avgDev < 165 && dot > 0.25 && uLen >= eLen * 0.4;
-      if (pass) {
-        currentStroke += 1;
-        showHintArrow = false;
-        renderBoardSvg();
-        if (currentStroke >= medians.length) {
-          completedSet.add(c.char);
-          saveProgress();
-          renderCharGrid();
-          setFeedback(`완성! '${c.char}' (${c.stroke_count}획) 학습 완료 기록됨.`, 'ok');
-          speakCurrent();
-        } else {
-          setFeedback(`${currentStroke}획 정확합니다! 다음 ${currentStroke + 1}획을 써 보세요.`, 'ok');
-        }
-      } else {
-        showHintArrow = true;
-        renderBoardSvg();
-        setFeedback(`${currentStroke + 1}획 위치 또는 순서가 어긋났습니다. 빨간 화살표를 따라 써 보세요.`, 'err');
-      }
-    }
-
-    // -----------------------------------------------------------------------
-    // 7. Stroke Order Animation & Controls
-    // -----------------------------------------------------------------------
-    async function animateStrokes() {
-      const c = filteredChars[currentIdx];
-      if (!c || animating) return;
-      const strokes = c.geometry?.strokes || [];
-      const medians = c.geometry?.medians || [];
-      if (!strokes.length) return;
-
-      animating = true;
-      clearCanvas();
-      const savedStroke = currentStroke;
-
-      for (let i = 0; i < strokes.length; i++) {
-        if (!animating) break;
-        currentStroke = i;
-        showHintArrow = true;
-        renderBoardSvg();
-
-        // Animate dot moving along medians[i]
-        const med = medians[i] || [];
-        if (med.length >= 2) {
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.strokeStyle = 'rgba(220, 38, 38, 0.82)';
-          ctx.lineWidth = 34;
-          for (let seg = 1; seg < med.length; seg++) {
-            const [x0, y0] = med[seg - 1];
-            const [x1, y1] = med[seg];
-            const steps = 10;
-            for (let t = 1; t <= steps; t++) {
-              if (!animating) break;
-              const px = x0 + ((x1 - x0) * t) / steps;
-              const py = y0 + ((y1 - y0) * t) / steps;
-              const lx = x0 + ((x1 - x0) * (t - 1)) / steps;
-              const ly = y0 + ((y1 - y0) * (t - 1)) / steps;
-              ctx.beginPath();
-              ctx.moveTo(lx, ly);
-              ctx.lineTo(px, py);
-              ctx.stroke();
-              await new Promise(r => setTimeout(r, 22));
-            }
-          }
-        }
-        clearCanvas();
-        await new Promise(r => setTimeout(r, 140));
-      }
-
-      animating = false;
-      currentStroke = savedStroke;
-      showHintArrow = false;
-      renderBoardSvg();
-    }
-
-    let cachedZhVoice = null;
-    function pickChineseVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return cachedZhVoice;
-      const norm = (v) => (v.lang || '').toLowerCase().replace('_', '-');
-      const match =
-        voices.find(v => norm(v) === 'zh-cn') ||
-        voices.find(v => norm(v).startsWith('zh-hans')) ||
-        voices.find(v => norm(v) === 'zh-sg') ||
-        voices.find(v => norm(v).startsWith('zh-tw')) ||
-        voices.find(v => norm(v).startsWith('zh'));
-      if (match) cachedZhVoice = match;
-      return cachedZhVoice;
-    }
-
-    if ('speechSynthesis' in window) {
-      pickChineseVoice();
-      window.speechSynthesis.onvoiceschanged = () => { pickChineseVoice(); };
-    }
-
-    function speakWithZhTts(ch) {
-      if (!('speechSynthesis' in window)) {
-        setFeedback('이 브라우저에서는 음성 합성을 지원하지 않습니다.', 'err');
-        return;
-      }
-      const zhVoice = pickChineseVoice();
-      if (!zhVoice) {
-        setFeedback(
-          '원어민 음원이 없는 글자이며 기기에 중국어(zh-CN) TTS 음성이 없습니다. 설정 > 텍스트 읽어주기(TTS)에서 중국어(중국) 음성을 설치해 주세요.',
-          'err'
-        );
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(ch);
-      utter.voice = zhVoice;
-      utter.lang = zhVoice.lang || 'zh-CN';
-      utter.rate = 0.85;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakCurrent() {
-      const c = filteredChars[currentIdx];
-      if (!c) return;
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      if (audioAvailableSet.has(c.char)) {
-        const audio = new Audio(`./audio/cmn-${encodeURIComponent(c.char)}.mp3`);
-        currentAudio = audio;
-        audio.play().catch(() => {
-          speakWithZhTts(c.char);
-        });
-        return;
-      }
-      speakWithZhTts(c.char);
-    }
-
-    document.getElementById('btnSpen').addEventListener('click', (e) => {
-      spenOnly = !spenOnly;
-      e.currentTarget.textContent = `✒ S펜 전용: ${spenOnly ? 'ON' : 'OFF'}`;
-      e.currentTarget.classList.toggle('active', spenOnly);
-      setFeedback(spenOnly ? 'S펜 전용 모드 ON (손바닥/손가락 터치 무시)' : 'S펜 전용 모드 OFF (터치/마우스 모두 허용)', '');
-    });
-
-    document.getElementById('btnGuide').addEventListener('click', (e) => {
-      showGuide = !showGuide;
-      e.currentTarget.textContent = `가이드: ${showGuide ? 'ON' : 'OFF'}`;
-      e.currentTarget.classList.toggle('active', showGuide);
-      renderBoardSvg();
-    });
-
-    document.getElementById('btnHint').addEventListener('click', () => {
-      showHintArrow = true;
-      renderBoardSvg();
-      setFeedback(`${currentStroke + 1}획 시작점과 화살표 방향을 확인하세요.`, '');
-    });
-
-    document.getElementById('btnReset').addEventListener('click', () => {
-      animating = false;
-      currentStroke = 0;
-      showHintArrow = false;
-      clearCanvas();
-      renderBoardSvg();
-      setFeedback('초기화되었습니다. 1획부터 다시 써 보세요.', '');
-    });
-
-    document.getElementById('btnAnimate').addEventListener('click', animateStrokes);
-    document.getElementById('btnSpeak').addEventListener('click', speakCurrent);
-    document.getElementById('btnPrev').addEventListener('click', () => {
-      if (filteredChars.length) selectChar((currentIdx - 1 + filteredChars.length) % filteredChars.length);
-    });
-    document.getElementById('btnNext').addEventListener('click', () => {
-      if (filteredChars.length) selectChar((currentIdx + 1) % filteredChars.length);
-    });
-
-    loadDefaultDataset();
-  </script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

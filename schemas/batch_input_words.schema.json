@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "batch_input_words.schema.json",
+  "title": "Words localization batch input (batches/words/in_NNN.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_set",
+    "batch_no",
+    "batch_total",
+    "schema",
+    "instructions_ref",
+    "items"
+  ],
+  "properties": {
+    "batch_set": {
+      "const": "words"
+    },
+    "batch_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "batch_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema": {
+      "const": "loc_words_v2"
+    },
+    "instructions_ref": {
+      "const": "docs/LOCALIZATION_GUIDE.md"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry",
+          "word",
+          "sense",
+          "alt_forms",
+          "trad_word",
+          "pinyin",
+          "pinyin_alt",
+          "hsk_band",
+          "levels",
+          "pos",
+          "pos_zh",
+          "meanings_en",
+          "cedict_en",
+          "sibling_senses",
+          "hanzi_ko_hint"
+        ],
+        "properties": {
+          "entry": {
+            "type": "string",
+            "minLength": 1
+          },
+          "word": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sense": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "alt_forms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trad_word": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pinyin": {
+            "type": "string"
+          },
+          "pinyin_alt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hsk_band": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7-9"
+            ]
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "n",
+                "v",
+                "adj",
+                "adv",
+                "mw",
+                "num",
+                "pron",
+                "prep",
+                "conj",
+                "part",
+                "aux",
+                "intj",
+                "onom",
+                "pref",
+                "suf",
+                "phr"
+              ]
+            }
+          },
+          "pos_zh": {
+            "type": "string"
+          },
+          "meanings_en": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cedict_en": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sibling_senses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "entry",
+                "pos_zh",
+                "meanings_en"
+              ],
+              "properties": {
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pos_zh": {
+                  "type": "string"
+                },
+                "meanings_en": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "hanzi_ko_hint": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

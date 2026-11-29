@@ -1,0 +1,7 @@
+爱	愛	ài		1	动	1	<ul><li>meaning of 爱</li></ul>
+点	點	diǎn		1（3）	量、（名）	1	<ul><li>meaning of 点</li></ul>
+没有	沒有	méiyǒu		1	动、副	1	<ul><li>meaning of 没有</li></ul>
+有点儿	有點兒	yǒudiǎnr		1	副	1	<ul><li>meaning of 有点儿</li></ul>
+地	地	de		1	助	1	<ul><li>meaning of 地</li></ul>
+得	得	de		1	助	1	<ul><li>meaning of 得</li></ul>
+有	有	yǒu		1	动	1	<ul><li>meaning of 有</li></ul>

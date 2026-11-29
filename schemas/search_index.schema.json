@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "search_index.schema.json",
+  "title": "Search index (data/search_hanzi.json, words/search_words.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fields",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "array"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "fields": {
+          "const": [
+            "id",
+            "char",
+            "category",
+            "chunk",
+            "pinyin",
+            "py",
+            "ko",
+            "hun",
+            "alt"
+          ]
+        },
+        "rows": {
+          "items": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "enum": [
+                  "hsk",
+                  "ext_simp",
+                  "traditional_only"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 9,
+            "maxItems": 9
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "fields": {
+          "const": [
+            "id",
+            "entry",
+            "word",
+            "trad",
+            "pinyin",
+            "py",
+            "ko",
+            "band",
+            "chunk"
+          ]
+        },
+        "rows": {
+          "items": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7-9"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "minItems": 9,
+            "maxItems": 9
+          }
+        }
+      }
+    }
+  ]
+}

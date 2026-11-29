@@ -1,0 +1,234 @@
+{
+ "线": {
+  "simplified": "线",
+  "traditional": "線",
+  "pinyin": [
+   "xian4"
+  ],
+  "definitions": {
+   "xian4": "variant of 線|线[xian4]; thread; string; wire; line; CL:條|条[tiao2],股[gu3],根[gen1]; (after a number) tier (unofficial ranking of a Chinese city); "
+  }
+ },
+ "发": {
+  "simplified": "发",
+  "traditional": "髮",
+  "pinyin": [
+   "fa1",
+   "fa4"
+  ],
+  "definitions": {
+   "fa1": "to send out; to show (one's feeling); to issue; to develop; to make a bundle of money; classifier for gunshots (rounds); ",
+   "fa4": "hair; Taiwan pr. [fa3]; "
+  }
+ },
+ "头发": {
+  "simplified": "头发",
+  "traditional": "頭髮",
+  "pinyin": [
+   "tou2 fa5"
+  ],
+  "definitions": {
+   "tou2 fa5": "hair (on the head); "
+  }
+ },
+ "爱情": {
+  "simplified": "爱情",
+  "traditional": "愛情",
+  "pinyin": [
+   "ai4 qing2"
+  ],
+  "definitions": {
+   "ai4 qing2": "romance; love (romantic); CL:份[fen4]; "
+  }
+ },
+ "没有": {
+  "simplified": "没有",
+  "traditional": "沒有",
+  "pinyin": [
+   "mei2 you3"
+  ],
+  "definitions": {
+   "mei2 you3": "haven't; hasn't; doesn't exist; to not have; to not be; "
+  }
+ },
+ "有点儿": {
+  "simplified": "有点儿",
+  "traditional": "有點兒",
+  "pinyin": [
+   "you3 dian3 r5"
+  ],
+  "definitions": {
+   "you3 dian3 r5": "slightly; a little; somewhat; "
+  }
+ },
+ "点": {
+  "simplified": "点",
+  "traditional": "點",
+  "pinyin": [
+   "dian3"
+  ],
+  "definitions": {
+   "dian3": "to touch briefly; to tap; to mark with a dot; to check off (on a list); to order (food etc); to select; to mention; to bring up (a topic or person); to hint at; to imply; to administer (eye medicine etc) in drops; to light (a fire, a lamp etc); to ignite; to nod (one's head) in agreement; to beckon by moving (one's hand) up and down; point; dot; spot; speck; dot stroke in Chinese characters; (math.) decimal point; point in time or space; (after a number) o'clock; a small amount; a bit; (after a verb or adjective) a bit more; classifier for small amounts; "
+  }
+ },
+ "边": {
+  "simplified": "边",
+  "traditional": "邊",
+  "pinyin": [
+   "bian1",
+   "bian5"
+  ],
+  "definitions": {
+   "bian1": "side; edge; margin; border; boundary; CL:個|个[ge4]; simultaneously; ",
+   "bian5": "suffix of a noun of locality; "
+  }
+ },
+ "后": {
+  "simplified": "后",
+  "traditional": "後",
+  "pinyin": [
+   "hou4",
+   "Hou4"
+  ],
+  "definitions": {
+   "Hou4": "surname Hou; ",
+   "hou4": "empress; queen; (archaic) monarch; ruler; back; behind; rear; afterwards; after; later; post-; "
+  }
+ },
+ "干": {
+  "simplified": "干",
+  "traditional": "幹",
+  "pinyin": [
+   "Gan1",
+   "gan4",
+   "gan1"
+  ],
+  "definitions": {
+   "gan1": "old variant of 乾|干[gan1]; dry; dried food; empty; hollow; taken in to nominal kinship; adoptive; foster; futile; in vain; (dialect) rude; blunt; (dialect) to cold-shoulder; variant of 乾|干[gan1]; (bound form) to have to do with; to concern oneself with; one of the ten heavenly stems 天干[tian1 gan1]; (archaic) shield; ",
+   "Gan1": "surname Gan; surname Gan; ",
+   "gan4": "tree trunk; main part of sth; to manage; to work; to do; capable; cadre; to kill (slang); to fuck (vulgar); (coll.) pissed off; annoyed; "
+  }
+ },
+ "屡": {
+  "simplified": "屡",
+  "traditional": "屢",
+  "pinyin": [
+   "lu:3"
+  ],
+  "definitions": {
+   "lu:3": "time and again; repeatedly; frequently; "
+  }
+ },
+ "缕": {
+  "simplified": "缕",
+  "traditional": "縷",
+  "pinyin": [
+   "lu:3"
+  ],
+  "definitions": {
+   "lu:3": "strand; thread; detailed; in detail; classifier for wisps (of smoke, mist or vapor), strands, locks (of hair); "
+  }
+ },
+ "时": {
+  "simplified": "时",
+  "traditional": "時",
+  "pinyin": [
+   "shi2",
+   "Shi2"
+  ],
+  "definitions": {
+   "shi2": "old variant of 時|时[shi2]; o'clock; time; when; hour; season; period; ",
+   "Shi2": "surname Shi; "
+  }
+ },
+ "头": {
+  "simplified": "头",
+  "traditional": "頭",
+  "pinyin": [
+   "tou5",
+   "tou2"
+  ],
+  "definitions": {
+   "tou2": "head; hair style; the top; end; beginning or end; a stub; remnant; chief; boss; side; aspect; first; leading; classifier for pigs or livestock; CL:個|个[ge4]; ",
+   "tou5": "suffix for nouns; "
+  }
+ },
+ "情": {
+  "simplified": "情",
+  "traditional": "情",
+  "pinyin": [
+   "qing2"
+  ],
+  "definitions": {
+   "qing2": "(bound form) feelings; emotion; sentiment; passion; (bound form) situation; condition; "
+  }
+ },
+ "地": {
+  "simplified": "地",
+  "traditional": "地",
+  "pinyin": [
+   "di4",
+   "de5"
+  ],
+  "definitions": {
+   "de5": "-ly; structural particle: used before a verb or adjective, linking it to preceding modifying adverbial adjunct; ",
+   "di4": "earth; ground; field; place; land; CL:片[pian4]; "
+  }
+ },
+ "得": {
+  "simplified": "得",
+  "traditional": "得",
+  "pinyin": [
+   "de2",
+   "de5",
+   "de4",
+   "dei3"
+  ],
+  "definitions": {
+   "de2": "to obtain; to get; to gain; to catch (a disease); proper; suitable; proud; contented; to allow; to permit; ready; finished; ",
+   "de4": "used in 得瑟[de4 se5]; ",
+   "de5": "structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc; ",
+   "dei3": "to have to; must; ought to; to need to; "
+  }
+ },
+ "有时": {
+  "simplified": "有时",
+  "traditional": "有時",
+  "pinyin": [
+   "you3 shi2"
+  ],
+  "definitions": {
+   "you3 shi2": "sometimes; now and then; "
+  }
+ },
+ "一点儿": {
+  "simplified": "一点儿",
+  "traditional": "一點兒",
+  "pinyin": [
+   "yi1 dian3 r5"
+  ],
+  "definitions": {
+   "yi1 dian3 r5": "erhua variant of 一點|一点[yi1 dian3]; "
+  }
+ },
+ "线索": {
+  "simplified": "线索",
+  "traditional": "線索",
+  "pinyin": [
+   "xian4 suo3"
+  ],
+  "definitions": {
+   "xian4 suo3": "trail; clues; thread (of a story); "
+  }
+ },
+ "发展": {
+  "simplified": "发展",
+  "traditional": "發展",
+  "pinyin": [
+   "fa1 zhan3"
+  ],
+  "definitions": {
+   "fa1 zhan3": "development; growth; to develop; to grow; to expand; "
+  }
+ }
+}

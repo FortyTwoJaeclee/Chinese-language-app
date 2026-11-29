@@ -1,0 +1,427 @@
+[
+ {
+  "simplified": "爱情",
+  "radical": "爫",
+  "level": [
+   "newest-4",
+   "new-2",
+   "old-4"
+  ],
+  "frequency": 1164,
+  "pos": [
+   "n"
+  ],
+  "forms": [
+   {
+    "traditional": "愛情",
+    "transcriptions": {
+     "pinyin": "ài qíng",
+     "numeric": "ai4 qing2",
+     "wadegiles": "ai⁴ ch'ing²",
+     "bopomofo": "ㄞˋ ㄑㄧㄥˊ",
+     "romatzyh": "ay chyng"
+    },
+    "meanings": [
+     "romance; love (romantic)"
+    ],
+    "classifiers": [
+     "份"
+    ]
+   }
+  ]
+ },
+ {
+  "simplified": "地方",
+  "radical": "土",
+  "level": [
+   "newest-3",
+   "new-1",
+   "old-3"
+  ],
+  "frequency": 254,
+  "pos": [
+   "n"
+  ],
+  "forms": [
+   {
+    "traditional": "地方",
+    "transcriptions": {
+     "pinyin": "dì fāng",
+     "numeric": "di4 fang1",
+     "wadegiles": "ti⁴ fang¹",
+     "bopomofo": "ㄉㄧˋ ㄈㄤ",
+     "romatzyh": "dih fang"
+    },
+    "meanings": [
+     "region",
+     "regional (away from the central administration)",
+     "local"
+    ],
+    "classifiers": []
+   },
+   {
+    "traditional": "地方",
+    "transcriptions": {
+     "pinyin": "dì fang",
+     "numeric": "di4 fang5",
+     "wadegiles": "ti⁴ fang",
+     "bopomofo": "ㄉㄧˋ ㄈㄤ˙",
+     "romatzyh": "dih fang"
+    },
+    "meanings": [
+     "area",
+     "place",
+     "space",
+     "room",
+     "territory"
+    ],
+    "classifiers": [
+     "处",
+     "个",
+     "块"
+    ]
+   }
+  ]
+ },
+ {
+  "simplified": "发展",
+  "radical": "又",
+  "level": [
+   "newest-3",
+   "new-3",
+   "old-4"
+  ],
+  "frequency": 859,
+  "pos": [
+   "v",
+   "vn"
+  ],
+  "forms": [
+   {
+    "traditional": "發展",
+    "transcriptions": {
+     "pinyin": "fā zhǎn",
+     "numeric": "fa1 zhan3",
+     "wadegiles": "fa¹ chan³",
+     "bopomofo": "ㄈㄚ ㄓㄢˇ",
+     "romatzyh": "fa jaan"
+    },
+    "meanings": [
+     "development",
+     "growth",
+     "to develop",
+     "to grow",
+     "to expand"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "后来",
+  "radical": "口",
+  "level": [
+   "newest-3",
+   "new-2",
+   "old-4"
+  ],
+  "frequency": 1055,
+  "pos": [
+   "t"
+  ],
+  "forms": [
+   {
+    "traditional": "後來",
+    "transcriptions": {
+     "pinyin": "hòu lái",
+     "numeric": "hou4 lai2",
+     "wadegiles": "hou⁴ lai²",
+     "bopomofo": "ㄏㄡˋ ㄌㄞˊ",
+     "romatzyh": "how lai"
+    },
+    "meanings": [
+     "afterwards; later",
+     "newly arrived"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "觉得",
+  "radical": "见",
+  "level": [
+   "newest-1",
+   "new-1",
+   "old-2"
+  ],
+  "frequency": 161,
+  "pos": [
+   "v"
+  ],
+  "forms": [
+   {
+    "traditional": "覺得",
+    "transcriptions": {
+     "pinyin": "jué de",
+     "numeric": "jue2 de5",
+     "wadegiles": "chüeh² de",
+     "bopomofo": "ㄐㄩㄝˊ ㄉㄜ˙",
+     "romatzyh": "jyue de"
+    },
+    "meanings": [
+     "to think that ...; to feel that ...",
+     "to feel (uncomfortable etc)"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "可爱",
+  "radical": "口",
+  "level": [
+   "newest-3",
+   "new-2",
+   "old-3"
+  ],
+  "frequency": 799,
+  "pos": [
+   "a"
+  ],
+  "forms": [
+   {
+    "traditional": "可愛",
+    "transcriptions": {
+     "pinyin": "kě ài",
+     "numeric": "ke3 ai4",
+     "wadegiles": "k'o³ ai⁴",
+     "bopomofo": "ㄎㄜˇ ㄞˋ",
+     "romatzyh": "kee ay"
+    },
+    "meanings": [
+     "adorable",
+     "cute",
+     "lovely"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "没有",
+  "radical": "氵",
+  "level": [
+   "newest-1",
+   "new-1"
+  ],
+  "frequency": 46,
+  "pos": [
+   "v",
+   "d"
+  ],
+  "forms": [
+   {
+    "traditional": "沒有",
+    "transcriptions": {
+     "pinyin": "méi yǒu",
+     "numeric": "mei2 you3",
+     "wadegiles": "mei² yu³",
+     "bopomofo": "ㄇㄟˊ ㄧㄡˇ",
+     "romatzyh": "mei yeou"
+    },
+    "meanings": [
+     "haven't",
+     "hasn't",
+     "doesn't exist",
+     "to not have",
+     "to not be"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "旁边",
+  "radical": "方",
+  "level": [
+   "newest-2",
+   "new-1",
+   "old-2"
+  ],
+  "frequency": 1815,
+  "pos": [
+   "f"
+  ],
+  "forms": [
+   {
+    "traditional": "旁邊",
+    "transcriptions": {
+     "pinyin": "páng biān",
+     "numeric": "pang2 bian1",
+     "wadegiles": "p'ang² pien¹",
+     "bopomofo": "ㄆㄤˊ ㄅㄧㄢ",
+     "romatzyh": "parng bian"
+    },
+    "meanings": [
+     "side; adjacent place"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "时间",
+  "radical": "日",
+  "level": [
+   "newest-1",
+   "new-1",
+   "old-2"
+  ],
+  "frequency": 127,
+  "pos": [
+   "n"
+  ],
+  "forms": [
+   {
+    "traditional": "時間",
+    "transcriptions": {
+     "pinyin": "shí jiān",
+     "numeric": "shi2 jian1",
+     "wadegiles": "shih² chien¹",
+     "bopomofo": "ㄕˊ ㄐㄧㄢ",
+     "romatzyh": "shyr jian"
+    },
+    "meanings": [
+     "time",
+     "period"
+    ],
+    "classifiers": [
+     "段"
+    ]
+   }
+  ]
+ },
+ {
+  "simplified": "头发",
+  "radical": "大",
+  "level": [
+   "newest-3",
+   "new-2",
+   "old-3"
+  ],
+  "frequency": 1533,
+  "pos": [
+   "n"
+  ],
+  "forms": [
+   {
+    "traditional": "頭髮",
+    "transcriptions": {
+     "pinyin": "tóu fa",
+     "numeric": "tou2 fa5",
+     "wadegiles": "t'ou² fa",
+     "bopomofo": "ㄊㄡˊ ㄈㄚ˙",
+     "romatzyh": "tour fa"
+    },
+    "meanings": [
+     "hair (on the head)"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "一点儿",
+  "radical": "一",
+  "level": [
+   "newest-1",
+   "new-1"
+  ],
+  "frequency": 6921,
+  "pos": [
+   "mq"
+  ],
+  "forms": [
+   {
+    "traditional": "一點兒",
+    "transcriptions": {
+     "pinyin": "yī diǎn r",
+     "numeric": "yi1 dian3 r5",
+     "wadegiles": "i¹ tien³ r",
+     "bopomofo": "ㄧ ㄉㄧㄢˇ ㄦ˙",
+     "romatzyh": "i dean r"
+    },
+    "meanings": [
+     "erhua variant of 一点",
+     "a bit; a little bit",
+     "(used in negative expressions) (not) the least bit",
+     "(after an adjective, used to form the comparative) a bit more"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "以后",
+  "radical": "人",
+  "level": [
+   "newest-3",
+   "new-2",
+   "old-3"
+  ],
+  "frequency": 407,
+  "pos": [
+   "f"
+  ],
+  "forms": [
+   {
+    "traditional": "以後",
+    "transcriptions": {
+     "pinyin": "yǐ hòu",
+     "numeric": "yi3 hou4",
+     "wadegiles": "i³ hou⁴",
+     "bopomofo": "ㄧˇ ㄏㄡˋ",
+     "romatzyh": "yii how"
+    },
+    "meanings": [
+     "after",
+     "later",
+     "afterwards",
+     "following",
+     "later on",
+     "in the future"
+    ],
+    "classifiers": []
+   }
+  ]
+ },
+ {
+  "simplified": "有点儿",
+  "radical": "月",
+  "level": [
+   "newest-1",
+   "new-2"
+  ],
+  "frequency": 11175,
+  "pos": [],
+  "forms": [
+   {
+    "traditional": "有點兒",
+    "transcriptions": {
+     "pinyin": "yǒu diǎn r",
+     "numeric": "you3 dian3 r5",
+     "wadegiles": "yu³ tien³ r",
+     "bopomofo": "ㄧㄡˇ ㄉㄧㄢˇ ㄦ˙",
+     "romatzyh": "yeou dean r"
+    },
+    "meanings": [
+     "slightly",
+     "a little",
+     "somewhat"
+    ],
+    "classifiers": []
+   }
+  ]
+ }
+]

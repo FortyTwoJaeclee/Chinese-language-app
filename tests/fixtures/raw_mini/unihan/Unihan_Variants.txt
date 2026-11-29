@@ -1,0 +1,52 @@
+# Unicode Version 18.0.0
+U+4E00	kSemanticVariant	U+5F0C<kLau,kMatthews,kMeyerWempe U+58F9<kLau,kMatthews,kMeyerWempe
+U+4E7E	kSemanticVariant	U+4E79<kMorohashi:T U+4E81<kMorohashi:T
+U+4E7E	kSimplifiedVariant	U+4E7E U+5E72
+U+4E7E	kTraditionalVariant	U+4E7E
+U+513F	kSimplifiedVariant	U+513F
+U+513F	kTraditionalVariant	U+513F U+5152
+U+53D1	kTraditionalVariant	U+767C U+9AEE
+U+540E	kSimplifiedVariant	U+540E
+U+540E	kTraditionalVariant	U+540E U+5F8C
+U+5934	kSimplifiedVariant	U+5934
+U+5934	kTraditionalVariant	U+5934 U+982D
+U+5C61	kSimplifiedVariant	U+5C61
+U+5C61	kTraditionalVariant	U+5C61 U+5C62
+U+5C62	kSimplifiedVariant	U+5C61
+U+5E72	kSemanticVariant	U+2CEAD
+U+5E72	kSimplifiedVariant	U+5E72
+U+5E72	kTraditionalVariant	U+4E7E U+5E72 U+5E79
+U+5E79	kSemanticVariant	U+2CEAD
+U+5E79	kSimplifiedVariant	U+5E72
+U+5F8C	kSimplifiedVariant	U+540E
+U+611B	kSimplifiedVariant	U+7231
+U+65F6	kSemanticVariant	U+6642<kFenn U+65F9<kFenn
+U+65F6	kSimplifiedVariant	U+65F6
+U+65F6	kTraditionalVariant	U+65F6 U+6642
+U+6642	kSemanticVariant	U+65F6<kFenn U+65F9<kLau,kMatthews
+U+6642	kSimplifiedVariant	U+65F6
+U+6C92	kSemanticVariant	U+231F6<kKangXi:T
+U+6C92	kSimplifiedVariant	U+6CA1
+U+6CA1	kSimplifiedVariant	U+6CA1
+U+6CA1	kTraditionalVariant	U+6C92 U+6CA1
+U+70B9	kSemanticVariant	U+9EDE<kLau,kMatthews,kMeyerWempe
+U+70B9	kSimplifiedVariant	U+70B9
+U+70B9	kTraditionalVariant	U+70B9 U+9EDE
+U+7231	kTraditionalVariant	U+611B
+U+767C	kSimplifiedVariant	U+53D1
+U+7DAB	kSemanticVariant	U+7DDA<kHKGlyph,kLau,kMatthews,kMeyerWempe
+U+7DAB	kSimplifiedVariant	U+7EBF
+U+7DDA	kSemanticVariant	U+7DAB<kHKGlyph,kLau,kMatthews,kMeyerWempe
+U+7DDA	kSimplifiedVariant	U+7F10
+U+7E37	kSimplifiedVariant	U+7F15
+U+7EBF	kTraditionalVariant	U+7DAB
+U+7F15	kTraditionalVariant	U+7E37
+U+8FB9	kSemanticVariant	U+908A<kMatthews,kMeyerWempe
+U+8FB9	kSimplifiedVariant	U+8FB9
+U+8FB9	kTraditionalVariant	U+8FB9 U+908A
+U+908A	kSemanticVariant	U+8FB9<kMatthews,kMeyerWempe
+U+908A	kSimplifiedVariant	U+8FB9
+U+982D	kSimplifiedVariant	U+5934
+U+9AEE	kSimplifiedVariant	U+53D1
+U+9EDE	kSemanticVariant	U+70B9<kLau,kMatthews,kMeyerWempe
+U+9EDE	kSimplifiedVariant	U+70B9

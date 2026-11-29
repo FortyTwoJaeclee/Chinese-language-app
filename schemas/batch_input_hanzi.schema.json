@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "batch_input_hanzi.schema.json",
+  "title": "Hanzi localization batch input (batches/<set>/in_NNN.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_set",
+    "batch_no",
+    "batch_total",
+    "schema",
+    "instructions_ref",
+    "items"
+  ],
+  "properties": {
+    "batch_set": {
+      "enum": [
+        "level7_9",
+        "ext_simp",
+        "trad_only"
+      ]
+    },
+    "batch_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "batch_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema": {
+      "const": "loc_hanzi_v2"
+    },
+    "instructions_ref": {
+      "const": "docs/LOCALIZATION_GUIDE.md"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "char",
+          "category",
+          "hsk_band",
+          "pinyin_hint",
+          "unihan_mandarin",
+          "unihan_definition_en",
+          "mmah_definition_en",
+          "radical_equivalent",
+          "unihan_khangul",
+          "traditional_candidates",
+          "examples_hint",
+          "examples_source",
+          "cedict_hint"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "char": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "category": {
+            "enum": [
+              "hsk",
+              "ext_simp",
+              "traditional_only"
+            ]
+          },
+          "hsk_band": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7-9",
+              null
+            ]
+          },
+          "pinyin_hint": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unihan_mandarin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unihan_definition_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mmah_definition_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "radical_equivalent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unihan_khangul": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "traditional_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trad",
+                "unihan_khangul"
+              ],
+              "properties": {
+                "trad": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "unihan_khangul": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "examples_hint": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "word",
+                "trad_word",
+                "pinyin",
+                "meaning_en"
+              ],
+              "properties": {
+                "word": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "trad_word": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pinyin": {
+                  "type": "string"
+                },
+                "meaning_en": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "examples_source": {
+            "enum": [
+              "drkameleon",
+              "cedict",
+              "none"
+            ]
+          },
+          "cedict_hint": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "pinyin",
+                "definition_en"
+              ],
+              "properties": {
+                "pinyin": {
+                  "type": "string"
+                },
+                "definition_en": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "simplified_ref": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1
+            }
+          },
+          "sibling_traditionals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1
+            }
+          },
+          "inherited": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "char",
+                "readings",
+                "examples"
+              ],
+              "properties": {
+                "char": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "readings": {
+                  "type": "array"
+                },
+                "examples": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "category": {
+              "const": "traditional_only"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "simplified_ref",
+            "sibling_traditionals",
+            "inherited"
+          ],
+          "properties": {
+            "traditional_candidates": {
+              "maxItems": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

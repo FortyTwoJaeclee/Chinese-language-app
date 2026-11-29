@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog.schema.json",
+  "title": "pwa/data/catalog.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "hsk_standard",
+    "sources",
+    "totals",
+    "categories",
+    "chunks",
+    "word_chunks",
+    "search",
+    "audio"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "hsk_standard": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "hsk30_commit",
+        "unihan_version"
+      ],
+      "properties": {
+        "hsk30_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "unihan_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hanzi",
+        "hsk",
+        "ext_simp",
+        "traditional_only",
+        "words",
+        "audio_files"
+      ],
+      "properties": {
+        "hanzi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hsk": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ext_simp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "traditional_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audio_files": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label_ko",
+          "count"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "hsk",
+              "ext_simp",
+              "traditional_only"
+            ]
+          },
+          "label_ko": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "file",
+          "category",
+          "hsk_level",
+          "hsk_band",
+          "part",
+          "parts",
+          "label_ko",
+          "count",
+          "handwritten",
+          "id_first",
+          "id_last",
+          "bytes",
+          "sha256",
+          "chars"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^data/[a-z0-9_]+\\.json$"
+          },
+          "category": {
+            "enum": [
+              "hsk",
+              "ext_simp",
+              "traditional_only"
+            ]
+          },
+          "hsk_level": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "hsk_band": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7-9",
+              null
+            ]
+          },
+          "part": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "parts": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "label_ko": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "handwritten": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "id_first": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "id_last": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{12}$"
+          },
+          "chars": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "word_chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "file",
+          "hsk_level",
+          "hsk_band",
+          "part",
+          "parts",
+          "label_ko",
+          "count",
+          "id_first",
+          "id_last",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^words/[a-z0-9_]+\\.json$"
+          },
+          "hsk_level": {
+            "type": "integer"
+          },
+          "hsk_band": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7-9"
+            ]
+          },
+          "part": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "parts": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "label_ko": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "id_first": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "id_last": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{12}$"
+          }
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hanzi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "count",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^(data|words|audio)/[a-z0-9_]+\\.json$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{12}$"
+            }
+          }
+        },
+        "words": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "count",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^(data|words|audio)/[a-z0-9_]+\\.json$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{12}$"
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "count",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^(data|words|audio)/[a-z0-9_]+\\.json$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{12}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "hsk30": {
+    "repo": "https://github.com/krmanik/HSK-3.0.git",
+    "commit": "6d52713bac89a74917a26363e1963be1c79d2265"
+  },
+  "unihan": {
+    "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+    "version": "18.0.0"
+  },
+  "drkameleon": {
+    "url": "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/complete.json"
+  },
+  "makemeahanzi": {
+    "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/master/"
+  },
+  "files": {
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_1_hanzi.txt": "9ecaf501698a5d0c78302ad5b36160a289922bd78a83434b54077323cbebd738",
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_2_hanzi.txt": "55582ad65ecbda6467eab9e867325d1d78973ec44be4260f20b52788ca379412",
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_3_hanzi.txt": "b2cc6dd3fcddf9e420a78439819e838d24c342541c32976ed3ed742ce4441645",
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_4_hanzi.txt": "5f78de560e204350583b10f19cf7594ca4cd0e209354b7d3c02285a1ffcdfba5",
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_5_hanzi.txt": "fd31b9a801fdef849e98893c29aaa58dc190a7b7ee3c71382ecbacf43ff109c2",
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_6_hanzi.txt": "a07d1705b0b351fbbb705b791a524161239fc86469c7ee0e3afba2c3b2cdaa0b",
+    "HSK-3.0/New HSK (2025)/HSK Hanzi/HSK_Level_7-9_hanzi.txt": "c1ddb71962e686086d7a8e76b1428b13a00c6af5103d84e65d6fa8eaafa51d9d",
+    "HSK-3.0/New HSK (2025)/HSK Handwritten/HSK_Level_1-2_handwritten.txt": "d536e4450b420d34c61742b82479b768c72b468d7c922245f46cadceca5d2f2f",
+    "HSK-3.0/New HSK (2025)/HSK Handwritten/HSK_Level_3_handwritten.txt": "d6ff5ac7a68e9ed040c4cd772f08edd1f1bc0357e9b818fe82785de08fcec119",
+    "HSK-3.0/New HSK (2025)/HSK Handwritten/HSK_Level_4_handwritten.txt": "8a20cc296a3f0939267b71027ca5193ca5bc17018f259599783ae798588b45b9",
+    "HSK-3.0/New HSK (2025)/HSK Handwritten/HSK_Level_5_handwritten.txt": "91cdba8416977ac466abf2ccdacddceb289d4c10ad0bf1db326a3d32dfea1541",
+    "HSK-3.0/New HSK (2025)/HSK Handwritten/HSK_Level_6_handwritten.txt": "6296055b2a6bc2765c49f2d338682e5a86e074468e32d0b5057500201179c112",
+    "HSK-3.0/New HSK (2025)/HSK Handwritten/HSK_Level_7-9_handwritten.txt": "7dd91c7f0418c2ba212128a01f9126c6e0e7a643a70d716725cfd26bd8a9d759",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_1_words.txt": "e87632c25ce5bbe467cfceaebfc7cf5cd128f0e068a03bce74d30f700b240efd",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_2_words.txt": "541f5cc1398655746b762188d846dd0da91d7ebd265d61260dc5a0f51a06f180",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_3_words.txt": "0b4fb242100d34f15a86aab27b6febe9cee4be87f0875f546893b4a2205a60a2",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_4_words.txt": "a5a156b2531c5c9c8caf1d1c58d2df2bd268a3159e41dc9c1e8718089df38ffe",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_5_words.txt": "9d8d0f499ba2b6d1bedcc47897f0df7f16dd9aaaf1398e57955f69b12a12a914",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_6_words.txt": "e8b72a3730dd5a00812c71ed0e4f1c0a0c3f3f0b13e26277762d3a1d4f5332e0",
+    "HSK-3.0/New HSK (2025)/HSK Words/HSK_Level_7-9_words.txt": "abdc5c11b6fc6332909361d94b6c14452e7143e1364a43a8ae3a04ec8606fde1",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_1_words.txt": "02d551ce2024607d6bae3695581d74bd449574bb1759402a58e7de47817ff307",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_2_words.txt": "07ca5598cd394aedd2ba6819a67f0fe05ec25cc08e04d132a37ee0048fd3a5c0",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_3_words.txt": "b7d5d816d874e9bc73fce58c6d6b943c881df42cf305eff004e673bcf81177a1",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_4_words.txt": "b0352dd56a0a8f0cd18cca243e491be3a1ad4cc2d571ac78fa162a335fb236f4",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_5_words.txt": "7b4df8e13696e985fde3843c0597eff061084d4e8f9bfd9601d8e244b017a9ca",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_6_words.txt": "b6c8045e236d6e50b4412386b95db18cedf53a5d416c26c72d0df5ddf9cfbb8f",
+    "HSK-3.0/New HSK (2025)/HSK Words/temp/HSK_Level_7-9_words.txt": "2ce5a9dd45f02ef9840d82c4be5fb22f4ad0770afffd75fabd9e182e95626886",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_1.txt": "c290c53b56c5988013f7e3d8d86fb1a88aaea92e4f9d8360ee7313bbd5df8e84",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_2.txt": "cdf31fc7f42b965b6817bde9d60972121c784ec6a7052a367f3cadae2185a80c",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_3.txt": "67202343a866fe285d3fe7ec66c2041f9c2942e472621fb318034576a6ef969d",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_4.txt": "5c21f64b0d0b65c044ffb9c946b1ca2bd5520d156592c6c3a99acff184018250",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_5.txt": "75ebb9dfc30108446f4e37ca86c5d5c06cad33d11c3e44cf2f1e26b93a69e389",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_6.txt": "c7ae9231d7a887e5614f1420e263f839705125e85fee809da36147a24c37c890",
+    "HSK-3.0/New HSK (2025)/Anki xiehanzi/HSK_Level_7-9.txt": "8f103c3078acb7ab26d0f3bc6afcbedbdcfb602e014f7d3d843b8eb0a05d9a91",
+    "HSK-3.0/Scripts and data/freq_sim.txt": "0ffabd017b9e53fec8a28a96d96141b6c0a046515dc316e7370d606ad61623d7",
+    "HSK-3.0/Scripts and data/all_cedict.json": "26cd48cd6da85216993c3f57c333932e903f3e22efa9899323e7ebd20183efab",
+    "drkameleon/complete.json": "c869a0ce353279c9333d9b42c31fc3549785e8b40673dab57ee42bc99cd14131",
+    "makemeahanzi/graphics.txt": "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee",
+    "makemeahanzi/dictionary.txt": "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203",
+    "unihan/Unihan.zip": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
+    "unihan/Unihan_Readings.txt": "9d39995b5de714e8ce93716ed5d15eaa0792d68e407cdf8a0add2893b8f4150b",
+    "unihan/Unihan_Variants.txt": "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2"
+  },
+  "audio": {
+    "path": "HSK-3.0/New HSK (2025)/Audio",
+    "count": 10900,
+    "manifest_sha256": "71a0d329dc59d327157e3e618859edc5256f055d264d51274bba19b9360bc53f"
+  }
+}
