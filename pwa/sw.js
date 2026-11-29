@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hsk30-hanzi-pwa-v4';
+const CACHE_NAME = 'hsk30-hanzi-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
