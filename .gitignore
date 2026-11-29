@@ -1,7 +1,15 @@
-raw_data/
-dist/
-batches/
-.venv/
+# Generated / downloaded (no trailing slash so paths match even before the directory exists)
+/raw_data
+/dist
+/batches
+/.venv
+node_modules
 __pycache__/
 *.pyc
 inspect.txt
+*.keystore
+*.jks
+/android_capacitor/android
+.pytest_cache/
+*.part
+.DS_Store

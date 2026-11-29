@@ -11,7 +11,7 @@ and builds print-ready, level-split PDF workbooks with:
 
 Usage:
   python3 scripts/build_pdf.py --input master_hsk30_2025.json --out-dir dist/pdf
-  python3 scripts/build_pdf.py --input master_hsk30_2025.json --level 1 --handwritten-only
+  python3 scripts/build_pdf.py --catalog pwa/data/catalog.json --category hsk --level 1 --handwritten-only
   python3 scripts/build_pdf.py --input master_hsk30_2025.json --html-only
 '''
 
@@ -23,9 +23,24 @@ import json
 import math
 import shutil
 import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lib.geometry import is_safe_path_d  # noqa: E402
+
+
+def _band(c: Dict[str, Any]) -> str:
+    return c.get("hsk_band") or str(c["hsk_level"])
+
+
+def _check_paths(c: Dict[str, Any]) -> None:
+    for d in c["geometry"]["strokes"]:
+        if not is_safe_path_d(d):
+            raise ValueError(f"unsafe SVG path data for {c.get('char')!r}")
 
 
 def _esc(text: Any) -> str:
@@ -114,7 +129,7 @@ def render_character_card(c: Dict[str, Any]) -> str:
     strokes = c["geometry"]["strokes"]
     medians = c["geometry"]["medians"]
 
-    badges: List[str] = [f'<span class="badge badge-lvl">HSK {c["hsk_level"]}급</span>']
+    badges: List[str] = [f'<span class="badge badge-lvl">HSK {_esc(_band(c))}급</span>']
     if c.get("is_handwritten"):
         badges.append('<span class="badge badge-hw">필기 지정</span>')
     if c.get("is_polyphone"):
@@ -186,7 +201,7 @@ def render_character_card(c: Dict[str, Any]) -> str:
 </section>'''
 
 
-def build_level_html(level: int, chars: List[Dict[str, Any]], meta: Dict[str, Any]) -> str:
+def build_level_html(level: str, chars: List[Dict[str, Any]], meta: Dict[str, Any]) -> str:
     hw_cnt = sum(1 for c in chars if c.get("is_handwritten"))
     poly_cnt = sum(1 for c in chars if c.get("is_polyphone"))
     trad_1n_cnt = sum(1 for c in chars if c["qa_flags"].get("has_1_to_n_traditional"))
@@ -330,30 +345,52 @@ def build_level_html(level: int, chars: List[Dict[str, Any]], meta: Dict[str, An
 </html>'''
 
 
+def load_records(master_path: Optional[Path] = None, catalog_path: Optional[Path] = None,
+                 category: str = "hsk") -> tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    if catalog_path is not None:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        pwa = catalog_path.parent.parent
+        recs: List[Dict[str, Any]] = []
+        meta: Dict[str, Any] = {}
+        for ch in catalog["chunks"]:
+            if ch["category"] != category:
+                continue
+            d = json.loads((pwa / ch["file"]).read_text(encoding="utf-8"))
+            meta = meta or d["meta"]
+            recs += d["characters"]
+        return meta, recs
+    data = json.loads(master_path.read_text(encoding="utf-8"))
+    return data["meta"], data["characters"]
+
+
 def build_pdfs(
-    master_path: Path,
+    master_path: Optional[Path],
     out_dir: Path,
     target_levels: List[int] | None = None,
     handwritten_only: bool = False,
     html_only: bool = False,
+    catalog_path: Optional[Path] = None,
+    category: str = "hsk",
 ) -> List[Path]:
-    data = json.loads(master_path.read_text(encoding="utf-8"))
-    meta = data["meta"]
-    by_level: Dict[int, List[Dict[str, Any]]] = defaultdict(list)
+    meta, records = load_records(master_path, catalog_path, category)
+    by_level: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
 
-    for c in data["characters"]:
+    for c in records:
+        if c.get("hsk_level") is None:
+            continue  # ext_simp / traditional_only records have no HSK level
         if handwritten_only and not c.get("is_handwritten"):
             continue
         lvl = int(c["hsk_level"])
         if target_levels and lvl not in target_levels:
             continue
-        by_level[lvl].append(c)
+        _check_paths(c)
+        by_level[_band(c)].append(c)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs: List[Path] = []
-    html_files: List[tuple[int, Path]] = []
+    html_files: List[tuple[str, Path]] = []
 
-    for lvl in sorted(by_level.keys()):
+    for lvl in sorted(by_level.keys(), key=lambda b: int(b.split("-")[0])):
         chars = by_level[lvl]
         suffix = "_handwritten" if handwritten_only else ""
         html_path = out_dir / f"HSK30_2025_Level{lvl}{suffix}.html"
@@ -421,9 +458,12 @@ def build_pdfs(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Playwright HSK 3.0 Level PDF Builder")
-    parser.add_argument("--input", type=Path, required=True, help="Path to master_hsk30_2025.json")
+    src = parser.add_mutually_exclusive_group(required=True)
+    src.add_argument("--input", type=Path, help="Path to a master JSON (e.g. dist/master_all.json)")
+    src.add_argument("--catalog", type=Path, help="Path to pwa/data/catalog.json")
+    parser.add_argument("--category", default="hsk", choices=["hsk"], help="Catalog category to render")
     parser.add_argument("--out-dir", type=Path, default=Path("dist/pdf"))
-    parser.add_argument("--level", type=int, nargs="*", help="Filter specific HSK levels (e.g. --level 1 2)")
+    parser.add_argument("--level", type=int, nargs="*", help="Filter HSK levels (e.g. --level 1 2; 7 = band 7-9)")
     parser.add_argument("--handwritten-only", action="store_true")
     parser.add_argument("--html-only", action="store_true", help="Export print HTML without invoking Playwright")
     args = parser.parse_args()
@@ -434,6 +474,8 @@ def main() -> None:
         target_levels=args.level,
         handwritten_only=args.handwritten_only,
         html_only=args.html_only,
+        catalog_path=args.catalog,
+        category=args.category,
     )
     print(f"Done. Generated {len(out)} artifact(s) in {args.out_dir}")
 

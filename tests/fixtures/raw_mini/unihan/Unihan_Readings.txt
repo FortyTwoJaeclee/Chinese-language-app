@@ -1,0 +1,94 @@
+# Unicode Version 18.0.0
+U+4E00	kDefinition	one; a, an; alone
+U+4E00	kHangul	일:0E
+U+4E00	kMandarin	yī
+U+4E7E	kDefinition	dry; warming principle of the sun, penetrating and fertilizing, heavenly generative principle (male); trigram ☰; hexagram ䷀
+U+4E7E	kHangul	건:0E
+U+4E7E	kMandarin	qián gān
+U+5019	kDefinition	wait; expect; visit; greet
+U+5019	kHangul	후:0E
+U+5019	kMandarin	hòu
+U+513F	kDefinition	son, child; Kangxi radical 10
+U+513F	kHangul	인:N
+U+513F	kMandarin	ér
+U+53D1	kDefinition	issue, dispatch, send out; hair
+U+53D1	kMandarin	fā
+U+540E	kDefinition	queen, empress, sovereign; (simp. for 後) behind, rear, after
+U+540E	kHangul	후:0N
+U+540E	kMandarin	hòu
+U+5730	kDefinition	earth; soil, ground; region
+U+5730	kHangul	지:0E
+U+5730	kMandarin	de dì
+U+5934	kDefinition	head; top; chief, first; boss
+U+5934	kMandarin	tóu
+U+5C61	kDefinition	frequently, often, again and again
+U+5C61	kMandarin	lǚ
+U+5C62	kDefinition	frequently, often, again and again
+U+5C62	kHangul	누:0 루:0E
+U+5C62	kMandarin	lǚ
+U+5E72	kDefinition	oppose, offend; invade; dried
+U+5E72	kHangul	간:0E
+U+5E72	kMandarin	gàn
+U+5E79	kDefinition	trunk of tree or of human body
+U+5E79	kHangul	간:0E
+U+5E79	kMandarin	gàn
+U+5F8C	kDefinition	behind, rear, after; descendents
+U+5F8C	kHangul	후:0E
+U+5F8C	kMandarin	hòu
+U+5F97	kDefinition	obtain, get, gain, acquire
+U+5F97	kHangul	득:0E
+U+5F97	kMandarin	dé
+U+60C5	kDefinition	feeling, sentiment, emotion
+U+60C5	kHangul	정:0E
+U+60C5	kMandarin	qíng
+U+611B	kDefinition	love, be fond of, like
+U+611B	kHangul	애:0E
+U+611B	kMandarin	ài
+U+65F6	kDefinition	time, season; era, age, period
+U+65F6	kMandarin	shí
+U+6642	kDefinition	time, season; era, age, period
+U+6642	kHangul	시:0E
+U+6642	kMandarin	shí
+U+6709	kDefinition	have, own, possess; exist
+U+6709	kHangul	유:0E
+U+6709	kMandarin	yǒu
+U+6C92	kDefinition	not, have not, none; to drown, sink
+U+6C92	kHangul	몰:0E
+U+6C92	kMandarin	méi
+U+6CA1	kDefinition	not, have not, none; drown, sink
+U+6CA1	kMandarin	méi
+U+70B9	kDefinition	dot, speck, spot; point, degree
+U+70B9	kHangul	점:0N
+U+70B9	kMandarin	diǎn
+U+7231	kDefinition	love, be fond of, like
+U+7231	kMandarin	ài
+U+767C	kDefinition	issue, dispatch, send out, emit
+U+767C	kHangul	발:0E
+U+767C	kMandarin	fā
+U+7DAB	kDefinition	line, thread, wire; clue
+U+7DAB	kHangul	선:1N
+U+7DAB	kMandarin	xiàn
+U+7DDA	kDefinition	thread, line, wire; clue
+U+7DDA	kHangul	선:0E
+U+7DDA	kMandarin	xiàn
+U+7E37	kDefinition	thread; detailed, precise
+U+7E37	kHangul	누:0 루:0N
+U+7E37	kMandarin	lǚ
+U+7EBF	kDefinition	line, thread, wire; clue
+U+7EBF	kMandarin	xiàn
+U+7F15	kDefinition	thread; detailed, precise
+U+7F15	kMandarin	lǚ
+U+8FB9	kDefinition	edge, margin, side, border
+U+8FB9	kMandarin	biān
+U+908A	kDefinition	edge, margin, side, border
+U+908A	kHangul	변:0E
+U+908A	kMandarin	biān
+U+982D	kDefinition	head; top; chief, first; boss
+U+982D	kHangul	두:0E
+U+982D	kMandarin	tóu
+U+9AEE	kDefinition	hair
+U+9AEE	kHangul	발:0E
+U+9AEE	kMandarin	fà fǎ
+U+9EDE	kDefinition	dot, speck, spot; point, degree
+U+9EDE	kHangul	점:0E
+U+9EDE	kMandarin	diǎn

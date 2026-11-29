@@ -1,548 +1,489 @@
 #!/usr/bin/env python3
-"""
-HSK 3.0 (2025) Dual-Target Master ETL Pipeline
-----------------------------------------------
-Stage 1: Ingest SSOT from krmanik/HSK-3.0 (New HSK 2025 Hanzi & Handwritten lists)
-Stage 2: Join drkameleon (examples/pinyin/freq only; ignore level tags),
-         Unicode Unihan (kTraditionalVariant, kHangul),
-         Make Me a Hanzi (strokes, medians) with build-time Y-axis normalization.
-Stage 3: Export/merge 50-char Korean localization batches with strict schema validation.
+"""HSK 3.0 (2025) hanzi ETL — 9,574 characters in three categories (§3.4).
+
+    build           --data-dir raw_data --out dist/master_all.json [--ko-loc FILE...]
+                    [--categories hsk ext_simp traditional_only]
+    export-batches  --master dist/master_all.json --set {level7_9,ext_simp,trad_only}
+                    --out-dir batches/<set> [--batch-size 50] [--force]
+    split           --master dist/master_all.json --pwa-dir pwa [--require-complete]
+                    [--max-chunk-bytes 3145728]
+
+Exit codes: 0 ok · 1 validation/consistency failure · 2 SSOT / source integrity failure.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
-import math
-import re
-from datetime import datetime, timezone
+import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set
 
-RAW_ASCENT = 900.0
-TOKEN_RE = re.compile(r"[MmLlHhVvQqCcTtSsAaZz]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# Command parameter counts per SVG spec
-CMD_ARITY = {
-    "M": 2, "m": 2,
-    "L": 2, "l": 2,
-    "H": 1, "h": 1,
-    "V": 1, "v": 1,
-    "Q": 4, "q": 4,
-    "C": 6, "c": 6,
-    "T": 2, "t": 2,
-    "S": 4, "s": 4,
-    "A": 7, "a": 7,
-    "Z": 0, "z": 0,
-}
+from lib import constants as K  # noqa: E402
+from lib.geometry import normalize_medians, normalize_svg_path_y  # noqa: E402,F401  (re-exported)
+from lib.io import dumps, read_json, write_json_atomic  # noqa: E402
+from lib.pinyin import marks_to_numeric  # noqa: E402
+from lib.sources import (  # noqa: E402
+    Cedict, cedict_definitions, load_cedict, load_drkameleon, load_freq_sim, load_mmah, load_ssot_hanzi, unihan_dir,
+)
+from lib.unihan import (  # noqa: E402
+    Unihan, is_traditional_only, load_unihan, resolve_simplified_ref, traditional_variants_for,
+)
 
-
-def _fmt_num(val: float) -> str:
-    if abs(val - round(val)) < 1e-6:
-        return str(int(round(val)))
-    return f"{val:.2f}".rstrip("0").rstrip(".")
+INF = float("inf")
+BATCH_SETS = {"level7_9": "hsk", "ext_simp": "ext_simp", "trad_only": "traditional_only"}
 
 
-def normalize_svg_path_y(raw_path: str, ascent: float = RAW_ASCENT) -> str:
-    """
-    Transform a Make Me a Hanzi SVG path from font space (Y-up, ascent=900)
-    to standard top-left viewport space (0..1024, Y-down):
-        absolute y' = ascent - y
-        relative dy' = -dy
-    Handles chained implicit coordinates and all standard SVG path commands.
-    """
-    tokens = TOKEN_RE.findall(raw_path)
-    out: List[str] = []
-    idx = 0
-    current_cmd: Optional[str] = None
-
-    while idx < len(tokens):
-        tok = tokens[idx]
-        if tok in CMD_ARITY:
-            current_cmd = tok
-            idx += 1
-            if current_cmd in ("Z", "z"):
-                out.append(current_cmd)
-                continue
-        elif current_cmd is None:
-            raise ValueError(f"Malformed SVG path: unexpected token '{tok}' before command.")
-
-        arity = CMD_ARITY[current_cmd]
-        if idx + arity > len(tokens):
-            raise ValueError(f"Incomplete parameters for SVG command '{current_cmd}'.")
-
-        nums = [float(tokens[idx + k]) for k in range(arity)]
-        idx += arity
-        is_abs = current_cmd.isupper()
-
-        if current_cmd in ("M", "m", "L", "l", "T", "t"):
-            x, y = nums
-            y_new = (ascent - y) if is_abs else -y
-            out.append(f"{current_cmd} {_fmt_num(x)} {_fmt_num(y_new)}")
-            # SVG spec: subsequent coordinate pairs after M/m are implicit L/l
-            if current_cmd == "M":
-                current_cmd = "L"
-            elif current_cmd == "m":
-                current_cmd = "l"
-        elif current_cmd in ("H", "h"):
-            out.append(f"{current_cmd} {_fmt_num(nums[0])}")
-        elif current_cmd in ("V", "v"):
-            y_new = (ascent - nums[0]) if is_abs else -nums[0]
-            out.append(f"{current_cmd} {_fmt_num(y_new)}")
-        elif current_cmd in ("Q", "q", "S", "s"):
-            x1, y1, x2, y2 = nums
-            y1_new = (ascent - y1) if is_abs else -y1
-            y2_new = (ascent - y2) if is_abs else -y2
-            out.append(
-                f"{current_cmd} {_fmt_num(x1)} {_fmt_num(y1_new)} {_fmt_num(x2)} {_fmt_num(y2_new)}"
-            )
-        elif current_cmd in ("C", "c"):
-            x1, y1, x2, y2, x3, y3 = nums
-            y1_new = (ascent - y1) if is_abs else -y1
-            y2_new = (ascent - y2) if is_abs else -y2
-            y3_new = (ascent - y3) if is_abs else -y3
-            out.append(
-                f"{current_cmd} {_fmt_num(x1)} {_fmt_num(y1_new)} "
-                f"{_fmt_num(x2)} {_fmt_num(y2_new)} {_fmt_num(x3)} {_fmt_num(y3_new)}"
-            )
-        elif current_cmd in ("A", "a"):
-            rx, ry, rot, large_arc, sweep, x, y = nums
-            y_new = (ascent - y) if is_abs else -y
-            sweep_new = 0 if int(round(sweep)) == 1 else 1
-            out.append(
-                f"{current_cmd} {_fmt_num(rx)} {_fmt_num(ry)} {_fmt_num(-rot)} "
-                f"{int(round(large_arc))} {sweep_new} {_fmt_num(x)} {_fmt_num(y_new)}"
-            )
-
-    return " ".join(out)
+class SourceError(Exception):
+    pass
 
 
-def normalize_medians(
-    raw_medians: List[List[List[float]]], ascent: float = RAW_ASCENT
-) -> Tuple[List[List[List[float]]], List[Dict[str, Any]]]:
-    """
-    Transform raw Make Me a Hanzi median polylines into standard top-left 0..1024 space
-    and pre-compute stroke direction vectors for PWA grading and arrow indicators.
-    """
-    norm_medians: List[List[List[float]]] = []
-    vectors: List[Dict[str, Any]] = []
-
-    for stroke_pts in raw_medians:
-        transformed = [[round(float(x), 2), round(ascent - float(y), 2)] for x, y in stroke_pts]
-        norm_medians.append(transformed)
-
-        total_len = 0.0
-        for i in range(1, len(transformed)):
-            dx = transformed[i][0] - transformed[i - 1][0]
-            dy = transformed[i][1] - transformed[i - 1][1]
-            total_len += math.hypot(dx, dy)
-
-        start = transformed[0]
-        end = transformed[-1]
-        dx_net = end[0] - start[0]
-        dy_net = end[1] - start[1]
-        angle_deg = round(math.degrees(math.atan2(dy_net, dx_net)), 2)
-
-        vectors.append({
-            "start": start,
-            "end": end,
-            "length": round(total_len, 2),
-            "angle_deg": angle_deg,
-        })
-
-    return norm_medians, vectors
-
-
-def parse_unihan_readings(path: Path) -> Dict[str, List[str]]:
-    """Parse Unihan_Readings.txt and return {char: [kHangul readings]}."""
-    khangul_map: Dict[str, List[str]] = {}
-    if not path.exists():
-        return khangul_map
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if len(parts) >= 3 and parts[1] == "kHangul":
-            ch = chr(int(parts[0][2:], 16))
-            # Example: "발:0E" -> "발"
-            readings = [token.split(":")[0] for token in parts[2].split()]
-            khangul_map[ch] = list(dict.fromkeys(readings))
-    return khangul_map
-
-
-def parse_unihan_variants(path: Path) -> Dict[str, List[str]]:
-    """Parse Unihan_Variants.txt and return {simplified_char: [traditional_chars]}."""
-    trad_map: Dict[str, List[str]] = {}
-    if not path.exists():
-        return trad_map
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if len(parts) >= 3 and parts[1] == "kTraditionalVariant":
-            ch = chr(int(parts[0][2:], 16))
-            trads = []
-            for token in parts[2].split():
-                cp = token.split("<")[0]
-                if cp.startswith("U+"):
-                    trads.append(chr(int(cp[2:], 16)))
-            if trads:
-                trad_map[ch] = list(dict.fromkeys(trads))
-    return trad_map
-
-
-def load_makemeahanzi(graphics_path: Path, dict_path: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    graphics: Dict[str, Any] = {}
-    dictionary: Dict[str, Any] = {}
-    if graphics_path.exists():
-        for line in graphics_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                obj = json.loads(line)
-                graphics[obj["character"]] = obj
-    if dict_path.exists():
-        for line in dict_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                obj = json.loads(line)
-                dictionary[obj["character"]] = obj
-    return graphics, dictionary
-
-
-def load_drkameleon_index(complete_json_path: Path) -> Dict[str, List[Dict[str, Any]]]:
-    """
-    Index drkameleon complete.json strictly as a dictionary/example lookup source.
-    IMPORTANT: Level tags from drkameleon are intentionally ignored to prevent
-    HSK 3.0 (2021) vs HSK 3.0 (2025) version collision.
-    """
-    char_to_words: Dict[str, List[Dict[str, Any]]] = {}
-    if not complete_json_path.exists():
-        return char_to_words
-    entries = json.loads(complete_json_path.read_text(encoding="utf-8"))
-    for entry in entries:
-        word = entry.get("simplified", "")
-        freq = entry.get("frequency") or 999999
-        forms = entry.get("forms", [])
-        if not word or not forms:
-            continue
-        first_form = forms[0]
-        rec = {
-            "word": word,
-            "trad_word": first_form.get("traditional", word),
-            "pinyin": first_form.get("transcriptions", {}).get("pinyin", ""),
-            "pinyin_numeric": first_form.get("transcriptions", {}).get("numeric", ""),
-            "meanings_en": first_form.get("meanings", []),
-            "pos": entry.get("pos", []),
-            "frequency": freq,
-            "radical": entry.get("radical", ""),
-        }
-        for ch in set(word):
-            char_to_words.setdefault(ch, []).append(rec)
-    for ch in char_to_words:
-        char_to_words[ch].sort(key=lambda r: (len(r["word"]) == 1, r["frequency"]))
-    return char_to_words
-
-
-def load_ssot_hsk2025(
-    hsk_root: Path, levels: List[int]
-) -> List[Dict[str, Any]]:
-    """
-    Load Single Source of Truth (SSOT) character & handwritten lists strictly from
-    raw_data/HSK-3.0/New HSK (2025)/.
-    Never reads New HSK (2021) or drkameleon level tags.
-    """
-    base_2025 = hsk_root / "New HSK (2025)"
-    hanzi_dir = base_2025 / "HSK Hanzi"
-    hw_dir = base_2025 / "HSK Handwritten"
-
-    # Load handwritten set for requested levels
-    handwritten_set: set[str] = set()
-    hw_files: List[Path] = []
-    if any(lvl in (1, 2) for lvl in levels):
-        hw_files.append(hw_dir / "HSK_Level_1-2_handwritten.txt")
-    for lvl in levels:
-        if lvl in (3, 4, 5, 6):
-            hw_files.append(hw_dir / f"HSK_Level_{lvl}_handwritten.txt")
-    if any(lvl >= 7 for lvl in levels):
-        hw_files.append(hw_dir / "HSK_Level_7-9_handwritten.txt")
-
-    for p in hw_files:
-        if not p.exists():
-            raise FileNotFoundError(f"Missing New HSK (2025) handwritten file: {p}")
-        for line in p.read_text(encoding="utf-8").splitlines():
-            ch = line.strip().lstrip("\ufeff")
-            if len(ch) == 1:
-                handwritten_set.add(ch)
-
-    ssot_chars: List[Dict[str, Any]] = []
-    seen: set[str] = set()
-    for lvl in sorted(set(levels)):
-        if lvl in (1, 2, 3, 4, 5, 6):
-            p = hanzi_dir / f"HSK_Level_{lvl}_hanzi.txt"
-        else:
-            p = hanzi_dir / "HSK_Level_7-9_hanzi.txt"
-        if not p.exists():
-            raise FileNotFoundError(f"Missing New HSK (2025) hanzi file: {p}")
-        for line in p.read_text(encoding="utf-8").splitlines():
-            ch = line.strip().lstrip("\ufeff")
-            if len(ch) != 1 or ch in seen:
-                continue
-            seen.add(ch)
-            ssot_chars.append({
-                "char": ch,
-                "hsk_level": lvl,
-                "is_handwritten": ch in handwritten_set,
-            })
-
-    return ssot_chars
-
-
-def build_master_skeleton(
-    ssot_chars: List[Dict[str, Any]],
-    graphics: Dict[str, Any],
-    mmah_dict: Dict[str, Any],
-    khangul_map: Dict[str, List[str]],
-    trad_map: Dict[str, List[str]],
-    word_index: Dict[str, List[Dict[str, Any]]],
-    ko_localization: Optional[Dict[str, Any]] = None,
-) -> Dict[str, Any]:
-    """Assemble the complete master_hsk30_2025.json object."""
-    ko_localization = ko_localization or {}
-    seen_chars = set()
-    records: List[Dict[str, Any]] = []
-
-    for idx, item in enumerate(ssot_chars, start=1):
-        ch = item["char"]
-        if ch in seen_chars:
-            continue
-        seen_chars.add(ch)
-
-        gfx = graphics.get(ch)
-        d_info = mmah_dict.get(ch, {})
-        svg_missing = gfx is None
-
-        if gfx:
-            norm_strokes = [normalize_svg_path_y(p) for p in gfx["strokes"]]
-            norm_medians, stroke_vectors = normalize_medians(gfx["medians"])
-        else:
-            norm_strokes, norm_medians, stroke_vectors = [], [], []
-
-        trads = trad_map.get(ch, [ch])
-        loc = ko_localization.get(ch, {})
-
-        trad_variants_out = []
-        for t in trads:
-            t_loc = loc.get("traditional_variants", {}).get(t, {})
-            trad_variants_out.append({
-                "trad": t,
-                "is_same_as_simplified": (t == ch),
-                "unihan_khangul": khangul_map.get(t, khangul_map.get(ch, [])),
-                "hun_eum_ko": t_loc.get("hun_eum_ko", "TODO"),
-                "distinction_note_ko": t_loc.get("distinction_note_ko"),
-            })
-
-        # Select top 3 multi-character example words from drkameleon (fallback to single-char)
-        all_words = word_index.get(ch, [])
-        candidates = [w for w in all_words if len(w["word"]) >= 2][:3]
-        if not candidates and all_words:
-            candidates = all_words[:1]
-        if "examples" in loc:
-            examples_out = loc["examples"]
-        else:
-            examples_out = [
-                {
-                    "word": w["word"],
-                    "trad_word": w["trad_word"],
-                    "pinyin": w["pinyin"],
-                    "meaning_ko": "TODO: " + "; ".join(w["meanings_en"][:2]),
-                }
-                for w in candidates
-            ]
-
-        freq_rank = item.get("frequency_rank")
-        if freq_rank is None and all_words:
-            single = [w["frequency"] for w in all_words if w["word"] == ch and w["frequency"] < 999999]
-            if single:
-                freq_rank = int(min(single))
-            else:
-                valid = [w["frequency"] for w in all_words if w["frequency"] < 999999]
-                if valid:
-                    freq_rank = int(min(valid))
-
-        readings_out = loc.get("readings") or [
-            {
-                "pinyin": py,
-                "pinyin_numeric": "",
-                "modern_meanings_ko": ["TODO: " + d_info.get("definition", "")],
-                "pos": [],
-                "usage_note_ko": None,
-            }
-            for py in (d_info.get("pinyin") or [""])
-        ]
-
-        records.append({
-            "id": len(records) + 1,
-            "char": ch,
-            "codepoint": f"U+{ord(ch):04X}",
-            "hsk_level": int(item["hsk_level"]),
-            "is_handwritten": bool(item.get("is_handwritten", False)),
-            "frequency_rank": freq_rank,
-            "radical": d_info.get("radical") or item.get("radical") or ch,
-            "stroke_count": len(norm_strokes) if norm_strokes else int(item.get("stroke_count", 0)),
-            "is_polyphone": len(readings_out) > 1,
-            "readings": readings_out,
-            "traditional_variants": trad_variants_out,
-            "examples": examples_out,
-            "geometry": {
-                "viewBox": "0 0 1024 1024",
-                "strokes": norm_strokes,
-                "medians": norm_medians,
-                "stroke_vectors": stroke_vectors,
-            },
-            "qa_flags": {
-                "has_1_to_n_traditional": len(trad_variants_out) > 1,
-                "has_meaning_divergence_ko_zh": bool(loc.get("has_meaning_divergence_ko_zh", False)),
-                "svg_missing": svg_missing,
-                "verified_human": bool(loc.get("verified_human", False)),
-            },
-        })
-
-    return {
-        "meta": {
-            "schema_version": "1.0.0",
-            "ssot_source": "krmanik/HSK-3.0 (New HSK 2025)",
-            "hsk_standard": "HSK 3.0 (2025)",
-            "coordinate_system": {
-                "origin": "top-left",
-                "width": 1024,
-                "height": 1024,
-                "y_axis_inverted_from_raw": True,
-                "raw_transform_formula": "y_norm = 900 - y_raw",
-            },
-            "total_characters": len(records),
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-        },
-        "characters": records,
-    }
-
-
-def export_localization_batches(master: Dict[str, Any], out_dir: Path, batch_size: int = 50) -> List[Path]:
-    """Slice unlocalized entries into deterministic 50-char LLM batch payloads."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    chars = master["characters"]
-    created: List[Path] = []
-    for start in range(0, len(chars), batch_size):
-        chunk = chars[start : start + batch_size]
-        payload = [
-            {
-                "id": c["id"],
-                "char": c["char"],
-                "hsk_level": c["hsk_level"],
-                "readings_hint": [r["pinyin"] for r in c["readings"]],
-                "traditional_candidates": [
-                    {"trad": tv["trad"], "unihan_khangul": tv["unihan_khangul"]}
-                    for tv in c["traditional_variants"]
-                ],
-                "examples_hint": c["examples"],
-            }
-            for c in chunk
-        ]
-        batch_path = out_dir / f"ko_batch_{start+1:04d}_{start+len(chunk):04d}.json"
-        batch_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        created.append(batch_path)
-    return created
-
+# =============================================================== loading
 
 def load_ko_localizations(paths: Optional[List[Path]]) -> Dict[str, Any]:
-    """Merge one or more Korean localization JSON dictionaries keyed by simplified char."""
     merged: Dict[str, Any] = {}
-    if not paths:
-        return merged
-    for p in paths:
-        if not p.exists():
+    for p in paths or []:
+        if not Path(p).exists():
             raise FileNotFoundError(f"Missing localization file: {p}")
-        data = json.loads(p.read_text(encoding="utf-8"))
+        data = read_json(p)
         if not isinstance(data, dict):
             raise ValueError(f"Localization file {p} must be a JSON object keyed by char.")
         merged.update(data)
     return merged
 
 
-def print_summary(master: Dict[str, Any], out_path: Path) -> None:
-    chars = master["characters"]
-    by_level: Dict[int, Dict[str, int]] = {}
-    svg_missing_list: List[str] = []
-    count_1n = 0
-    count_poly = 0
+def classify(ssot: List[Dict[str, Any]], graphics: Dict[str, Any], u: Unihan) -> Dict[str, List[str]]:
+    hsk = [s["char"] for s in ssot]
+    hset = set(hsk)
+    missing = [c for c in hsk if c not in graphics]
+    if missing:
+        raise SourceError(f"{len(missing)} HSK characters have no Make Me a Hanzi graphics: {''.join(missing[:30])}")
+    rest = [c for c in graphics if c not in hset]
+    trad = [c for c in rest if is_traditional_only(c, u.ksimp)]
+    tset = set(trad)
+    ext = [c for c in rest if c not in tset]
+    return {"hsk": hsk, "ext_simp": ext, "traditional_only": trad}
 
-    for c in chars:
-        lvl = c["hsk_level"]
-        slot = by_level.setdefault(lvl, {"total": 0, "handwritten": 0})
-        slot["total"] += 1
-        if c["is_handwritten"]:
-            slot["handwritten"] += 1
-        if c["qa_flags"]["svg_missing"]:
-            svg_missing_list.append(c["char"])
-        if c["qa_flags"]["has_1_to_n_traditional"]:
-            count_1n += 1
-        if c["is_polyphone"]:
-            count_poly += 1
 
-    size_bytes = out_path.stat().st_size if out_path.exists() else 0
-    print("=== ETL Summary ===")
-    for lvl in sorted(by_level):
-        s = by_level[lvl]
-        print(f"  HSK {lvl}: {s['total']} chars (is_handwritten={s['handwritten']})")
-    print(f"  Total: {len(chars)} chars")
-    print(f"  svg_missing ({len(svg_missing_list)}): {svg_missing_list}")
-    print(f"  has_1_to_n_traditional: {count_1n}")
-    print(f"  is_polyphone: {count_poly}")
-    print(f"  Output: {out_path} ({size_bytes:,} bytes / {size_bytes / (1024 * 1024):.2f} MB)")
+def _cedict_char_index(cedict: Cedict) -> Dict[str, List[str]]:
+    idx: Dict[str, List[str]] = {}
+    for w in cedict.by_simp:
+        if len(w) >= 2:
+            for ch in set(w):
+                idx.setdefault(ch, []).append(w)
+    for lst in idx.values():
+        lst.sort(key=lambda w: (len(w), w))
+    return idx
+
+
+def _pinyin_hints(ch: str, mmah_dict: Dict[str, Any], u: Unihan) -> List[str]:
+    py = list((mmah_dict.get(ch) or {}).get("pinyin") or [])
+    if not py:
+        py = list(u.mandarin.get(ch, []))
+    if not py and ch in K.RADICAL_EQUIV:
+        eq = K.RADICAL_EQUIV[ch]
+        py = list((mmah_dict.get(eq) or {}).get("pinyin") or u.mandarin.get(eq, []))
+    return list(dict.fromkeys(py))
+
+
+def _todo(en: Optional[str]) -> str:
+    return "TODO: " + (en or "").strip()
+
+
+# =============================================================== build
+
+def build_master(
+    data_dir: Path,
+    ko_loc: Optional[Dict[str, Any]] = None,
+    categories: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    ko_loc = ko_loc or {}
+    categories = categories or list(K.CATEGORIES)
+    ssot = load_ssot_hanzi(data_dir)
+    graphics, mmah_dict = load_mmah(data_dir)
+    u = load_unihan(unihan_dir(data_dir))
+    freq = load_freq_sim(data_dir)
+    char_words, _ = load_drkameleon(data_dir)
+    cedict = load_cedict(data_dir)
+    cedict_chars = _cedict_char_index(cedict)
+
+    cats = classify(ssot, graphics, u)
+    ssot_by_char = {s["char"]: s for s in ssot}
+    cat_of = {c: k for k, lst in cats.items() for c in lst}
+
+    def sort_key_simp(c: str):
+        return (0 if cat_of.get(c) == "hsk" else 1, freq.get(c, INF), ord(c))
+
+    in_simp_dataset = lambda c: cat_of.get(c) in ("hsk", "ext_simp")  # noqa: E731
+
+    ext_sorted = sorted(cats["ext_simp"], key=lambda c: (freq.get(c, INF), ord(c)))
+    ids: Dict[str, int] = {}
+    for c in cats["hsk"] + ext_sorted:
+        ids[c] = len(ids) + 1
+    resolved = {t: resolve_simplified_ref(t, u, cedict.t2s, in_simp_dataset, sort_key_simp) for t in cats["traditional_only"]}
+    trad_sorted = sorted(
+        cats["traditional_only"],
+        key=lambda t: (min([ids[r] for r in resolved[t]["simplified_ref"] if r in ids] or [INF]), ord(t)),
+    )
+    for c in trad_sorted:
+        ids[c] = len(ids) + 1
+    order = cats["hsk"] + ext_sorted + trad_sorted
+
+    dropped_self = 0
+    records: List[Dict[str, Any]] = []
+    hints: Dict[str, Any] = {}
+    for ch in order:
+        cat = cat_of[ch]
+        if cat not in categories:
+            continue
+        gfx = graphics[ch]
+        d_info = mmah_dict.get(ch, {})
+        strokes = [normalize_svg_path_y(p) for p in gfx["strokes"]]
+        medians, vectors = normalize_medians(gfx["medians"])
+        loc = ko_loc.get(ch, {})
+        py_hints = _pinyin_hints(ch, mmah_dict, u)
+        def_en = d_info.get("definition") or u.definition.get(ch) or ""
+
+        # ---- readings
+        if loc.get("readings"):
+            readings = [dict(r, pos=K.normalize_pos(r.get("pos"))) for r in loc["readings"]]
+            readings = [{
+                "pinyin": r["pinyin"], "pinyin_numeric": r["pinyin_numeric"],
+                "modern_meanings_ko": r["modern_meanings_ko"], "pos": r["pos"],
+                "usage_note_ko": r.get("usage_note_ko"),
+            } for r in readings]
+        else:
+            readings = [{
+                "pinyin": py, "pinyin_numeric": marks_to_numeric(py),
+                "modern_meanings_ko": [_todo(def_en)], "pos": [], "usage_note_ko": None,
+            } for py in (py_hints or [""])]
+
+        # ---- example hints
+        if cat == "traditional_only":
+            ex_words = [w for w in cedict.by_trad_char.get(ch, []) if ch not in w]
+            ex_words = sorted(dict.fromkeys(ex_words), key=lambda w: (len(w), w))[:6]
+            ex_hint = []
+            for w in ex_words:
+                e = cedict.by_simp[w]
+                defs = cedict_definitions(e)
+                ex_hint.append({"word": w, "trad_word": e.get("traditional") or w,
+                                "pinyin": defs[0]["pinyin"] if defs else "",
+                                "meaning_en": defs[0]["definition_en"] if defs else ""})
+            ex_source = "cedict" if ex_hint else "none"
+        else:
+            dk = [w for w in char_words.get(ch, []) if len(w["word"]) >= 2][:6]
+            if dk:
+                ex_hint = [{"word": w["word"], "trad_word": w["trad_word"], "pinyin": w["pinyin"],
+                            "meaning_en": "; ".join(w["meanings_en"][:2])} for w in dk]
+                ex_source = "drkameleon"
+            else:
+                ex_hint = []
+                for w in cedict_chars.get(ch, [])[:6]:
+                    e = cedict.by_simp[w]
+                    defs = cedict_definitions(e)
+                    ex_hint.append({"word": w, "trad_word": e.get("traditional") or w,
+                                    "pinyin": defs[0]["pinyin"] if defs else "",
+                                    "meaning_en": defs[0]["definition_en"] if defs else ""})
+                ex_source = "cedict" if ex_hint else "none"
+        if loc.get("examples"):
+            examples = loc["examples"]
+        else:
+            examples = [{"word": h["word"], "trad_word": h["trad_word"], "pinyin": h["pinyin"],
+                         "meaning_ko": _todo(h["meaning_en"])} for h in ex_hint[:3]]
+
+        # ---- traditional variants
+        tv_out: List[Dict[str, Any]] = []
+        if cat != "traditional_only":
+            kept = traditional_variants_for(ch, u.ktrad)
+            loc_tv = loc.get("traditional_variants", {}) or {}
+            dropped_self += sum(1 for t in loc_tv if t not in kept)
+            for t in kept:
+                tl = loc_tv.get(t, {})
+                tv_out.append({
+                    "trad": t,
+                    "is_same_as_simplified": t == ch,
+                    "unihan_khangul": list(u.khangul.get(t, [])),
+                    "hun_eum_ko": tl.get("hun_eum_ko") or _todo("/".join(u.khangul.get(t, []))),
+                    "distinction_note_ko": tl.get("distinction_note_ko"),
+                })
+
+        ss = ssot_by_char.get(ch)
+        rec: Dict[str, Any] = {
+            "id": ids[ch],
+            "char": ch,
+            "codepoint": f"U+{ord(ch):04X}",
+            "category": cat,
+            "hsk_level": ss["hsk_level"] if ss else None,
+            "hsk_band": ss["hsk_band"] if ss else None,
+            "is_handwritten": bool(ss and ss["is_handwritten"]),
+            "frequency_rank": freq.get(ch),
+            "radical": d_info.get("radical") or ch,
+            "stroke_count": len(strokes),
+            "is_polyphone": len(readings) > 1,
+            "readings": readings,
+            "traditional_variants": tv_out,
+            "examples": examples,
+        }
+        if cat == "traditional_only":
+            r = resolved[ch]
+            rec.update({
+                "simplified_ref": r["simplified_ref"],
+                "simplified_ref_resolved": r["simplified_ref_resolved"],
+                "unihan_simplified_variant": list(u.ksimp.get(ch, [])),
+                "unihan_khangul": list(u.khangul.get(ch, [])),
+                "hun_eum_ko": loc.get("hun_eum_ko") or _todo("/".join(u.khangul.get(ch, []))),
+                "distinction_note_ko": loc.get("distinction_note_ko") or _todo(def_en),
+                "sibling_traditionals": r["sibling_traditionals"],
+            })
+            one_to_n = len(r["sibling_traditionals"]) > 0
+        else:
+            one_to_n = len(tv_out) > 1
+        rec["geometry"] = {"viewBox": K.VIEWBOX, "strokes": strokes, "medians": medians, "stroke_vectors": vectors}
+        rec["qa_flags"] = {
+            "has_1_to_n_traditional": one_to_n,
+            "has_meaning_divergence_ko_zh": bool(loc.get("has_meaning_divergence_ko_zh", False)),
+            "svg_missing": False,
+            "verified_human": bool(loc.get("verified_human", False)),
+            "is_radical_form": ch in K.RADICAL_EQUIV,
+        }
+        records.append(rec)
+        hints[ch] = {
+            "pinyin_hint": py_hints,
+            "unihan_mandarin": " ".join(u.mandarin.get(ch, [])) or None,
+            "unihan_definition_en": u.definition.get(ch),
+            "mmah_definition_en": d_info.get("definition"),
+            "radical_equivalent": K.RADICAL_EQUIV.get(ch),
+            "examples_hint": ex_hint,
+            "examples_source": ex_source,
+            "cedict_hint": cedict_definitions(cedict.by_simp[ch]) if ch in cedict.by_simp else [],
+        }
+
+    summary = summarize(records, dropped_self)
+    return {
+        "meta": {
+            "schema_version": K.SCHEMA_VERSION,
+            "ssot_source": K.SSOT_SOURCE,
+            "hsk_standard": K.HSK_STANDARD,
+            "coordinate_system": K.COORDINATE_SYSTEM,
+            "sources": {"hsk30_commit": K.HSK30_COMMIT, "unihan_version": u.version or K.UNIHAN_VERSION},
+            "category_counts": {k: len(v) for k, v in cats.items()},
+            "summary": summary,
+        },
+        "characters": records,
+        "hints": hints,
+    }
+
+
+def is_complete(rec: Dict[str, Any]) -> bool:
+    if "TODO" in dumps(rec):
+        return False
+    if not rec["examples"]:
+        return False
+    if rec["category"] == "traditional_only":
+        for k in ("simplified_ref", "hun_eum_ko", "distinction_note_ko", "sibling_traditionals"):
+            if k not in rec or rec[k] in (None, "") or (k == "simplified_ref" and not rec[k]):
+                return False
+    return True
+
+
+def summarize(records: List[Dict[str, Any]], dropped_self: int) -> Dict[str, Any]:
+    out: Dict[str, Any] = {"categories": {}, "dropped_self_variant_loc": dropped_self}
+    for cat in K.CATEGORIES:
+        rs = [r for r in records if r["category"] == cat]
+        out["categories"][cat] = {
+            "total": len(rs),
+            "localized": sum(1 for r in rs if is_complete(r)),
+            "one_to_n": sum(1 for r in rs if r["qa_flags"]["has_1_to_n_traditional"]),
+        }
+    out["one_to_n_hsk_1_6"] = sum(
+        1 for r in records if r["category"] == "hsk" and (r["hsk_level"] or 9) <= 6 and r["qa_flags"]["has_1_to_n_traditional"]
+    )
+    out["simplified_ref_unresolved"] = sum(
+        1 for r in records if r["category"] == "traditional_only" and not r["simplified_ref_resolved"]
+    )
+    if records:
+        out["id_range"] = [records[0]["id"], records[-1]["id"]]
+    return out
+
+
+def print_summary(master: Dict[str, Any], out: Path) -> None:
+    s = master["meta"]["summary"]
+    print("=== ETL build summary ===")
+    for cat, v in s["categories"].items():
+        print(f"  {cat:17s} localized {v['localized']:5d}/{v['total']:5d}   1:N {v['one_to_n']}")
+    print(f"  1:N HSK 1-6: {s['one_to_n_hsk_1_6']}   dropped self-variant loc entries: {s['dropped_self_variant_loc']}")
+    print(f"  simplified_ref unresolved (traditional_only): {s['simplified_ref_unresolved']}")
+    if "id_range" in s:
+        print(f"  global id range: {s['id_range'][0]}..{s['id_range'][1]}")
+    size = out.stat().st_size if out.exists() else 0
+    print(f"  output: {out} ({size:,} bytes)")
+
+
+def cmd_build(args) -> int:
+    try:
+        ko = load_ko_localizations(args.ko_loc)
+        master = build_master(args.data_dir, ko, args.categories)
+    except (SourceError, FileNotFoundError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 2
+    cc = master["meta"]["category_counts"]
+    expected = K.CATEGORY_COUNTS
+    if cc != expected:
+        print(f"ERROR: category counts {cc} != expected {expected}", file=sys.stderr)
+        return 2
+    write_json_atomic(args.out, master)
+    print_summary(master, args.out)
+    return 0
+
+
+# =============================================================== export-batches
+
+def _items_for_set(master: Dict[str, Any], set_name: str) -> List[Dict[str, Any]]:
+    cat = BATCH_SETS[set_name]
+    rs = [r for r in master["characters"] if r["category"] == cat]
+    if set_name == "level7_9":
+        rs = [r for r in rs if r["hsk_band"] == "7-9"]
+    return sorted(rs, key=lambda r: r["id"])
+
+
+def make_batch_item(rec: Dict[str, Any], master: Dict[str, Any], by_char: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    h = master["hints"][rec["char"]]
+    item = {
+        "id": rec["id"], "char": rec["char"], "category": rec["category"], "hsk_band": rec["hsk_band"],
+        "pinyin_hint": h["pinyin_hint"], "unihan_mandarin": h["unihan_mandarin"],
+        "unihan_definition_en": h["unihan_definition_en"], "mmah_definition_en": h["mmah_definition_en"],
+        "radical_equivalent": h["radical_equivalent"],
+        "unihan_khangul": rec.get("unihan_khangul")
+        if rec["category"] == "traditional_only" else next((t["unihan_khangul"] for t in rec["traditional_variants"] if t["is_same_as_simplified"]), []),
+        "traditional_candidates": [{"trad": t["trad"], "unihan_khangul": t["unihan_khangul"]} for t in rec["traditional_variants"]],
+        "examples_hint": h["examples_hint"], "examples_source": h["examples_source"], "cedict_hint": h["cedict_hint"],
+    }
+    if rec["category"] == "traditional_only":
+        inherited = []
+        for s in rec["simplified_ref"]:
+            r = by_char.get(s)
+            if r and r["category"] != "traditional_only" and is_complete(r):
+                inherited.append({"char": s, "readings": r["readings"], "examples": r["examples"]})
+        item.update({"simplified_ref": rec["simplified_ref"], "sibling_traditionals": rec["sibling_traditionals"],
+                     "inherited": inherited})
+    return item
+
+
+def cmd_export_batches(args) -> int:
+    master = read_json(args.master)
+    by_char = {r["char"]: r for r in master["characters"]}
+    recs = _items_for_set(master, args.set)
+    if args.set == "trad_only":
+        bad = [r["char"] for r in recs if r["simplified_ref"] and r["simplified_ref"][0] in by_char
+               and not is_complete(by_char[r["simplified_ref"][0]])]
+        if bad:
+            print(f"ERROR: {len(bad)} traditional_only items have an unlocalized simplified_ref[0]: {''.join(bad[:30])}")
+            return 1
+    items = [make_batch_item(r, master, by_char) for r in recs]
+    bs = args.batch_size
+    total = (len(items) + bs - 1) // bs
+    out_dir: Path = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    conflicts = 0
+    for n in range(total):
+        payload = {"batch_set": args.set, "batch_no": n + 1, "batch_total": total, "schema": "loc_hanzi_v2",
+                   "instructions_ref": "docs/LOCALIZATION_GUIDE.md", "items": items[n * bs:(n + 1) * bs]}
+        p = out_dir / f"in_{n + 1:03d}.json"
+        text = dumps(payload, minify=False) + "\n"
+        if p.exists() and p.read_text(encoding="utf-8") != text and not args.force:
+            print(f"ERROR: {p} exists and differs (use --force to overwrite)")
+            conflicts += 1
+            continue
+        p.write_text(text, encoding="utf-8")
+    if conflicts:
+        return 1
+    manifest = {"set": args.set, "batch_size": bs, "batch_total": total, "item_count": len(items),
+                "items_sha256": hashlib.sha256(dumps(items).encode("utf-8")).hexdigest()}
+    write_json_atomic(out_dir / "manifest.json", manifest, minify=False)
+    print(f"Exported {total} batches ({len(items)} items) to {out_dir}")
+    return 0
+
+
+# =============================================================== split
+
+def chunk_payload(plan: Dict[str, Any], recs: List[Dict[str, Any]]) -> Dict[str, Any]:
+    return {
+        "meta": {
+            "schema_version": K.SCHEMA_VERSION, "ssot_source": K.SSOT_SOURCE, "hsk_standard": K.HSK_STANDARD,
+            "coordinate_system": K.COORDINATE_SYSTEM, "chunk_key": plan["key"], "category": plan["category"],
+            "hsk_level": plan["hsk_level"], "hsk_band": plan["hsk_band"], "part": plan["part"], "parts": plan["parts"],
+            "total_characters": len(recs), "id_first": recs[0]["id"], "id_last": recs[-1]["id"],
+        },
+        "characters": recs,
+    }
+
+
+def cmd_split(args) -> int:
+    master = read_json(args.master)
+    by_id = {r["id"]: r for r in master["characters"]}
+    written, skipped, errors = [], [], 0
+    for plan in K.CHUNK_PLAN:
+        recs = [by_id[i] for i in range(plan["id_first"], plan["id_last"] + 1) if i in by_id]
+        if len(recs) != plan["count"]:
+            skipped.append((plan["key"], f"{len(recs)}/{plan['count']} records present"))
+            continue
+        incomplete = [r["char"] for r in recs if not is_complete(r)]
+        if incomplete:
+            skipped.append((plan["key"], f"{len(incomplete)} incomplete records"))
+            continue
+        bad_cat = [r["char"] for r in recs if r["category"] != plan["category"]]
+        if bad_cat:
+            print(f"ERROR: chunk {plan['key']} contains wrong-category records: {''.join(bad_cat[:20])}")
+            errors += 1
+            continue
+        payload = chunk_payload(plan, recs)
+        data = dumps(payload).encode("utf-8")
+        if len(data) > args.max_chunk_bytes:
+            print(f"ERROR: chunk {plan['key']} is {len(data):,} bytes > limit {args.max_chunk_bytes:,}")
+            errors += 1
+            continue
+        n = write_json_atomic(args.pwa_dir / plan["file"], payload)
+        written.append((plan["key"], plan["file"], n))
+    for key, file, n in written:
+        print(f"  wrote {key:12s} {file} ({n:,} bytes)")
+    for key, why in skipped:
+        print(f"  WARN skipped {key}: {why}")
+    print(f"Split: {len(written)} chunks written, {len(skipped)} skipped, {errors} errors")
+    if errors:
+        return 1
+    if args.require_complete and skipped:
+        print("ERROR: --require-complete and some chunks are incomplete")
+        return 1
+    return 0
+
+
+# =============================================================== CLI
+
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--data-dir", type=Path, default=Path("raw_data"))
+    b.add_argument("--out", type=Path, default=Path("dist/master_all.json"))
+    b.add_argument("--ko-loc", type=Path, nargs="*", default=None)
+    b.add_argument("--categories", nargs="+", choices=K.CATEGORIES, default=None)
+    e = sub.add_parser("export-batches")
+    e.add_argument("--master", type=Path, default=Path("dist/master_all.json"))
+    e.add_argument("--set", required=True, choices=sorted(BATCH_SETS))
+    e.add_argument("--out-dir", type=Path, required=True)
+    e.add_argument("--batch-size", type=int, default=50)
+    e.add_argument("--force", action="store_true")
+    s = sub.add_parser("split")
+    s.add_argument("--master", type=Path, default=Path("dist/master_all.json"))
+    s.add_argument("--pwa-dir", type=Path, default=Path("pwa"))
+    s.add_argument("--require-complete", action="store_true")
+    s.add_argument("--max-chunk-bytes", type=int, default=K.CHUNK_MAX_BYTES)
+    args = ap.parse_args(argv)
+    return {"build": cmd_build, "export-batches": cmd_export_batches, "split": cmd_split}[args.cmd](args)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="HSK 3.0 (2025) Dual-Target ETL Pipeline")
-    parser.add_argument("--data-dir", type=Path, default=Path("./raw_data"))
-    parser.add_argument("--out", type=Path, default=Path("./dist/master_hsk30_2025_raw.json"))
-    parser.add_argument("--levels", type=int, nargs="+", default=[1, 2, 3, 4, 5, 6])
-    parser.add_argument("--minify", action="store_true", help="Write compact minified JSON")
-    parser.add_argument("--export-batches", type=Path, default=None, help="Export localization batches to directory")
-    parser.add_argument("--batch-size", type=int, default=50)
-    parser.add_argument("--ko-loc", type=Path, nargs="*", default=None, help="Korean localization JSON file(s) to merge")
-    args = parser.parse_args()
-
-    ssot_chars = load_ssot_hsk2025(args.data_dir / "HSK-3.0", args.levels)
-    graphics, mmah_dict = load_makemeahanzi(
-        args.data_dir / "makemeahanzi" / "graphics.txt",
-        args.data_dir / "makemeahanzi" / "dictionary.txt",
-    )
-    khangul_map = parse_unihan_readings(args.data_dir / "unihan" / "Unihan_Readings.txt")
-    trad_map = parse_unihan_variants(args.data_dir / "unihan" / "Unihan_Variants.txt")
-    word_index = load_drkameleon_index(args.data_dir / "drkameleon" / "complete.json")
-    ko_loc = load_ko_localizations(args.ko_loc)
-
-    master = build_master_skeleton(
-        ssot_chars=ssot_chars,
-        graphics=graphics,
-        mmah_dict=mmah_dict,
-        khangul_map=khangul_map,
-        trad_map=trad_map,
-        word_index=word_index,
-        ko_localization=ko_loc,
-    )
-
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    if args.minify:
-        args.out.write_text(
-            json.dumps(master, ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8",
-        )
-    else:
-        args.out.write_text(
-            json.dumps(master, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-
-    print_summary(master, args.out)
-
-    if args.export_batches is not None:
-        created = export_localization_batches(master, args.export_batches, batch_size=args.batch_size)
-        print(f"  Exported {len(created)} batch files to {args.export_batches}")
+    sys.exit(main())
