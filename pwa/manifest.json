@@ -2,7 +2,7 @@
   "id": "./",
   "name": "HSK 3.0 간체자 쓰기 스튜디오",
   "short_name": "HSK 3.0 쓰기",
-  "description": "HSK 3.0 (2025) 데이터 중심 듀얼 타깃 인터랙티브 간체자 쓰기 PWA",
+  "description": "HSK 3.0 (2025) 한자 9,574자·어휘 10,940개 쓰기·발음 학습 PWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -35,5 +35,8 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "education"
   ]
 }
