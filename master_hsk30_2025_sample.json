@@ -1,0 +1,1988 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "ssot_source": "krmanik/HSK-3.0 (New HSK 2025)",
+    "hsk_standard": "HSK 3.0 (2025)",
+    "coordinate_system": {
+      "origin": "top-left",
+      "width": 1024,
+      "height": 1024,
+      "y_axis_inverted_from_raw": true,
+      "raw_transform_formula": "y_norm = 900 - y_raw"
+    },
+    "total_characters": 10,
+    "generated_at": "2026-11-29T06:23:46.955107+00:00"
+  },
+  "characters": [
+    {
+      "id": 1,
+      "char": "一",
+      "codepoint": "U+4E00",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 1,
+      "radical": "一",
+      "stroke_count": 1,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "yī",
+          "pinyin_numeric": "yi1",
+          "modern_meanings_ko": [
+            "하나, 1",
+            "한 번, 조금"
+          ],
+          "pos": [
+            "num"
+          ],
+          "usage_note_ko": "뒤 성조에 따라 2성(yí) 또는 4성(yì)으로 성조 변화 발생"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "一",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "일"
+          ],
+          "hun_eum_ko": "한 일",
+          "distinction_note_ko": null
+        }
+      ],
+      "examples": [
+        {
+          "word": "一共",
+          "trad_word": "一共",
+          "pinyin": "yígòng",
+          "meaning_ko": "모두, 합계"
+        },
+        {
+          "word": "一起",
+          "trad_word": "一起",
+          "pinyin": "yìqǐ",
+          "meaning_ko": "함께, 같이"
+        },
+        {
+          "word": "一点儿",
+          "trad_word": "一點兒",
+          "pinyin": "yìdiǎnr",
+          "meaning_ko": "조금, 약간"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 117.9 520.9 Q 138.6 486 138.6 486 L 511.1 479 L 883.2 465 Q 903.5 494.5 884.8 525 L 512.9 531 L 141.4 554 Z"
+        ],
+        "medians": [
+          [
+            [
+              140.0,
+              520.0
+            ],
+            [
+              512.0,
+              505.0
+            ],
+            [
+              884.0,
+              495.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              140.0,
+              520.0
+            ],
+            "end": [
+              884.0,
+              495.0
+            ],
+            "length": 744.44,
+            "angle_deg": -1.92
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 2,
+      "char": "人",
+      "codepoint": "U+4EBA",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 6,
+      "radical": "人",
+      "stroke_count": 2,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "rén",
+          "pinyin_numeric": "ren2",
+          "modern_meanings_ko": [
+            "사람, 인간",
+            "타인"
+          ],
+          "pos": [
+            "n"
+          ],
+          "usage_note_ko": "삐침(丿)을 먼저 쓰고 파임(㇏)을 나중에 씀"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "人",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "인"
+          ],
+          "hun_eum_ko": "사람 인",
+          "distinction_note_ko": null
+        }
+      ],
+      "examples": [
+        {
+          "word": "中国人",
+          "trad_word": "中國人",
+          "pinyin": "Zhōngguórén",
+          "meaning_ko": "중국인"
+        },
+        {
+          "word": "别人",
+          "trad_word": "別人",
+          "pinyin": "biérén",
+          "meaning_ko": "다른 사람"
+        },
+        {
+          "word": "大人",
+          "trad_word": "大人",
+          "pinyin": "dàren",
+          "meaning_ko": "어른"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z",
+          "M 453 431.4 Q 493.6 431.6 493.6 431.6 L 622.8 642.6 L 756.7 788.4 L 898 853 Q 902.6 888.5 872 907 L 723.3 831.6 L 577.2 677.4 L 436.4 468.4 Z"
+        ],
+        "medians": [
+          [
+            [
+              520.0,
+              140.0
+            ],
+            [
+              460.0,
+              460.0
+            ],
+            [
+              320.0,
+              710.0
+            ],
+            [
+              150.0,
+              880.0
+            ]
+          ],
+          [
+            [
+              465.0,
+              450.0
+            ],
+            [
+              600.0,
+              660.0
+            ],
+            [
+              740.0,
+              810.0
+            ],
+            [
+              885.0,
+              880.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              520.0,
+              140.0
+            ],
+            "end": [
+              150.0,
+              880.0
+            ],
+            "length": 852.52,
+            "angle_deg": 116.57
+          },
+          {
+            "start": [
+              465.0,
+              450.0
+            ],
+            "end": [
+              885.0,
+              880.0
+            ],
+            "length": 615.85,
+            "angle_deg": 45.67
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 3,
+      "char": "大",
+      "codepoint": "U+5927",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 12,
+      "radical": "大",
+      "stroke_count": 3,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "dà",
+          "pinyin_numeric": "da4",
+          "modern_meanings_ko": [
+            "크다",
+            "나이가 많다"
+          ],
+          "pos": [
+            "adj"
+          ],
+          "usage_note_ko": null
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "大",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "대"
+          ],
+          "hun_eum_ko": "큰 대",
+          "distinction_note_ko": null
+        }
+      ],
+      "examples": [
+        {
+          "word": "大学",
+          "trad_word": "大學",
+          "pinyin": "dàxué",
+          "meaning_ko": "대학교"
+        },
+        {
+          "word": "大家",
+          "trad_word": "大家",
+          "pinyin": "dàjiā",
+          "meaning_ko": "여러분, 모두"
+        },
+        {
+          "word": "多大",
+          "trad_word": "多大",
+          "pinyin": "duōdà",
+          "meaning_ko": "몇 살, 얼마나 크다"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z",
+          "M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z",
+          "M 493.3 416.2 Q 533.9 417 533.9 417 L 668.6 643.7 L 783.5 789.9 L 905.4 859.3 Q 906.7 895 874.6 910.7 L 746.5 830.1 L 621.4 676.3 L 476.1 453 Z"
+        ],
+        "medians": [
+          [
+            [
+              175.0,
+              415.0
+            ],
+            [
+              512.0,
+              395.0
+            ],
+            [
+              845.0,
+              380.0
+            ]
+          ],
+          [
+            [
+              512.0,
+              130.0
+            ],
+            [
+              495.0,
+              440.0
+            ],
+            [
+              375.0,
+              700.0
+            ],
+            [
+              165.0,
+              885.0
+            ]
+          ],
+          [
+            [
+              505.0,
+              435.0
+            ],
+            [
+              645.0,
+              660.0
+            ],
+            [
+              765.0,
+              810.0
+            ],
+            [
+              890.0,
+              885.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              175.0,
+              415.0
+            ],
+            "end": [
+              845.0,
+              380.0
+            ],
+            "length": 670.93,
+            "angle_deg": -2.99
+          },
+          {
+            "start": [
+              512.0,
+              130.0
+            ],
+            "end": [
+              165.0,
+              885.0
+            ],
+            "length": 876.69,
+            "angle_deg": 114.68
+          },
+          {
+            "start": [
+              505.0,
+              435.0
+            ],
+            "end": [
+              890.0,
+              885.0
+            ],
+            "length": 602.87,
+            "angle_deg": 49.45
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 4,
+      "char": "中",
+      "codepoint": "U+4E2D",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 14,
+      "radical": "丨",
+      "stroke_count": 4,
+      "is_polyphone": true,
+      "readings": [
+        {
+          "pinyin": "zhōng",
+          "pinyin_numeric": "zhong1",
+          "modern_meanings_ko": [
+            "가운데, 중앙",
+            "중국",
+            "~하는 중"
+          ],
+          "pos": [
+            "n",
+            "f"
+          ],
+          "usage_note_ko": null
+        },
+        {
+          "pinyin": "zhòng",
+          "pinyin_numeric": "zhong4",
+          "modern_meanings_ko": [
+            "맞히다, 당첨되다"
+          ],
+          "pos": [
+            "v"
+          ],
+          "usage_note_ko": "동사(적중·당첨)로 쓰일 때 4성"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "中",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "중"
+          ],
+          "hun_eum_ko": "가운데 중",
+          "distinction_note_ko": null
+        }
+      ],
+      "examples": [
+        {
+          "word": "中国",
+          "trad_word": "中國",
+          "pinyin": "Zhōngguó",
+          "meaning_ko": "중국"
+        },
+        {
+          "word": "中午",
+          "trad_word": "中午",
+          "pinyin": "zhōngwǔ",
+          "meaning_ko": "정오, 점심"
+        },
+        {
+          "word": "中文",
+          "trad_word": "中文",
+          "pinyin": "Zhōngwén",
+          "meaning_ko": "중국어(문)"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z",
+          "M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z",
+          "M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z",
+          "M 512 92.9 Q 546 115 546 115 L 538 520 L 542 920 Q 512 939.5 482 920 L 486 520 L 478 115 Z"
+        ],
+        "medians": [
+          [
+            [
+              215.0,
+              330.0
+            ],
+            [
+              235.0,
+              470.0
+            ],
+            [
+              255.0,
+              610.0
+            ]
+          ],
+          [
+            [
+              225.0,
+              340.0
+            ],
+            [
+              512.0,
+              320.0
+            ],
+            [
+              795.0,
+              305.0
+            ],
+            [
+              775.0,
+              465.0
+            ],
+            [
+              755.0,
+              595.0
+            ]
+          ],
+          [
+            [
+              260.0,
+              595.0
+            ],
+            [
+              512.0,
+              585.0
+            ],
+            [
+              750.0,
+              575.0
+            ]
+          ],
+          [
+            [
+              512.0,
+              115.0
+            ],
+            [
+              512.0,
+              520.0
+            ],
+            [
+              512.0,
+              920.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              215.0,
+              330.0
+            ],
+            "end": [
+              255.0,
+              610.0
+            ],
+            "length": 282.84,
+            "angle_deg": 81.87
+          },
+          {
+            "start": [
+              225.0,
+              340.0
+            ],
+            "end": [
+              755.0,
+              595.0
+            ],
+            "length": 863.87,
+            "angle_deg": 25.69
+          },
+          {
+            "start": [
+              260.0,
+              595.0
+            ],
+            "end": [
+              750.0,
+              575.0
+            ],
+            "length": 490.41,
+            "angle_deg": -2.34
+          },
+          {
+            "start": [
+              512.0,
+              115.0
+            ],
+            "end": [
+              512.0,
+              920.0
+            ],
+            "length": 805.0,
+            "angle_deg": 90.0
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 5,
+      "char": "日",
+      "codepoint": "U+65E5",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 42,
+      "radical": "日",
+      "stroke_count": 4,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "rì",
+          "pinyin_numeric": "ri4",
+          "modern_meanings_ko": [
+            "해, 태양",
+            "날, 일(날짜)"
+          ],
+          "pos": [
+            "n"
+          ],
+          "usage_note_ko": "문어체 날짜 표기에 사용(구어에서는 号 주로 사용)"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "日",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "일"
+          ],
+          "hun_eum_ko": "날 일",
+          "distinction_note_ko": null
+        }
+      ],
+      "examples": [
+        {
+          "word": "生日",
+          "trad_word": "生日",
+          "pinyin": "shēngrì",
+          "meaning_ko": "생일"
+        },
+        {
+          "word": "日记",
+          "trad_word": "日記",
+          "pinyin": "rìjì",
+          "meaning_ko": "일기"
+        },
+        {
+          "word": "日本",
+          "trad_word": "日本",
+          "pinyin": "Rìběn",
+          "meaning_ko": "일본"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z",
+          "M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z",
+          "M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z",
+          "M 282.9 825.5 Q 304.2 791 304.2 791 L 514.4 794 L 724.3 785 Q 744.5 814.5 725.7 845 L 515.6 846 L 305.8 859 Z"
+        ],
+        "medians": [
+          [
+            [
+              290.0,
+              195.0
+            ],
+            [
+              290.0,
+              520.0
+            ],
+            [
+              290.0,
+              855.0
+            ]
+          ],
+          [
+            [
+              300.0,
+              205.0
+            ],
+            [
+              515.0,
+              190.0
+            ],
+            [
+              735.0,
+              180.0
+            ],
+            [
+              735.0,
+              520.0
+            ],
+            [
+              735.0,
+              855.0
+            ]
+          ],
+          [
+            [
+              305.0,
+              505.0
+            ],
+            [
+              515.0,
+              495.0
+            ],
+            [
+              720.0,
+              485.0
+            ]
+          ],
+          [
+            [
+              305.0,
+              825.0
+            ],
+            [
+              515.0,
+              820.0
+            ],
+            [
+              725.0,
+              815.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              290.0,
+              195.0
+            ],
+            "end": [
+              290.0,
+              855.0
+            ],
+            "length": 660.0,
+            "angle_deg": 90.0
+          },
+          {
+            "start": [
+              300.0,
+              205.0
+            ],
+            "end": [
+              735.0,
+              855.0
+            ],
+            "length": 1110.75,
+            "angle_deg": 56.21
+          },
+          {
+            "start": [
+              305.0,
+              505.0
+            ],
+            "end": [
+              720.0,
+              485.0
+            ],
+            "length": 415.48,
+            "angle_deg": -2.76
+          },
+          {
+            "start": [
+              305.0,
+              825.0
+            ],
+            "end": [
+              725.0,
+              815.0
+            ],
+            "length": 420.12,
+            "angle_deg": -1.36
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 6,
+      "char": "水",
+      "codepoint": "U+6C34",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 85,
+      "radical": "水",
+      "stroke_count": 4,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "shuǐ",
+          "pinyin_numeric": "shui3",
+          "modern_meanings_ko": [
+            "물",
+            "액체, 음료"
+          ],
+          "pos": [
+            "n"
+          ],
+          "usage_note_ko": "가운데 세로갈고리(亅)를 가장 먼저 쓰는 대칭 필순 주의"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "水",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "수"
+          ],
+          "hun_eum_ko": "물 수",
+          "distinction_note_ko": null
+        }
+      ],
+      "examples": [
+        {
+          "word": "水果",
+          "trad_word": "水果",
+          "pinyin": "shuǐguǒ",
+          "meaning_ko": "과일"
+        },
+        {
+          "word": "喝水",
+          "trad_word": "喝水",
+          "pinyin": "hē shuǐ",
+          "meaning_ko": "물을 마시다"
+        },
+        {
+          "word": "水平",
+          "trad_word": "水平",
+          "pinyin": "shuǐpíng",
+          "meaning_ko": "수준"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z",
+          "M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z",
+          "M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z",
+          "M 516.7 442.3 Q 557.2 439.6 557.2 439.6 L 687.3 622 L 803.4 754.8 L 911.9 825.2 Q 911.1 861 878.1 874.8 L 766.6 795.2 L 642.7 658 L 502.8 480.4 Z"
+        ],
+        "medians": [
+          [
+            [
+              512.0,
+              125.0
+            ],
+            [
+              512.0,
+              540.0
+            ],
+            [
+              512.0,
+              865.0
+            ],
+            [
+              410.0,
+              785.0
+            ]
+          ],
+          [
+            [
+              190.0,
+              445.0
+            ],
+            [
+              375.0,
+              425.0
+            ],
+            [
+              295.0,
+              620.0
+            ],
+            [
+              160.0,
+              795.0
+            ]
+          ],
+          [
+            [
+              780.0,
+              275.0
+            ],
+            [
+              670.0,
+              385.0
+            ],
+            [
+              545.0,
+              475.0
+            ]
+          ],
+          [
+            [
+              530.0,
+              460.0
+            ],
+            [
+              665.0,
+              640.0
+            ],
+            [
+              785.0,
+              775.0
+            ],
+            [
+              895.0,
+              850.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              512.0,
+              125.0
+            ],
+            "end": [
+              410.0,
+              785.0
+            ],
+            "length": 869.63,
+            "angle_deg": 98.79
+          },
+          {
+            "start": [
+              190.0,
+              445.0
+            ],
+            "end": [
+              160.0,
+              795.0
+            ],
+            "length": 617.87,
+            "angle_deg": 94.9
+          },
+          {
+            "start": [
+              780.0,
+              275.0
+            ],
+            "end": [
+              545.0,
+              475.0
+            ],
+            "length": 309.59,
+            "angle_deg": 139.6
+          },
+          {
+            "start": [
+              530.0,
+              460.0
+            ],
+            "end": [
+              895.0,
+              850.0
+            ],
+            "length": 538.76,
+            "angle_deg": 46.9
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 7,
+      "char": "国",
+      "codepoint": "U+56FD",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 23,
+      "radical": "囗",
+      "stroke_count": 8,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "guó",
+          "pinyin_numeric": "guo2",
+          "modern_meanings_ko": [
+            "나라, 국가"
+          ],
+          "pos": [
+            "n"
+          ],
+          "usage_note_ko": "안쪽 玉을 모두 쓴 뒤 마지막에 아래 가로획으로 닫음"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "國",
+          "is_same_as_simplified": false,
+          "unihan_khangul": [
+            "국"
+          ],
+          "hun_eum_ko": "나라 국",
+          "distinction_note_ko": "번체 國의 내부 或을 玉으로 간화"
+        }
+      ],
+      "examples": [
+        {
+          "word": "国家",
+          "trad_word": "國家",
+          "pinyin": "guójiā",
+          "meaning_ko": "국가"
+        },
+        {
+          "word": "韩国",
+          "trad_word": "韓國",
+          "pinyin": "Hánguó",
+          "meaning_ko": "한국"
+        },
+        {
+          "word": "国外",
+          "trad_word": "國外",
+          "pinyin": "guówài",
+          "meaning_ko": "해외, 국외"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z",
+          "M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z",
+          "M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z",
+          "M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z",
+          "M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z",
+          "M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z",
+          "M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z",
+          "M 187.9 865.7 Q 208.9 831 208.9 831 L 511.4 829 L 814.5 820 Q 834.5 849.7 815.5 880 L 512.6 881 L 211.1 899 Z"
+        ],
+        "medians": [
+          [
+            [
+              195.0,
+              165.0
+            ],
+            [
+              195.0,
+              520.0
+            ],
+            [
+              195.0,
+              885.0
+            ]
+          ],
+          [
+            [
+              205.0,
+              175.0
+            ],
+            [
+              512.0,
+              160.0
+            ],
+            [
+              825.0,
+              150.0
+            ],
+            [
+              825.0,
+              520.0
+            ],
+            [
+              825.0,
+              885.0
+            ]
+          ],
+          [
+            [
+              315.0,
+              325.0
+            ],
+            [
+              512.0,
+              315.0
+            ],
+            [
+              705.0,
+              305.0
+            ]
+          ],
+          [
+            [
+              335.0,
+              515.0
+            ],
+            [
+              512.0,
+              505.0
+            ],
+            [
+              685.0,
+              495.0
+            ]
+          ],
+          [
+            [
+              512.0,
+              325.0
+            ],
+            [
+              512.0,
+              520.0
+            ],
+            [
+              512.0,
+              705.0
+            ]
+          ],
+          [
+            [
+              285.0,
+              715.0
+            ],
+            [
+              512.0,
+              705.0
+            ],
+            [
+              740.0,
+              695.0
+            ]
+          ],
+          [
+            [
+              625.0,
+              565.0
+            ],
+            [
+              685.0,
+              645.0
+            ]
+          ],
+          [
+            [
+              210.0,
+              865.0
+            ],
+            [
+              512.0,
+              855.0
+            ],
+            [
+              815.0,
+              850.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              195.0,
+              165.0
+            ],
+            "end": [
+              195.0,
+              885.0
+            ],
+            "length": 720.0,
+            "angle_deg": 90.0
+          },
+          {
+            "start": [
+              205.0,
+              175.0
+            ],
+            "end": [
+              825.0,
+              885.0
+            ],
+            "length": 1355.53,
+            "angle_deg": 48.87
+          },
+          {
+            "start": [
+              315.0,
+              325.0
+            ],
+            "end": [
+              705.0,
+              305.0
+            ],
+            "length": 390.51,
+            "angle_deg": -2.94
+          },
+          {
+            "start": [
+              335.0,
+              515.0
+            ],
+            "end": [
+              685.0,
+              495.0
+            ],
+            "length": 350.57,
+            "angle_deg": -3.27
+          },
+          {
+            "start": [
+              512.0,
+              325.0
+            ],
+            "end": [
+              512.0,
+              705.0
+            ],
+            "length": 380.0,
+            "angle_deg": 90.0
+          },
+          {
+            "start": [
+              285.0,
+              715.0
+            ],
+            "end": [
+              740.0,
+              695.0
+            ],
+            "length": 455.44,
+            "angle_deg": -2.52
+          },
+          {
+            "start": [
+              625.0,
+              565.0
+            ],
+            "end": [
+              685.0,
+              645.0
+            ],
+            "length": 100.0,
+            "angle_deg": 53.13
+          },
+          {
+            "start": [
+              210.0,
+              865.0
+            ],
+            "end": [
+              815.0,
+              850.0
+            ],
+            "length": 605.21,
+            "angle_deg": -1.42
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 8,
+      "char": "走",
+      "codepoint": "U+8D70",
+      "hsk_level": 1,
+      "is_handwritten": true,
+      "frequency_rank": 118,
+      "radical": "走",
+      "stroke_count": 7,
+      "is_polyphone": false,
+      "readings": [
+        {
+          "pinyin": "zǒu",
+          "pinyin_numeric": "zou3",
+          "modern_meanings_ko": [
+            "걷다",
+            "떠나다, 가다"
+          ],
+          "pos": [
+            "v"
+          ],
+          "usage_note_ko": "현대 중국어에서 '달리다'는 跑(pǎo)를 사용함"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "走",
+          "is_same_as_simplified": true,
+          "unihan_khangul": [
+            "주"
+          ],
+          "hun_eum_ko": "달릴 주",
+          "distinction_note_ko": "한국 훈음은 '달릴 주'이나 현대 중국어 뜻은 '걷다/떠나다'로 의미 분화"
+        }
+      ],
+      "examples": [
+        {
+          "word": "走路",
+          "trad_word": "走路",
+          "pinyin": "zǒulù",
+          "meaning_ko": "길을 걷다"
+        },
+        {
+          "word": "走开",
+          "trad_word": "走開",
+          "pinyin": "zǒukāi",
+          "meaning_ko": "비키다, 떠나다"
+        },
+        {
+          "word": "慢走",
+          "trad_word": "慢走",
+          "pinyin": "mànzǒu",
+          "meaning_ko": "안녕히 가세요"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z",
+          "M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z",
+          "M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z",
+          "M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z",
+          "M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z",
+          "M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z",
+          "M 301 663.6 Q 337.5 645.8 337.5 645.8 L 532.6 769.2 L 716.4 838.4 L 898.2 855.2 Q 914.4 887.1 891.8 914.8 L 703.6 891.6 L 507.4 820.8 L 302.5 704.2 Z"
+        ],
+        "medians": [
+          [
+            [
+              305.0,
+              290.0
+            ],
+            [
+              512.0,
+              275.0
+            ],
+            [
+              720.0,
+              265.0
+            ]
+          ],
+          [
+            [
+              512.0,
+              115.0
+            ],
+            [
+              512.0,
+              285.0
+            ],
+            [
+              512.0,
+              445.0
+            ]
+          ],
+          [
+            [
+              180.0,
+              465.0
+            ],
+            [
+              512.0,
+              445.0
+            ],
+            [
+              845.0,
+              430.0
+            ]
+          ],
+          [
+            [
+              512.0,
+              455.0
+            ],
+            [
+              512.0,
+              625.0
+            ],
+            [
+              512.0,
+              785.0
+            ]
+          ],
+          [
+            [
+              520.0,
+              610.0
+            ],
+            [
+              645.0,
+              595.0
+            ],
+            [
+              755.0,
+              585.0
+            ]
+          ],
+          [
+            [
+              355.0,
+              540.0
+            ],
+            [
+              295.0,
+              695.0
+            ],
+            [
+              185.0,
+              855.0
+            ]
+          ],
+          [
+            [
+              320.0,
+              675.0
+            ],
+            [
+              520.0,
+              795.0
+            ],
+            [
+              710.0,
+              865.0
+            ],
+            [
+              895.0,
+              885.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              305.0,
+              290.0
+            ],
+            "end": [
+              720.0,
+              265.0
+            ],
+            "length": 415.78,
+            "angle_deg": -3.45
+          },
+          {
+            "start": [
+              512.0,
+              115.0
+            ],
+            "end": [
+              512.0,
+              445.0
+            ],
+            "length": 330.0,
+            "angle_deg": 90.0
+          },
+          {
+            "start": [
+              180.0,
+              465.0
+            ],
+            "end": [
+              845.0,
+              430.0
+            ],
+            "length": 665.94,
+            "angle_deg": -3.01
+          },
+          {
+            "start": [
+              512.0,
+              455.0
+            ],
+            "end": [
+              512.0,
+              785.0
+            ],
+            "length": 330.0,
+            "angle_deg": 90.0
+          },
+          {
+            "start": [
+              520.0,
+              610.0
+            ],
+            "end": [
+              755.0,
+              585.0
+            ],
+            "length": 236.35,
+            "angle_deg": -6.07
+          },
+          {
+            "start": [
+              355.0,
+              540.0
+            ],
+            "end": [
+              185.0,
+              855.0
+            ],
+            "length": 360.37,
+            "angle_deg": 118.35
+          },
+          {
+            "start": [
+              320.0,
+              675.0
+            ],
+            "end": [
+              895.0,
+              885.0
+            ],
+            "length": 621.8,
+            "angle_deg": 20.06
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": true,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 9,
+      "char": "发",
+      "codepoint": "U+53D1",
+      "hsk_level": 2,
+      "is_handwritten": true,
+      "frequency_rank": 52,
+      "radical": "又",
+      "stroke_count": 5,
+      "is_polyphone": true,
+      "readings": [
+        {
+          "pinyin": "fā",
+          "pinyin_numeric": "fa1",
+          "modern_meanings_ko": [
+            "보내다, 발송하다",
+            "발생하다, 피다"
+          ],
+          "pos": [
+            "v"
+          ],
+          "usage_note_ko": "번체 發에 대응할 때 1성(fā)"
+        },
+        {
+          "pinyin": "fà",
+          "pinyin_numeric": "fa4",
+          "modern_meanings_ko": [
+            "머리카락"
+          ],
+          "pos": [
+            "n"
+          ],
+          "usage_note_ko": "번체 髮에 대응할 때 4성(fà)"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "發",
+          "is_same_as_simplified": false,
+          "unihan_khangul": [
+            "발"
+          ],
+          "hun_eum_ko": "필 발",
+          "distinction_note_ko": "발송·발견·발전 (병음 fā)"
+        },
+        {
+          "trad": "髮",
+          "is_same_as_simplified": false,
+          "unihan_khangul": [
+            "발"
+          ],
+          "hun_eum_ko": "터럭 발",
+          "distinction_note_ko": "머리카락 头发 (병음 fà / 경성 fa)"
+        }
+      ],
+      "examples": [
+        {
+          "word": "发现",
+          "trad_word": "發現",
+          "pinyin": "fāxiàn",
+          "meaning_ko": "발견하다"
+        },
+        {
+          "word": "出发",
+          "trad_word": "出發",
+          "pinyin": "chūfā",
+          "meaning_ko": "출발하다"
+        },
+        {
+          "word": "头发",
+          "trad_word": "頭髮",
+          "pinyin": "tóufa",
+          "meaning_ko": "머리카락"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 371.6 153.9 Q 397.5 185.1 397.5 185.1 L 348.2 330.2 L 284.6 400.8 L 533.1 377.1 L 788.2 360.1 Q 809.5 388.9 791.8 419.9 L 536.9 432.9 L 265.4 449.2 L 291.8 309.8 L 332.5 164.9 Z",
+          "M 532.8 98.1 Q 563.7 124.4 563.7 124.4 L 522.5 398.2 L 387.8 685.1 L 197 895.4 Q 161.7 889.3 153 854.6 L 342.2 654.9 L 467.5 381.8 L 496.3 115.6 Z",
+          "M 438 532.1 Q 456.7 496.2 456.7 496.2 L 741.9 486.5 L 619.5 714.2 L 372.8 899.2 Q 339.3 886.5 337.2 850.8 L 580.5 675.8 L 698.1 523.5 L 463.3 563.8 Z",
+          "M 418.6 575.2 Q 457.8 564.8 457.8 564.8 L 613 712.7 L 752.6 810.7 L 894.8 856.6 Q 903.4 891.4 875.2 913.4 L 727.4 859.3 L 577 757.3 L 412.2 615.2 Z",
+          "M 648 180.9 Q 686.8 168.9 686.8 168.9 L 771.6 250 L 829 291.8 Q 825.1 327.3 791 338.2 L 738.4 290 L 643.2 221.1 Z"
+        ],
+        "medians": [
+          [
+            [
+              365.0,
+              175.0
+            ],
+            [
+              320.0,
+              320.0
+            ],
+            [
+              275.0,
+              425.0
+            ],
+            [
+              535.0,
+              405.0
+            ],
+            [
+              790.0,
+              390.0
+            ]
+          ],
+          [
+            [
+              530.0,
+              120.0
+            ],
+            [
+              495.0,
+              390.0
+            ],
+            [
+              365.0,
+              670.0
+            ],
+            [
+              175.0,
+              875.0
+            ]
+          ],
+          [
+            [
+              460.0,
+              530.0
+            ],
+            [
+              720.0,
+              505.0
+            ],
+            [
+              600.0,
+              695.0
+            ],
+            [
+              355.0,
+              875.0
+            ]
+          ],
+          [
+            [
+              435.0,
+              590.0
+            ],
+            [
+              595.0,
+              735.0
+            ],
+            [
+              740.0,
+              835.0
+            ],
+            [
+              885.0,
+              885.0
+            ]
+          ],
+          [
+            [
+              665.0,
+              195.0
+            ],
+            [
+              755.0,
+              270.0
+            ],
+            [
+              810.0,
+              315.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              365.0,
+              175.0
+            ],
+            "end": [
+              790.0,
+              390.0
+            ],
+            "length": 782.27,
+            "angle_deg": 26.83
+          },
+          {
+            "start": [
+              530.0,
+              120.0
+            ],
+            "end": [
+              175.0,
+              875.0
+            ],
+            "length": 860.47,
+            "angle_deg": 115.18
+          },
+          {
+            "start": [
+              460.0,
+              530.0
+            ],
+            "end": [
+              355.0,
+              875.0
+            ],
+            "length": 789.94,
+            "angle_deg": 106.93
+          },
+          {
+            "start": [
+              435.0,
+              590.0
+            ],
+            "end": [
+              885.0,
+              885.0
+            ],
+            "length": 545.45,
+            "angle_deg": 33.25
+          },
+          {
+            "start": [
+              665.0,
+              195.0
+            ],
+            "end": [
+              810.0,
+              315.0
+            ],
+            "length": 188.22,
+            "angle_deg": 39.61
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": true,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    },
+    {
+      "id": 10,
+      "char": "长",
+      "codepoint": "U+957F",
+      "hsk_level": 2,
+      "is_handwritten": true,
+      "frequency_rank": 49,
+      "radical": "长",
+      "stroke_count": 4,
+      "is_polyphone": true,
+      "readings": [
+        {
+          "pinyin": "cháng",
+          "pinyin_numeric": "chang2",
+          "modern_meanings_ko": [
+            "길다",
+            "장점"
+          ],
+          "pos": [
+            "adj",
+            "n"
+          ],
+          "usage_note_ko": "길이·시간이 길다는 뜻일 때 cháng"
+        },
+        {
+          "pinyin": "zhǎng",
+          "pinyin_numeric": "zhang3",
+          "modern_meanings_ko": [
+            "자라다, 성장하다",
+            "우두머리, 연장자"
+          ],
+          "pos": [
+            "v",
+            "n"
+          ],
+          "usage_note_ko": "성장·직책(교장·사장) 뜻일 때 zhǎng"
+        }
+      ],
+      "traditional_variants": [
+        {
+          "trad": "長",
+          "is_same_as_simplified": false,
+          "unihan_khangul": [
+            "장"
+          ],
+          "hun_eum_ko": "길 장 / 어른 장",
+          "distinction_note_ko": "cháng(길 장)과 zhǎng(어른·자랄 장)의 대표 다음자"
+        }
+      ],
+      "examples": [
+        {
+          "word": "长城",
+          "trad_word": "長城",
+          "pinyin": "Chángchéng",
+          "meaning_ko": "만리장성"
+        },
+        {
+          "word": "长大",
+          "trad_word": "長大",
+          "pinyin": "zhǎngdà",
+          "meaning_ko": "자라다, 성장하다"
+        },
+        {
+          "word": "校长",
+          "trad_word": "校長",
+          "pinyin": "xiàozhǎng",
+          "meaning_ko": "교장"
+        }
+      ],
+      "geometry": {
+        "viewBox": "0 0 1024 1024",
+        "strokes": [
+          "M 742.7 161.7 Q 745.4 202.2 745.4 202.2 L 579.4 316.6 L 410.2 420.9 Q 378.2 404.9 379.8 369.1 L 550.6 273.4 L 704.6 147.8 Z",
+          "M 143 516.6 Q 162.6 481.1 162.6 481.1 L 513.3 464.1 L 858.3 440.1 Q 879.5 468.9 861.7 499.9 L 516.7 515.9 L 167.4 548.9 Z",
+          "M 365 107.9 Q 399 130 399 130 L 393.7 515 L 386.3 847.9 L 551.6 738.2 Q 582.4 756.3 578.4 791.8 L 343.7 882.1 L 336.3 515 L 331 130 Z",
+          "M 445.9 493 Q 486.1 488.2 486.1 488.2 L 630.8 670.2 L 765.3 792.4 L 902.6 852.8 Q 907.7 888.2 877.4 907.2 L 734.7 837.6 L 589.2 709.8 L 433.9 531.8 Z"
+        ],
+        "medians": [
+          [
+            [
+              725.0,
+              175.0
+            ],
+            [
+              565.0,
+              295.0
+            ],
+            [
+              395.0,
+              395.0
+            ]
+          ],
+          [
+            [
+              165.0,
+              515.0
+            ],
+            [
+              515.0,
+              490.0
+            ],
+            [
+              860.0,
+              470.0
+            ]
+          ],
+          [
+            [
+              365.0,
+              130.0
+            ],
+            [
+              365.0,
+              515.0
+            ],
+            [
+              365.0,
+              865.0
+            ],
+            [
+              565.0,
+              765.0
+            ]
+          ],
+          [
+            [
+              460.0,
+              510.0
+            ],
+            [
+              610.0,
+              690.0
+            ],
+            [
+              750.0,
+              815.0
+            ],
+            [
+              890.0,
+              880.0
+            ]
+          ]
+        ],
+        "stroke_vectors": [
+          {
+            "start": [
+              725.0,
+              175.0
+            ],
+            "end": [
+              395.0,
+              395.0
+            ],
+            "length": 397.23,
+            "angle_deg": 146.31
+          },
+          {
+            "start": [
+              165.0,
+              515.0
+            ],
+            "end": [
+              860.0,
+              470.0
+            ],
+            "length": 696.47,
+            "angle_deg": -3.7
+          },
+          {
+            "start": [
+              365.0,
+              130.0
+            ],
+            "end": [
+              565.0,
+              765.0
+            ],
+            "length": 958.61,
+            "angle_deg": 72.52
+          },
+          {
+            "start": [
+              460.0,
+              510.0
+            ],
+            "end": [
+              890.0,
+              880.0
+            ],
+            "length": 576.34,
+            "angle_deg": 40.71
+          }
+        ]
+      },
+      "qa_flags": {
+        "has_1_to_n_traditional": false,
+        "has_meaning_divergence_ko_zh": false,
+        "svg_missing": false,
+        "verified_human": true
+      }
+    }
+  ]
+}

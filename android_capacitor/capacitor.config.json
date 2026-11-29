@@ -1,0 +1,11 @@
+{
+  "appId": "com.zeroto42.hsk30hanzi",
+  "appName": "HSK 3.0 간체자 쓰기",
+  "webDir": "../pwa",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

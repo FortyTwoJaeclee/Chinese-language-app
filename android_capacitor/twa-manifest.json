@@ -1,0 +1,16 @@
+{
+  "packageId": "com.zeroto42.hsk30hanzi.twa",
+  "host": "zeroto42.github.io",
+  "name": "HSK 3.0 간체자 쓰기",
+  "launcherName": "HSK3.0쓰기",
+  "display": "standalone",
+  "themeColor": "#1E293B",
+  "backgroundColor": "#0F172A",
+  "startUrl": "/hsk30-hanzi-pwa/",
+  "iconUrl": "https://zeroto42.github.io/hsk30-hanzi-pwa/icon-512.png",
+  "maskableIconUrl": "https://zeroto42.github.io/hsk30-hanzi-pwa/icon-512.png",
+  "webManifestUrl": "https://zeroto42.github.io/hsk30-hanzi-pwa/manifest.json",
+  "fallbackType": "customtabs",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1
+}

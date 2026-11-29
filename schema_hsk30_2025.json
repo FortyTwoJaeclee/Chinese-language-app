@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/master_hsk30_2025.schema.json",
+  "title": "HSK 3.0 (2025) Dual-Target Master Character Dataset",
+  "description": "Single master JSON dataset normalized to standard top-left 0..1024 SVG coordinates for both Playwright PDF rendering and Tablet Interactive PWA.",
+  "type": "object",
+  "required": [
+    "meta",
+    "characters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "ssot_source",
+        "hsk_standard",
+        "coordinate_system",
+        "total_characters",
+        "generated_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "ssot_source": {
+          "type": "string"
+        },
+        "hsk_standard": {
+          "type": "string",
+          "const": "HSK 3.0 (2025)"
+        },
+        "coordinate_system": {
+          "type": "object",
+          "required": [
+            "origin",
+            "width",
+            "height",
+            "y_axis_inverted_from_raw",
+            "raw_transform_formula"
+          ],
+          "properties": {
+            "origin": {
+              "type": "string",
+              "const": "top-left"
+            },
+            "width": {
+              "type": "integer",
+              "const": 1024
+            },
+            "height": {
+              "type": "integer",
+              "const": 1024
+            },
+            "y_axis_inverted_from_raw": {
+              "type": "boolean",
+              "const": true
+            },
+            "raw_transform_formula": {
+              "type": "string",
+              "const": "y_norm = 900 - y_raw"
+            }
+          }
+        },
+        "total_characters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "generated_at": {
+          "type": "string"
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "char",
+          "codepoint",
+          "hsk_level",
+          "is_handwritten",
+          "frequency_rank",
+          "radical",
+          "stroke_count",
+          "is_polyphone",
+          "readings",
+          "traditional_variants",
+          "examples",
+          "geometry",
+          "qa_flags"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "char": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "codepoint": {
+            "type": "string",
+            "pattern": "^U\\+[0-9A-F]{4,5}$"
+          },
+          "hsk_level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "is_handwritten": {
+            "type": "boolean"
+          },
+          "frequency_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "radical": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "stroke_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "is_polyphone": {
+            "type": "boolean"
+          },
+          "readings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "pinyin",
+                "pinyin_numeric",
+                "modern_meanings_ko",
+                "pos"
+              ],
+              "properties": {
+                "pinyin": {
+                  "type": "string"
+                },
+                "pinyin_numeric": {
+                  "type": "string"
+                },
+                "modern_meanings_ko": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usage_note_ko": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "traditional_variants": {
+            "type": "array",
+            "minItems": 1,
+            "description": "1:N mapping from simplified char to traditional variants with Korean hun-eum (훈음) and Unihan kHangul.",
+            "items": {
+              "type": "object",
+              "required": [
+                "trad",
+                "is_same_as_simplified",
+                "unihan_khangul",
+                "hun_eum_ko",
+                "distinction_note_ko"
+              ],
+              "properties": {
+                "trad": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "is_same_as_simplified": {
+                  "type": "boolean"
+                },
+                "unihan_khangul": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hun_eum_ko": {
+                  "type": "string"
+                },
+                "distinction_note_ko": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "examples": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "word",
+                "pinyin",
+                "meaning_ko",
+                "trad_word"
+              ],
+              "properties": {
+                "word": {
+                  "type": "string"
+                },
+                "trad_word": {
+                  "type": "string"
+                },
+                "pinyin": {
+                  "type": "string"
+                },
+                "meaning_ko": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "geometry": {
+            "type": "object",
+            "required": [
+              "viewBox",
+              "strokes",
+              "medians",
+              "stroke_vectors"
+            ],
+            "properties": {
+              "viewBox": {
+                "type": "string",
+                "const": "0 0 1024 1024"
+              },
+              "strokes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "medians": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": -50,
+                      "maximum": 1074
+                    }
+                  }
+                }
+              },
+              "stroke_vectors": {
+                "type": "array",
+                "minItems": 1,
+                "description": "Pre-computed start/end points, unit direction vector, and length for instant PWA grading & arrow rendering.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "start",
+                    "end",
+                    "length",
+                    "angle_deg"
+                  ],
+                  "properties": {
+                    "start": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "end": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "length": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "angle_deg": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "qa_flags": {
+            "type": "object",
+            "required": [
+              "has_1_to_n_traditional",
+              "has_meaning_divergence_ko_zh",
+              "svg_missing",
+              "verified_human"
+            ],
+            "properties": {
+              "has_1_to_n_traditional": {
+                "type": "boolean"
+              },
+              "has_meaning_divergence_ko_zh": {
+                "type": "boolean"
+              },
+              "svg_missing": {
+                "type": "boolean"
+              },
+              "verified_human": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

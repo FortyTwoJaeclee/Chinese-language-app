@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<title>HSK 3.0 (2025) 1급 간체자 바로 쓰기 노트</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 11mm 14mm 11mm;
+    @bottom-center {
+      content: "HSK 3.0 (2025) 1급 간체자 쓰기 노트  ·  " counter(page) " / " counter(pages);
+      font-size: 8.5pt;
+      color: #64748B;
+      font-family: "Noto Sans KR", sans-serif;
+    }
+  }
+  @page :first {
+    @bottom-center { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #0F172A;
+    font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cover {
+    page-break-after: always;
+    height: 268mm;
+    border: 2px solid #1E293B;
+    border-radius: 10px;
+    padding: 26mm 18mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #FFFDF5 0%, #FEF9E7 100%);
+  }
+  .cover-tag {
+    display: inline-block;
+    background: #DC2626;
+    color: #FFF;
+    font-weight: 700;
+    font-size: 11pt;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .cover-title { margin: 16px 0 8px; font-size: 32pt; line-height: 1.2; font-weight: 800; color: #0F172A; }
+  .cover-sub { font-size: 13pt; color: #475569; }
+  .cover-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px; }
+  .stat-box { background: #FFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px; text-align: center; }
+  .stat-val { font-size: 20pt; font-weight: 800; color: #1E3A8A; }
+  .stat-lbl { font-size: 8.5pt; color: #64748B; margin-top: 4px; }
+  .cover-foot { font-size: 8.5pt; color: #475569; border-top: 1px solid #CBD5E1; padding-top: 10px; line-height: 1.6; }
+  .char-card {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 10px 9px;
+    margin-bottom: 8px;
+    background: #FFF;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .card-top { display: flex; gap: 10px; align-items: stretch; }
+  .char-hero {
+    width: 78px;
+    flex-shrink: 0;
+    border: 1.5px solid #1E293B;
+    border-radius: 6px;
+    background: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .char-index { font-size: 7pt; color: #64748B; font-family: monospace; }
+  .char-glyph { font-size: 36pt; line-height: 1.05; font-family: "Noto Sans SC", "Noto Sans CJK SC", serif; color: #0F172A; }
+  .char-sub { font-size: 7.5pt; color: #334155; margin-top: 2px; }
+  .char-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .meta-right { margin-left: auto; font-size: 7.5pt; color: #64748B; font-family: monospace; }
+  .badge { font-size: 7pt; font-weight: 700; padding: 1.5px 6px; border-radius: 4px; }
+  .badge-lvl { background: #1E3A8A; color: #FFF; }
+  .badge-hw { background: #DCFCE7; color: #166534; }
+  .badge-poly { background: #FEF3C7; color: #92400E; }
+  .badge-1n { background: #FEE2E2; color: #991B1B; }
+  .badge-div { background: #EDE9FE; color: #5B21B6; }
+  .reading-row { font-size: 9pt; line-height: 1.35; }
+  .pinyin { font-weight: 800; color: #1D4ED8; font-size: 10pt; }
+  .pos-tag { font-size: 7pt; background: #F1F5F9; color: #475569; padding: 0 4px; border-radius: 3px; }
+  .meaning { color: #0F172A; font-weight: 600; }
+  .usage-note { font-size: 7.5pt; color: #64748B; margin-left: 6px; }
+  .trad-block { display: flex; flex-wrap: wrap; gap: 6px; font-size: 8pt; }
+  .trad-chip { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 4px; padding: 2px 6px; }
+  .examples-block { display: flex; flex-wrap: wrap; gap: 10px; font-size: 8pt; border-top: 1px dashed #E2E8F0; padding-top: 3px; }
+  .ex-word { font-weight: 700; font-family: "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+  .ex-trad { color: #64748B; font-size: 7.5pt; }
+  .ex-py { color: #2563EB; }
+  .ex-ko { color: #334155; }
+  .steps-wrap { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 5px; border-top: 1px solid #F1F5F9; }
+  .steps-label { font-size: 7.5pt; font-weight: 700; color: #475569; white-space: nowrap; }
+  .stroke-steps { display: flex; flex-wrap: wrap; gap: 4px; }
+  .step-box { position: relative; width: 30px; height: 30px; border: 1px solid #CBD5E1; border-radius: 3px; background: #FFF; }
+  .step-num { position: absolute; top: 1px; left: 2px; font-size: 6pt; font-weight: 700; color: #64748B; line-height: 1; }
+  .step-svg { width: 100%; height: 100%; display: block; }
+  .tzg-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 6px; }
+  .tzg-cell { aspect-ratio: 1 / 1; border: 1.2px solid #D97777; background: #FFF; }
+  .tzg-ref { background: #FFFDF7; border-color: #B91C1C; }
+  .tzg-svg { width: 100%; height: 100%; display: block; }
+  .svg-missing-badge { font-size: 7.5pt; color: #B91C1C; }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <span class="cover-tag">HSK 3.0 (2025) 공식 기준</span>
+      <h1 class="cover-title">손으로 익히는 중국어<br/>간체자 바로 쓰기 · 1급</h1>
+      <p class="cover-sub">전자가(田字格) 필순 연습 · 1:N 번체자 한국 훈음 · 다음자 및 한·중 의미 분화 수록</p>
+      <div class="cover-stats">
+        <div class="stat-box"><div class="stat-val">8</div><div class="stat-lbl">수록 한자</div></div>
+        <div class="stat-box"><div class="stat-val">8</div><div class="stat-lbl">필기 지정 한자</div></div>
+        <div class="stat-box"><div class="stat-val">1</div><div class="stat-lbl">다음자(多音字)</div></div>
+        <div class="stat-box"><div class="stat-val">0 / 1</div><div class="stat-lbl">1:N 번체 / 의미 분화</div></div>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <div><strong>SSOT:</strong> krmanik/HSK-3.0 (New HSK 2025) | <strong>Schema:</strong> v1.0.0</div>
+      <div><strong>좌표 정규화:</strong> top-left 0..1024 (y_norm = 900 - y_raw)</div>
+      <div><strong>오픈소스 출처:</strong> krmanik/HSK-3.0, drkameleon/complete-hsk-vocabulary, Make Me a Hanzi, Unicode Unihan</div>
+    </div>
+  </section>
+  <section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0001</div>
+      <div class="char-glyph">一</div>
+      <div class="char-sub">부수 一 · 1획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span> <span class="meta-right">U+4E00 · 빈도 #1</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">yī</span> <span class="pos-tag">num</span> <span class="meaning">하나, 1, 한 번, 조금</span><div class="usage-note">※ 뒤 성조에 따라 2성(yí) 또는 4성(yì)으로 성조 변화 발생</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>一</strong> <small>(간·번 동일 · Unihan:일)</small> 한 일</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">一共</span> <span class="ex-py">yígòng</span> <span class="ex-ko">모두, 합계</span></div><div class="ex-item"><span class="ex-word">一起</span> <span class="ex-py">yìqǐ</span> <span class="ex-ko">함께, 같이</span></div><div class="ex-item"><span class="ex-word">一点儿</span> <span class="ex-trad">(一點兒)</span> <span class="ex-py">yìdiǎnr</span> <span class="ex-ko">조금, 약간</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (1획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 117.9 520.9 Q 138.6 486 138.6 486 L 511.1 479 L 883.2 465 Q 903.5 494.5 884.8 525 L 512.9 531 L 141.4 554 Z" fill="#DC2626"/>
+    <polyline points="140.0,520.0 512.0,505.0 884.0,495.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="140.0" cy="520.0" r="34" fill="#991B1B"/><polygon points="884.0,495.0 824.8,528.5 823.1,464.7" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 117.9 520.9 Q 138.6 486 138.6 486 L 511.1 479 L 883.2 465 Q 903.5 494.5 884.8 525 L 512.9 531 L 141.4 554 Z" fill="#0F172A"/><circle cx="140.0" cy="520.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 117.9 520.9 Q 138.6 486 138.6 486 L 511.1 479 L 883.2 465 Q 903.5 494.5 884.8 525 L 512.9 531 L 141.4 554 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 117.9 520.9 Q 138.6 486 138.6 486 L 511.1 479 L 883.2 465 Q 903.5 494.5 884.8 525 L 512.9 531 L 141.4 554 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 117.9 520.9 Q 138.6 486 138.6 486 L 511.1 479 L 883.2 465 Q 903.5 494.5 884.8 525 L 512.9 531 L 141.4 554 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0002</div>
+      <div class="char-glyph">人</div>
+      <div class="char-sub">부수 人 · 2획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span> <span class="meta-right">U+4EBA · 빈도 #6</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">rén</span> <span class="pos-tag">n</span> <span class="meaning">사람, 인간, 타인</span><div class="usage-note">※ 삐침(丿)을 먼저 쓰고 파임(㇏)을 나중에 씀</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>人</strong> <small>(간·번 동일 · Unihan:인)</small> 사람 인</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">中国人</span> <span class="ex-trad">(中國人)</span> <span class="ex-py">Zhōngguórén</span> <span class="ex-ko">중국인</span></div><div class="ex-item"><span class="ex-word">别人</span> <span class="ex-trad">(別人)</span> <span class="ex-py">biérén</span> <span class="ex-ko">다른 사람</span></div><div class="ex-item"><span class="ex-word">大人</span> <span class="ex-py">dàren</span> <span class="ex-ko">어른</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (2획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z" fill="#DC2626"/>
+    <polyline points="520.0,140.0 460.0,460.0 320.0,710.0 150.0,880.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="520.0" cy="140.0" r="34" fill="#991B1B"/><polygon points="150.0,880.0 169.9,815.0 215.0,860.1" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z" fill="#1E293B"/>
+    <path d="M 453 431.4 Q 493.6 431.6 493.6 431.6 L 622.8 642.6 L 756.7 788.4 L 898 853 Q 902.6 888.5 872 907 L 723.3 831.6 L 577.2 677.4 L 436.4 468.4 Z" fill="#DC2626"/>
+    <polyline points="465.0,450.0 600.0,660.0 740.0,810.0 885.0,880.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="465.0" cy="450.0" r="34" fill="#991B1B"/><polygon points="885.0,880.0 817.1,882.6 844.8,825.1" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z" fill="#0F172A"/><path d="M 453 431.4 Q 493.6 431.6 493.6 431.6 L 622.8 642.6 L 756.7 788.4 L 898 853 Q 902.6 888.5 872 907 L 723.3 831.6 L 577.2 677.4 L 436.4 468.4 Z" fill="#0F172A"/><circle cx="520.0" cy="140.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="465.0" cy="450.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z" fill="#CBD5E1"/><path d="M 453 431.4 Q 493.6 431.6 493.6 431.6 L 622.8 642.6 L 756.7 788.4 L 898 853 Q 902.6 888.5 872 907 L 723.3 831.6 L 577.2 677.4 L 436.4 468.4 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z" fill="#CBD5E1"/><path d="M 453 431.4 Q 493.6 431.6 493.6 431.6 L 622.8 642.6 L 756.7 788.4 L 898 853 Q 902.6 888.5 872 907 L 723.3 831.6 L 577.2 677.4 L 436.4 468.4 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 524.1 118.3 Q 553.4 146.3 553.4 146.3 L 487 469.5 L 342 726.2 L 171.2 901.2 Q 136.2 893.8 128.8 858.8 L 298 693.8 L 433 450.5 L 486.6 133.7 Z" fill="#CBD5E1"/><path d="M 453 431.4 Q 493.6 431.6 493.6 431.6 L 622.8 642.6 L 756.7 788.4 L 898 853 Q 902.6 888.5 872 907 L 723.3 831.6 L 577.2 677.4 L 436.4 468.4 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0003</div>
+      <div class="char-glyph">大</div>
+      <div class="char-sub">부수 大 · 3획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span> <span class="meta-right">U+5927 · 빈도 #12</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">dà</span> <span class="pos-tag">adj</span> <span class="meaning">크다, 나이가 많다</span></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>大</strong> <small>(간·번 동일 · Unihan:대)</small> 큰 대</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">大学</span> <span class="ex-trad">(大學)</span> <span class="ex-py">dàxué</span> <span class="ex-ko">대학교</span></div><div class="ex-item"><span class="ex-word">大家</span> <span class="ex-py">dàjiā</span> <span class="ex-ko">여러분, 모두</span></div><div class="ex-item"><span class="ex-word">多大</span> <span class="ex-py">duōdà</span> <span class="ex-ko">몇 살, 얼마나 크다</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (3획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#DC2626"/>
+    <polyline points="175.0,415.0 512.0,395.0 845.0,380.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="175.0" cy="415.0" r="34" fill="#991B1B"/><polygon points="845.0,380.0 786.5,414.6 783.6,350.8" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#1E293B"/>
+    <path d="M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z" fill="#DC2626"/>
+    <polyline points="512.0,130.0 495.0,440.0 375.0,700.0 165.0,885.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="512.0" cy="130.0" r="34" fill="#991B1B"/><polygon points="165.0,885.0 188.9,821.4 231.2,869.3" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">3</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#1E293B"/><path d="M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z" fill="#1E293B"/>
+    <path d="M 493.3 416.2 Q 533.9 417 533.9 417 L 668.6 643.7 L 783.5 789.9 L 905.4 859.3 Q 906.7 895 874.6 910.7 L 746.5 830.1 L 621.4 676.3 L 476.1 453 Z" fill="#DC2626"/>
+    <polyline points="505.0,435.0 645.0,660.0 765.0,810.0 890.0,885.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="505.0" cy="435.0" r="34" fill="#991B1B"/><polygon points="890.0,885.0 822.1,881.5 854.9,826.7" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#0F172A"/><path d="M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z" fill="#0F172A"/><path d="M 493.3 416.2 Q 533.9 417 533.9 417 L 668.6 643.7 L 783.5 789.9 L 905.4 859.3 Q 906.7 895 874.6 910.7 L 746.5 830.1 L 621.4 676.3 L 476.1 453 Z" fill="#0F172A"/><circle cx="175.0" cy="415.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="512.0" cy="130.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="505.0" cy="435.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#CBD5E1"/><path d="M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z" fill="#CBD5E1"/><path d="M 493.3 416.2 Q 533.9 417 533.9 417 L 668.6 643.7 L 783.5 789.9 L 905.4 859.3 Q 906.7 895 874.6 910.7 L 746.5 830.1 L 621.4 676.3 L 476.1 453 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#CBD5E1"/><path d="M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z" fill="#CBD5E1"/><path d="M 493.3 416.2 Q 533.9 417 533.9 417 L 668.6 643.7 L 783.5 789.9 L 905.4 859.3 Q 906.7 895 874.6 910.7 L 746.5 830.1 L 621.4 676.3 L 476.1 453 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 152.9 416.3 Q 173 381.1 173 381.1 L 510.6 369 L 843.7 350 Q 864.5 379.1 846.3 410 L 513.4 421 L 177 448.9 Z" fill="#CBD5E1"/><path d="M 513.2 107.9 Q 545.9 131.9 545.9 131.9 L 522.9 446.7 L 397 716.3 L 184.8 907.5 Q 150.4 897.9 145.2 862.5 L 353 683.7 L 467.1 433.3 L 478.1 128.1 Z" fill="#CBD5E1"/><path d="M 493.3 416.2 Q 533.9 417 533.9 417 L 668.6 643.7 L 783.5 789.9 L 905.4 859.3 Q 906.7 895 874.6 910.7 L 746.5 830.1 L 621.4 676.3 L 476.1 453 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0004</div>
+      <div class="char-glyph">中</div>
+      <div class="char-sub">부수 丨 · 4획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span><span class="badge badge-poly">다음자(多音字)</span> <span class="meta-right">U+4E2D · 빈도 #14</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">zhōng</span> <span class="pos-tag">n/f</span> <span class="meaning">가운데, 중앙, 중국, ~하는 중</span></div><div class="reading-row"><span class="pinyin">zhòng</span> <span class="pos-tag">v</span> <span class="meaning">맞히다, 당첨되다</span><div class="usage-note">※ 동사(적중·당첨)로 쓰일 때 4성</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>中</strong> <small>(간·번 동일 · Unihan:중)</small> 가운데 중</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">中国</span> <span class="ex-trad">(中國)</span> <span class="ex-py">Zhōngguó</span> <span class="ex-ko">중국</span></div><div class="ex-item"><span class="ex-word">中午</span> <span class="ex-py">zhōngwǔ</span> <span class="ex-ko">정오, 점심</span></div><div class="ex-item"><span class="ex-word">中文</span> <span class="ex-py">Zhōngwén</span> <span class="ex-ko">중국어(문)</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (4획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#DC2626"/>
+    <polyline points="215.0,330.0 235.0,470.0 255.0,610.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="215.0" cy="330.0" r="34" fill="#991B1B"/><polygon points="255.0,610.0 214.9,555.1 278.1,546.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#1E293B"/>
+    <path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#DC2626"/>
+    <polyline points="225.0,340.0 512.0,320.0 795.0,305.0 775.0,465.0 755.0,595.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="225.0" cy="340.0" r="34" fill="#991B1B"/><polygon points="755.0,595.0 732.6,530.8 795.7,540.5" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">3</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#1E293B"/><path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#1E293B"/>
+    <path d="M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z" fill="#DC2626"/>
+    <polyline points="260.0,595.0 512.0,585.0 750.0,575.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="260.0" cy="595.0" r="34" fill="#991B1B"/><polygon points="750.0,575.0 691.4,609.4 688.7,545.6" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">4</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#1E293B"/><path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#1E293B"/><path d="M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z" fill="#1E293B"/>
+    <path d="M 512 92.9 Q 546 115 546 115 L 538 520 L 542 920 Q 512 939.5 482 920 L 486 520 L 478 115 Z" fill="#DC2626"/>
+    <polyline points="512.0,115.0 512.0,520.0 512.0,920.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="512.0" cy="115.0" r="34" fill="#991B1B"/><polygon points="512.0,920.0 480.1,860.0 543.9,860.0" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#0F172A"/><path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#0F172A"/><path d="M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z" fill="#0F172A"/><path d="M 512 92.9 Q 546 115 546 115 L 538 520 L 542 920 Q 512 939.5 482 920 L 486 520 L 478 115 Z" fill="#0F172A"/><circle cx="215.0" cy="330.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="225.0" cy="340.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="260.0" cy="595.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="512.0" cy="115.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#CBD5E1"/><path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#CBD5E1"/><path d="M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z" fill="#CBD5E1"/><path d="M 512 92.9 Q 546 115 546 115 L 538 520 L 542 920 Q 512 939.5 482 920 L 486 520 L 478 115 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#CBD5E1"/><path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#CBD5E1"/><path d="M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z" fill="#CBD5E1"/><path d="M 512 92.9 Q 546 115 546 115 L 538 520 L 542 920 Q 512 939.5 482 920 L 486 520 L 478 115 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 211.9 308.1 Q 248.7 325.2 248.7 325.2 L 260.7 466.3 L 284.7 605.8 Q 257.8 629.3 225.3 614.2 L 209.3 473.7 L 181.3 334.8 Z" fill="#CBD5E1"/><path d="M 203 341.5 Q 222.6 306.1 222.6 306.1 L 510.2 290.1 L 807.6 282.2 L 802.7 468.8 L 784.7 599.6 Q 752 614.3 725.3 590.4 L 747.3 461.2 L 782.4 327.8 L 513.8 349.9 L 227.4 373.9 Z" fill="#CBD5E1"/><path d="M 237.9 595.9 Q 258.7 561 258.7 561 L 510.9 559 L 748.7 545 Q 769.5 574.2 751.3 605 L 513.1 611 L 261.3 629 Z" fill="#CBD5E1"/><path d="M 512 92.9 Q 546 115 546 115 L 538 520 L 542 920 Q 512 939.5 482 920 L 486 520 L 478 115 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0005</div>
+      <div class="char-glyph">日</div>
+      <div class="char-sub">부수 日 · 4획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span> <span class="meta-right">U+65E5 · 빈도 #42</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">rì</span> <span class="pos-tag">n</span> <span class="meaning">해, 태양, 날, 일(날짜)</span><div class="usage-note">※ 문어체 날짜 표기에 사용(구어에서는 号 주로 사용)</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>日</strong> <small>(간·번 동일 · Unihan:일)</small> 날 일</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">生日</span> <span class="ex-py">shēngrì</span> <span class="ex-ko">생일</span></div><div class="ex-item"><span class="ex-word">日记</span> <span class="ex-trad">(日記)</span> <span class="ex-py">rìjì</span> <span class="ex-ko">일기</span></div><div class="ex-item"><span class="ex-word">日本</span> <span class="ex-py">Rìběn</span> <span class="ex-ko">일본</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (4획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#DC2626"/>
+    <polyline points="290.0,195.0 290.0,520.0 290.0,855.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="290.0" cy="195.0" r="34" fill="#991B1B"/><polygon points="290.0,855.0 258.1,795.0 321.9,795.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#1E293B"/>
+    <path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#DC2626"/>
+    <polyline points="300.0,205.0 515.0,190.0 735.0,180.0 735.0,520.0 735.0,855.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="300.0" cy="205.0" r="34" fill="#991B1B"/><polygon points="735.0,855.0 703.1,795.0 766.9,795.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">3</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#1E293B"/><path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#1E293B"/>
+    <path d="M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z" fill="#DC2626"/>
+    <polyline points="305.0,505.0 515.0,495.0 720.0,485.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="305.0" cy="505.0" r="34" fill="#991B1B"/><polygon points="720.0,485.0 661.6,519.8 658.5,456.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">4</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#1E293B"/><path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#1E293B"/><path d="M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z" fill="#1E293B"/>
+    <path d="M 282.9 825.5 Q 304.2 791 304.2 791 L 514.4 794 L 724.3 785 Q 744.5 814.5 725.7 845 L 515.6 846 L 305.8 859 Z" fill="#DC2626"/>
+    <polyline points="305.0,825.0 515.0,820.0 725.0,815.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="305.0" cy="825.0" r="34" fill="#991B1B"/><polygon points="725.0,815.0 665.7,848.3 664.2,784.5" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#0F172A"/><path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#0F172A"/><path d="M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z" fill="#0F172A"/><path d="M 282.9 825.5 Q 304.2 791 304.2 791 L 514.4 794 L 724.3 785 Q 744.5 814.5 725.7 845 L 515.6 846 L 305.8 859 Z" fill="#0F172A"/><circle cx="290.0" cy="195.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="300.0" cy="205.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="305.0" cy="505.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="305.0" cy="825.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#CBD5E1"/><path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#CBD5E1"/><path d="M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z" fill="#CBD5E1"/><path d="M 282.9 825.5 Q 304.2 791 304.2 791 L 514.4 794 L 724.3 785 Q 744.5 814.5 725.7 845 L 515.6 846 L 305.8 859 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#CBD5E1"/><path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#CBD5E1"/><path d="M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z" fill="#CBD5E1"/><path d="M 282.9 825.5 Q 304.2 791 304.2 791 L 514.4 794 L 724.3 785 Q 744.5 814.5 725.7 845 L 515.6 846 L 305.8 859 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 290 172.9 Q 324 195 324 195 L 316 520 L 320 855 Q 290 874.5 260 855 L 264 520 L 256 195 Z" fill="#CBD5E1"/><path d="M 278 206.5 Q 297.6 171.1 297.6 171.1 L 513.3 160 L 756.6 165.6 L 763 520 L 765 855 Q 735 874.5 705 855 L 707 520 L 713.4 194.4 L 516.7 220 L 302.4 238.9 Z" fill="#CBD5E1"/><path d="M 282.9 506.1 Q 303.4 471 303.4 471 L 513.7 469 L 718.5 455 Q 739.5 484 721.5 515 L 516.3 521 L 306.6 539 Z" fill="#CBD5E1"/><path d="M 282.9 825.5 Q 304.2 791 304.2 791 L 514.4 794 L 724.3 785 Q 744.5 814.5 725.7 845 L 515.6 846 L 305.8 859 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0006</div>
+      <div class="char-glyph">水</div>
+      <div class="char-sub">부수 水 · 4획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span> <span class="meta-right">U+6C34 · 빈도 #85</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">shuǐ</span> <span class="pos-tag">n</span> <span class="meaning">물, 액체, 음료</span><div class="usage-note">※ 가운데 세로갈고리(亅)를 가장 먼저 쓰는 대칭 필순 주의</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>水</strong> <small>(간·번 동일 · Unihan:수)</small> 물 수</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">水果</span> <span class="ex-py">shuǐguǒ</span> <span class="ex-ko">과일</span></div><div class="ex-item"><span class="ex-word">喝水</span> <span class="ex-py">hē shuǐ</span> <span class="ex-ko">물을 마시다</span></div><div class="ex-item"><span class="ex-word">水平</span> <span class="ex-py">shuǐpíng</span> <span class="ex-ko">수준</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (4획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#DC2626"/>
+    <polyline points="512.0,125.0 512.0,540.0 512.0,865.0 410.0,785.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="512.0" cy="125.0" r="34" fill="#991B1B"/><polygon points="410.0,785.0 476.9,796.9 437.5,847.2" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#1E293B"/>
+    <path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#DC2626"/>
+    <polyline points="190.0,445.0 375.0,425.0 295.0,620.0 160.0,795.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="190.0" cy="445.0" r="34" fill="#991B1B"/><polygon points="160.0,795.0 171.4,728.0 221.9,767.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">3</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#1E293B"/><path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#1E293B"/>
+    <path d="M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z" fill="#DC2626"/>
+    <polyline points="780.0,275.0 670.0,385.0 545.0,475.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="780.0" cy="275.0" r="34" fill="#991B1B"/><polygon points="545.0,475.0 575.1,414.0 612.4,465.8" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">4</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#1E293B"/><path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#1E293B"/><path d="M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z" fill="#1E293B"/>
+    <path d="M 516.7 442.3 Q 557.2 439.6 557.2 439.6 L 687.3 622 L 803.4 754.8 L 911.9 825.2 Q 911.1 861 878.1 874.8 L 766.6 795.2 L 642.7 658 L 502.8 480.4 Z" fill="#DC2626"/>
+    <polyline points="530.0,460.0 665.0,640.0 785.0,775.0 895.0,850.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="530.0" cy="460.0" r="34" fill="#991B1B"/><polygon points="895.0,850.0 827.4,842.6 863.4,789.8" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#0F172A"/><path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#0F172A"/><path d="M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z" fill="#0F172A"/><path d="M 516.7 442.3 Q 557.2 439.6 557.2 439.6 L 687.3 622 L 803.4 754.8 L 911.9 825.2 Q 911.1 861 878.1 874.8 L 766.6 795.2 L 642.7 658 L 502.8 480.4 Z" fill="#0F172A"/><circle cx="512.0" cy="125.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="190.0" cy="445.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="780.0" cy="275.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="530.0" cy="460.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#CBD5E1"/><path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#CBD5E1"/><path d="M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z" fill="#CBD5E1"/><path d="M 516.7 442.3 Q 557.2 439.6 557.2 439.6 L 687.3 622 L 803.4 754.8 L 911.9 825.2 Q 911.1 861 878.1 874.8 L 766.6 795.2 L 642.7 658 L 502.8 480.4 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#CBD5E1"/><path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#CBD5E1"/><path d="M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z" fill="#CBD5E1"/><path d="M 516.7 442.3 Q 557.2 439.6 557.2 439.6 L 687.3 622 L 803.4 754.8 L 911.9 825.2 Q 911.1 861 878.1 874.8 L 766.6 795.2 L 642.7 658 L 502.8 480.4 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 512 102.9 Q 546 125 546 125 L 540.7 540 L 537.2 875.5 L 391.5 808.6 Q 394.7 773 428.5 761.4 L 486.8 854.5 L 483.3 540 L 478 125 Z" fill="#CBD5E1"/><path d="M 168 447.4 Q 186.3 411.2 186.3 411.2 L 399.6 410.3 L 318.6 633.7 L 183.8 813.3 Q 148.1 810.4 136.2 776.7 L 271.4 606.3 L 350.4 439.7 L 193.7 478.8 Z" fill="#CBD5E1"/><path d="M 795.6 259.4 Q 804 299 804 299 L 686.9 404.8 L 562.5 499.3 Q 529.2 486.4 527.5 450.7 L 653.1 365.2 L 756 251 Z" fill="#CBD5E1"/><path d="M 516.7 442.3 Q 557.2 439.6 557.2 439.6 L 687.3 622 L 803.4 754.8 L 911.9 825.2 Q 911.1 861 878.1 874.8 L 766.6 795.2 L 642.7 658 L 502.8 480.4 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0007</div>
+      <div class="char-glyph">国</div>
+      <div class="char-sub">부수 囗 · 8획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span> <span class="meta-right">U+56FD · 빈도 #23</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">guó</span> <span class="pos-tag">n</span> <span class="meaning">나라, 국가</span><div class="usage-note">※ 안쪽 玉을 모두 쓴 뒤 마지막에 아래 가로획으로 닫음</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>國</strong> <small>(번체 · Unihan:국)</small> 나라 국 — 번체 國의 내부 或을 玉으로 간화</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">国家</span> <span class="ex-trad">(國家)</span> <span class="ex-py">guójiā</span> <span class="ex-ko">국가</span></div><div class="ex-item"><span class="ex-word">韩国</span> <span class="ex-trad">(韓國)</span> <span class="ex-py">Hánguó</span> <span class="ex-ko">한국</span></div><div class="ex-item"><span class="ex-word">国外</span> <span class="ex-trad">(國外)</span> <span class="ex-py">guówài</span> <span class="ex-ko">해외, 국외</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (8획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#DC2626"/>
+    <polyline points="195.0,165.0 195.0,520.0 195.0,885.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="195.0" cy="165.0" r="34" fill="#991B1B"/><polygon points="195.0,885.0 163.1,825.0 226.9,825.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/>
+    <path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#DC2626"/>
+    <polyline points="205.0,175.0 512.0,160.0 825.0,150.0 825.0,520.0 825.0,885.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="205.0" cy="175.0" r="34" fill="#991B1B"/><polygon points="825.0,885.0 793.1,825.0 856.9,825.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">3</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#1E293B"/>
+    <path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#DC2626"/>
+    <polyline points="315.0,325.0 512.0,315.0 705.0,305.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="315.0" cy="325.0" r="34" fill="#991B1B"/><polygon points="705.0,305.0 646.7,340.0 643.4,276.2" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">4</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#1E293B"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#1E293B"/>
+    <path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#DC2626"/>
+    <polyline points="335.0,515.0 512.0,505.0 685.0,495.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="335.0" cy="515.0" r="34" fill="#991B1B"/><polygon points="685.0,495.0 626.9,530.3 623.2,466.6" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">5</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#1E293B"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#1E293B"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#1E293B"/>
+    <path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#DC2626"/>
+    <polyline points="512.0,325.0 512.0,520.0 512.0,705.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="512.0" cy="325.0" r="34" fill="#991B1B"/><polygon points="512.0,705.0 480.1,645.0 543.9,645.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">6</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#1E293B"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#1E293B"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#1E293B"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#1E293B"/>
+    <path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#DC2626"/>
+    <polyline points="285.0,715.0 512.0,705.0 740.0,695.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="285.0" cy="715.0" r="34" fill="#991B1B"/><polygon points="740.0,695.0 681.4,729.5 678.6,665.7" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">7</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#1E293B"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#1E293B"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#1E293B"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#1E293B"/><path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#1E293B"/>
+    <path d="M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z" fill="#DC2626"/>
+    <polyline points="625.0,565.0 685.0,645.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="625.0" cy="565.0" r="34" fill="#991B1B"/><polygon points="685.0,645.0 623.4,616.1 674.5,577.8" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">8</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#1E293B"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#1E293B"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#1E293B"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#1E293B"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#1E293B"/><path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#1E293B"/><path d="M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z" fill="#1E293B"/>
+    <path d="M 187.9 865.7 Q 208.9 831 208.9 831 L 511.4 829 L 814.5 820 Q 834.5 849.7 815.5 880 L 512.6 881 L 211.1 899 Z" fill="#DC2626"/>
+    <polyline points="210.0,865.0 512.0,855.0 815.0,850.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="210.0" cy="865.0" r="34" fill="#991B1B"/><polygon points="815.0,850.0 755.5,882.9 754.4,819.1" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#0F172A"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#0F172A"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#0F172A"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#0F172A"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#0F172A"/><path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#0F172A"/><path d="M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z" fill="#0F172A"/><path d="M 187.9 865.7 Q 208.9 831 208.9 831 L 511.4 829 L 814.5 820 Q 834.5 849.7 815.5 880 L 512.6 881 L 211.1 899 Z" fill="#0F172A"/><circle cx="195.0" cy="165.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="205.0" cy="175.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="315.0" cy="325.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="335.0" cy="515.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="512.0" cy="325.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="285.0" cy="715.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="625.0" cy="565.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="210.0" cy="865.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#CBD5E1"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#CBD5E1"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#CBD5E1"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#CBD5E1"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#CBD5E1"/><path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#CBD5E1"/><path d="M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z" fill="#CBD5E1"/><path d="M 187.9 865.7 Q 208.9 831 208.9 831 L 511.4 829 L 814.5 820 Q 834.5 849.7 815.5 880 L 512.6 881 L 211.1 899 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#CBD5E1"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#CBD5E1"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#CBD5E1"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#CBD5E1"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#CBD5E1"/><path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#CBD5E1"/><path d="M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z" fill="#CBD5E1"/><path d="M 187.9 865.7 Q 208.9 831 208.9 831 L 511.4 829 L 814.5 820 Q 834.5 849.7 815.5 880 L 512.6 881 L 211.1 899 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 195 142.9 Q 229 165 229 165 L 221 520 L 225 885 Q 195 904.5 165 885 L 169 520 L 161 165 Z" fill="#CBD5E1"/><path d="M 182.9 176.1 Q 203.3 141 203.3 141 L 510.8 130 L 844.6 132.9 L 853 520 L 855 885 Q 825 904.5 795 885 L 797 520 L 805.4 167.1 L 513.2 190 L 206.7 209 Z" fill="#CBD5E1"/><path d="M 292.9 326.1 Q 313.3 291 313.3 291 L 510.7 289 L 703.4 275 Q 724.5 304 706.6 335 L 513.3 341 L 316.7 359 Z" fill="#CBD5E1"/><path d="M 312.9 516.2 Q 333.1 481.1 333.1 481.1 L 510.5 479 L 683.3 465 Q 704.5 493.9 686.7 525 L 513.5 531 L 336.9 548.9 Z" fill="#CBD5E1"/><path d="M 512 302.9 Q 546 325 546 325 L 538 520 L 542 705 Q 512 724.5 482 705 L 486 520 L 478 325 Z" fill="#CBD5E1"/><path d="M 262.9 716 Q 283.5 681 283.5 681 L 510.9 679 L 738.7 665 Q 759.5 694.1 741.3 725 L 513.1 731 L 286.5 749 Z" fill="#CBD5E1"/><path d="M 611.7 547.3 Q 652.2 544.6 652.2 544.6 L 709 627 Q 696.7 660.6 661 663 L 597.8 585.4 Z" fill="#CBD5E1"/><path d="M 187.9 865.7 Q 208.9 831 208.9 831 L 511.4 829 L 814.5 820 Q 834.5 849.7 815.5 880 L 512.6 881 L 211.1 899 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+<section class="char-card">
+  <div class="card-top">
+    <div class="char-hero">
+      <div class="char-index">#0008</div>
+      <div class="char-glyph">走</div>
+      <div class="char-sub">부수 走 · 7획</div>
+    </div>
+    <div class="char-info">
+      <div class="badge-row"><span class="badge badge-lvl">HSK 1급</span><span class="badge badge-hw">필기 지정</span><span class="badge badge-div">한·중 의미 차이</span> <span class="meta-right">U+8D70 · 빈도 #118</span></div>
+      <div class="readings-block"><div class="reading-row"><span class="pinyin">zǒu</span> <span class="pos-tag">v</span> <span class="meaning">걷다, 떠나다, 가다</span><div class="usage-note">※ 현대 중국어에서 &#x27;달리다&#x27;는 跑(pǎo)를 사용함</div></div></div>
+      <div class="trad-block"><span class="trad-chip"><strong>走</strong> <small>(간·번 동일 · Unihan:주)</small> 달릴 주 — 한국 훈음은 &#x27;달릴 주&#x27;이나 현대 중국어 뜻은 &#x27;걷다/떠나다&#x27;로 의미 분화</span></div>
+      <div class="examples-block"><div class="ex-item"><span class="ex-word">走路</span> <span class="ex-py">zǒulù</span> <span class="ex-ko">길을 걷다</span></div><div class="ex-item"><span class="ex-word">走开</span> <span class="ex-trad">(走開)</span> <span class="ex-py">zǒukāi</span> <span class="ex-ko">비키다, 떠나다</span></div><div class="ex-item"><span class="ex-word">慢走</span> <span class="ex-py">mànzǒu</span> <span class="ex-ko">안녕히 가세요</span></div></div>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-label">필순 (7획)</div>
+    <div class="stroke-steps"><div class="step-box">
+  <span class="step-num">1</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#DC2626"/>
+    <polyline points="305.0,290.0 512.0,275.0 720.0,265.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="305.0" cy="290.0" r="34" fill="#991B1B"/><polygon points="720.0,265.0 661.6,299.8 658.5,236.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">2</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#1E293B"/>
+    <path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#DC2626"/>
+    <polyline points="512.0,115.0 512.0,285.0 512.0,445.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="512.0" cy="115.0" r="34" fill="#991B1B"/><polygon points="512.0,445.0 480.1,385.0 543.9,385.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">3</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#1E293B"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#1E293B"/>
+    <path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#DC2626"/>
+    <polyline points="180.0,465.0 512.0,445.0 845.0,430.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="180.0" cy="465.0" r="34" fill="#991B1B"/><polygon points="845.0,430.0 786.5,464.6 783.6,400.8" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">4</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#1E293B"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#1E293B"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#1E293B"/>
+    <path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#DC2626"/>
+    <polyline points="512.0,455.0 512.0,625.0 512.0,785.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="512.0" cy="455.0" r="34" fill="#991B1B"/><polygon points="512.0,785.0 480.1,725.0 543.9,725.0" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">5</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#1E293B"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#1E293B"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#1E293B"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#1E293B"/>
+    <path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#DC2626"/>
+    <polyline points="520.0,610.0 645.0,595.0 755.0,585.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="520.0" cy="610.0" r="34" fill="#991B1B"/><polygon points="755.0,585.0 698.1,622.2 692.3,558.6" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">6</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#1E293B"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#1E293B"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#1E293B"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#1E293B"/><path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#1E293B"/>
+    <path d="M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z" fill="#DC2626"/>
+    <polyline points="355.0,540.0 295.0,695.0 185.0,855.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="355.0" cy="540.0" r="34" fill="#991B1B"/><polygon points="185.0,855.0 192.7,787.4 245.3,823.6" fill="#991B1B"/>
+  </svg>
+</div><div class="step-box">
+  <span class="step-num">7</span>
+  <svg viewBox="0 0 1024 1024" class="step-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#E2E8F0" stroke-width="14" stroke-dasharray="28 24"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#1E293B"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#1E293B"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#1E293B"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#1E293B"/><path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#1E293B"/><path d="M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z" fill="#1E293B"/>
+    <path d="M 301 663.6 Q 337.5 645.8 337.5 645.8 L 532.6 769.2 L 716.4 838.4 L 898.2 855.2 Q 914.4 887.1 891.8 914.8 L 703.6 891.6 L 507.4 820.8 L 302.5 704.2 Z" fill="#DC2626"/>
+    <polyline points="320.0,675.0 520.0,795.0 710.0,865.0 895.0,885.0" fill="none" stroke="#991B1B" stroke-width="26" stroke-dasharray="42 28" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><circle cx="320.0" cy="675.0" r="34" fill="#991B1B"/><polygon points="895.0,885.0 831.9,910.3 838.7,846.8" fill="#991B1B"/>
+  </svg>
+</div></div>
+  </div>
+  <div class="tzg-row">
+    <div class="tzg-cell tzg-ref">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#0F172A"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#0F172A"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#0F172A"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#0F172A"/><path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#0F172A"/><path d="M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z" fill="#0F172A"/><path d="M 301 663.6 Q 337.5 645.8 337.5 645.8 L 532.6 769.2 L 716.4 838.4 L 898.2 855.2 Q 914.4 887.1 891.8 914.8 L 703.6 891.6 L 507.4 820.8 L 302.5 704.2 Z" fill="#0F172A"/><circle cx="305.0" cy="290.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="512.0" cy="115.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="180.0" cy="465.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="512.0" cy="455.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="520.0" cy="610.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="355.0" cy="540.0" r="22" fill="#EF4444" opacity="0.75"/><circle cx="320.0" cy="675.0" r="22" fill="#EF4444" opacity="0.75"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#CBD5E1"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#CBD5E1"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#CBD5E1"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#CBD5E1"/><path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#CBD5E1"/><path d="M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z" fill="#CBD5E1"/><path d="M 301 663.6 Q 337.5 645.8 337.5 645.8 L 532.6 769.2 L 716.4 838.4 L 898.2 855.2 Q 914.4 887.1 891.8 914.8 L 703.6 891.6 L 507.4 820.8 L 302.5 704.2 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#CBD5E1"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#CBD5E1"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#CBD5E1"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#CBD5E1"/><path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#CBD5E1"/><path d="M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z" fill="#CBD5E1"/><path d="M 301 663.6 Q 337.5 645.8 337.5 645.8 L 532.6 769.2 L 716.4 838.4 L 898.2 855.2 Q 914.4 887.1 891.8 914.8 L 703.6 891.6 L 507.4 820.8 L 302.5 704.2 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-trace">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <path d="M 283 291.6 Q 302.5 256.1 302.5 256.1 L 510.4 249 L 718.6 235 Q 739.5 264.1 721.4 295 L 513.6 301 L 307.5 323.9 Z" fill="#CBD5E1"/><path d="M 512 92.9 Q 546 115 546 115 L 538 285 L 542 445 Q 512 464.5 482 445 L 486 285 L 478 115 Z" fill="#CBD5E1"/><path d="M 157.9 466.3 Q 178 431.1 178 431.1 L 510.6 419 L 843.7 400 Q 864.5 429.1 846.3 460 L 513.4 471 L 182 498.9 Z" fill="#CBD5E1"/><path d="M 512 432.9 Q 546 455 546 455 L 538 625 L 542 785 Q 512 804.5 482 785 L 486 625 L 478 455 Z" fill="#CBD5E1"/><path d="M 498.1 612.6 Q 515.9 576.2 515.9 576.2 L 642.2 569.1 L 752.3 555.1 Q 774.4 583.2 757.7 614.9 L 647.8 620.9 L 524.1 643.8 Z" fill="#CBD5E1"/><path d="M 363 519.4 Q 386.7 552.3 386.7 552.3 L 317.9 707.3 L 209.7 872 Q 174 871.1 160.3 838 L 272.1 682.7 L 323.3 527.7 Z" fill="#CBD5E1"/><path d="M 301 663.6 Q 337.5 645.8 337.5 645.8 L 532.6 769.2 L 716.4 838.4 L 898.2 855.2 Q 914.4 887.1 891.8 914.8 L 703.6 891.6 L 507.4 820.8 L 302.5 704.2 Z" fill="#CBD5E1"/>
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div><div class="tzg-cell tzg-blank">
+  <svg viewBox="0 0 1024 1024" class="tzg-svg" aria-hidden="true">
+    <line x1="512" y1="0" x2="512" y2="1024" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="512" x2="1024" y2="512" stroke="#F1A7A7" stroke-width="12" stroke-dasharray="26 22"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" stroke="#F8D7DA" stroke-width="8" stroke-dasharray="20 26"/>
+    
+  </svg>
+</div>
+  </div>
+</section>
+</body>
+</html>
