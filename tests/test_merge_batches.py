@@ -62,7 +62,9 @@ def test_status_strict_tmp_and_merge(tmp_path, mini_master, capsys):
     assert M.main(base) == 0
     merged = json.loads(dest.read_text(encoding="utf-8"))
     assert set(merged) == set(loc1)
+    dest.write_text('{"previous":"release"}', encoding="utf-8")
     assert M.main(base + ["--strict"]) == 1
+    assert json.loads(dest.read_text()) == {"previous": "release"}
     # --validate-only
     assert M.main(["--set", "ext_simp", "--batches-dir", str(tmp_path / "batches"), "--validate-only", str(out / "loc_001.json")]) == 0
     assert M.main(["--set", "ext_simp", "--batches-dir", str(tmp_path / "batches"), "--validate-only", str(out / "loc_002.json")]) == 1

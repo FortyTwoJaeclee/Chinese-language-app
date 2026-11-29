@@ -45,7 +45,7 @@
 
 - `readings`: 1개 이상 6개 이하로 작성합니다. 각 항목은 `pinyin`(성조 부호 포함), `pinyin_numeric`(정규식 `^[a-z]+[1-5]$`, `ü`는 `v`로 치환), `modern_meanings_ko`(1~8개 `GLOSS`), `pos`(허용 `POS` 배열), `usage_note_ko`(`NOTE` 또는 `null`)를 포함합니다.
 - `traditional_variants`: 입력 파일의 `traditional_candidates` 집합과 키가 정확히 일치해야 합니다. 각 키의 값은 `{ "hun_eum_ko": HUN, "distinction_note_ko": NOTE|null }` 형식입니다.
-- `examples`: 1개 이상 4개 이하로 작성합니다. 모든 예문의 `word` 필드에는 표제 한자(`char`)가 포함되어야 하며, `word` 안에 번체 전용자(`traditional_only`)가 들어가면 오류로 처리합니다.
+- `examples`: 1개 이상 4개 이하로 작성합니다. 모든 예문의 `word` 필드에는 표제 한자(`char`)가 포함되어야 하며, `word` 안에 번체 전용자(`traditional_only`)가 들어가면 아래 공용 표기 규칙에 따라 실제 어휘와 번체 표기 쌍을 대조합니다.
 - **희귀자 예문 보강**: `examples_hint`의 우선순위는 `drkameleon` → `CC-CEDICT`입니다. 힌트가 비어 있는 희귀자(`examples_source: "none"`)라도 고어·성어·지명·인명 등 실제 중국어 용례를 1건 이상 작성하여 빈 배열을 방지합니다.
 - **부수 전용 기호 9자**: `⺀`, `⺈`, `⺊`, `⺌`, `⺍`, `⺗`, `⺮`, `⺳`, `⺼`는 `radical_equivalent` 힌트(예: `⺀` → `冫`, `⺼` → `肉`)를 기준으로 병음·뜻·용례를 작성합니다.
 
@@ -53,9 +53,9 @@
 
 - 작업 선행 조건: `level7_9`와 `ext_simp` 병합이 완료된 뒤 `inherited` 힌트가 주입된 입력 배치로 작업합니다.
 - **의미 계승 및 축소**: `inherited`에 포함된 대응 간체자의 현대 중국어 뜻풀이·병음을 계승하되, 해당 번체자에 해당하는 용법과 독음만 남기고 나머지는 제거합니다. 예를 들어 간체자 `发`에서 분기된 `髮`은 `fà`(머리카락) 뜻만 유지하고 `fā`(발생·발송) 뜻은 제외합니다.
-- **독음 교차 검증**: 작성한 `readings`가 대응 간체자 독음, `Unihan kMandarin`, `CC-CEDICT`, `Make Me a Hanzi` 후보 집합과 전혀 겹치지 않으면 오류(ERROR)로 차단됩니다.
+- **독음 대조** — 작성자는 `readings`를 대응 간체자 독음, `Unihan kMandarin`, CC-CEDICT 및 Make Me a Hanzi 후보와 비교합니다. 병음 문자열이 스키마 검사를 통과해도 해당 뜻의 독음까지 일치하는지 확인합니다.
 - **필수 고유 필드**: `traditional_variants`는 반드시 빈 객체 `{}`로 두고, 최상위에 `hun_eum_ko`(해당 번체자 고유 `kHangul` 기반 훈음)와 `distinction_note_ko`(대응 간체자와의 관계 및 1:N 분기 설명, `null` 불가)를 작성합니다.
-- **예문 규칙**: `examples`의 각 항목은 `char ∈ trad_word`와 `char ∉ word`를 동시에 만족해야 합니다. 예를 들어 `髮`의 예문은 `word: "头发"`, `trad_word: "頭髮"` 형태로 작성합니다.
+- **예문 규칙** — 번체 표기에는 표제자가 들어가야 합니다. 간체 표기에는 실제 간체 어휘를 씁니다. 예를 들어 髮에는 头发 / 頭髮을 씁니다. 瑙처럼 간체 어휘에서도 같은 자형을 쓰는 경우에는 고정된 CC-CEDICT에 실린 정확한 표기 쌍(玛瑙 / 瑪瑙)을 허용합니다. 부수명 幺, 수레 부품 车軎, 샘을 가리키는 瀵泉도 출처에서 확인한 표기만 허용합니다. [공용 표기 목록](../scripts/lib/cedict_shared_spellings.json) · [대만 교육부 부수표](https://dict.mini.moe.edu.tw/SearchIndex/RadicalsTable) · [고궁박물원 수레 부품](https://www.dpm.org.cn/collection/bronze/233246.html) · [산시성 지방지](https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/wns_16202/201405/P020240923620886329413.pdf)
 
 ### HSK 공식 어휘 (`words`, 10,940개)
 

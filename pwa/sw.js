@@ -103,16 +103,17 @@ function jsonError(status, message) {
   });
 }
 
-async function handleNavigate(event) {
+async function handleNavigate(event, rel) {
+  const key = rel === '' || rel === 'index.html' ? './index.html' : event.request;
   try {
     const resp = await fetch(event.request);
     if (cacheable(resp)) {
       const copy = resp.clone();
-      event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)));
+      event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(key, copy)));
     }
     return resp;
   } catch (_) {
-    const cached = await caches.match('./index.html');
+    const cached = await caches.match(key);
     return cached || new Response('오프라인 상태이며 캐시된 페이지가 없습니다.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
 }
@@ -214,11 +215,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const rel = relPath(url);
+  if (rel === null) return;
   if (req.mode === 'navigate') {
-    event.respondWith(handleNavigate(event));
+    event.respondWith(handleNavigate(event, rel));
     return;
   }
-  const rel = relPath(url);
   if (rel === 'data/catalog.json') {
     event.respondWith(handleCatalog(event));
     return;

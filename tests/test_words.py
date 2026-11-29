@@ -88,3 +88,19 @@ def test_7_9_auto_split(tmp_path, raw_mini):
     assert p1["meta"]["chunk_key"] == "words_7_9_p1" and p2["meta"]["parts"] == 2
     assert len(p1["words"]) + len(p2["words"]) == 6
     assert not (tmp_path / "pwa/words/words_level_7_9.json").exists()
+    assert BW.main(["split", "--master", str(tmp_path / "wm.json"), "--pwa-dir", str(tmp_path / "pwa")]) == 0
+    assert [p.name for p in (tmp_path / "pwa/words").glob("*.json")] == ["words_level_7_9.json"]
+
+
+def test_same_band_homographs_keep_source_pos_and_reading(tmp_path, raw_mini):
+    import shutil
+    from lib.sources import ssot_root
+
+    data = tmp_path / "data"
+    shutil.copytree(raw_mini, data)
+    src = ssot_root(data) / "HSK Words" / "temp"
+    src.mkdir()
+    (src / "HSK_Level_2_words.txt").write_text("335\t2\t点2\tdiǎn\t动、量\n", encoding="utf-8")
+    words = {r["entry"]: r for r in build_word_entries(data)}
+    assert words["点2"]["pos"] == ["v", "mw"]
+    assert words["点1"]["pos"] == ["mw", "n"]

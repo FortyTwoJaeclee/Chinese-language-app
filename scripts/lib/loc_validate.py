@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set
 
 from .constants import POS_ENUM
+from .io import read_json
 from .ko_rules import gloss_errors, hun_errors, note_errors
 
 PINYIN_NUMERIC_RE = re.compile(r"^[a-z]+[1-5]$")
@@ -17,6 +19,15 @@ READING_KEYS = {"pinyin", "pinyin_numeric", "modern_meanings_ko", "pos", "usage_
 EXAMPLE_KEYS = {"word", "trad_word", "pinyin", "meaning_ko"}
 TV_KEYS = {"hun_eum_ko", "distinction_note_ko"}
 WORDS_LOC_KEYS = {"meanings_ko", "usage_note_ko"}
+
+# Exact word pairs in the pinned CC-CEDICT where a character classified by
+# Unihan as traditional-only is also used in the simplified spelling.
+SHARED_SPELLINGS = read_json(Path(__file__).with_name("cedict_shared_spellings.json"))
+# 幺 is also the name of radical 52 in both writing systems.
+# Taiwan MOE 國語小字典 部首字音讀表 and PRC MOE GF 0011-2009, §5.2.
+SHARED_SPELLINGS["幺"] = "幺"
+# Palace Museum, collection 新00018833; Heyang County Gazetteer, 瀵泉.
+SHARED_SPELLINGS.update({"车軎": "車軎", "瀵泉": "瀵泉"})
 
 
 def has_compat_ideograph(s: str) -> bool:
@@ -68,12 +79,12 @@ def validate_example(ex: Any, char: str, category: str, where: str, trad_only_ch
     if category == "traditional_only":
         if char not in trad:
             errs.append(f"{where}: traditional_only char {char} not in trad_word {trad}")
-        if char in word:
+        if char in word and SHARED_SPELLINGS.get(word) != trad:
             errs.append(f"{where}: traditional_only char {char} must not be in simplified word {word}")
     else:
         if char not in word:
             errs.append(f"{where}: char {char} not in example word {word}")
-    if trad_only_chars:
+    if trad_only_chars and SHARED_SPELLINGS.get(word) != trad:
         bad = [c for c in word if c in trad_only_chars]
         if bad:
             errs.append(f"{where}: example word {word} contains traditional_only chars {bad}")

@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lib.constants import V1_LEVEL_COUNTS  # noqa: E402
-from lib.io import write_json_atomic  # noqa: E402
+from lib.io import read_json, write_json_atomic  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,13 +47,33 @@ def record_to_loc(c: Dict[str, Any]) -> Dict[str, Any]:
     tv = {}
     for t in c.get("traditional_variants", []):
         tv[t["trad"]] = {"hun_eum_ko": t["hun_eum_ko"], "distinction_note_ko": t.get("distinction_note_ko")}
-    return {
+    fields = {
         "readings": c["readings"],
         "traditional_variants": tv,
         "examples": c["examples"],
         "has_meaning_divergence_ko_zh": bool(c.get("qa_flags", {}).get("has_meaning_divergence_ko_zh", False)),
         "verified_human": bool(c.get("qa_flags", {}).get("verified_human", False)),
     }
+    if c.get("category") == "traditional_only":
+        fields.update(hun_eum_ko=c["hun_eum_ko"], distinction_note_ko=c["distinction_note_ko"])
+    return fields
+
+
+def extract_catalog(catalog: Path, out_dir: Path) -> None:
+    """Recover published translations on a clean checkout, keeping sense IDs intact."""
+    root = catalog.parent.parent
+    data = read_json(catalog)
+    hanzi = {}
+    for chunk in data["chunks"]:
+        for rec in read_json(root / chunk["file"])["characters"]:
+            hanzi[rec["char"]] = record_to_loc(rec)
+    words = {}
+    for chunk in data["word_chunks"]:
+        for rec in read_json(root / chunk["file"])["words"]:
+            words[rec["entry"]] = {k: rec[k] for k in ("meanings_ko", "usage_note_ko")}
+    write_json_atomic(out_dir / "hanzi.json", hanzi)
+    write_json_atomic(out_dir / "words.json", words)
+    print(f"Recovered {len(hanzi)} published hanzi and {len(words)} word entries in {out_dir}.")
 
 
 def extract(data: Dict[str, Any], level: int, check_count: bool = True) -> Dict[str, Any]:
@@ -102,7 +122,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--levels", type=int, nargs="+", default=[1, 2, 3, 4, 5, 6])
     ap.add_argument("--git-rev", default=None, help="read sources via `git show REV:<in-dir>/hsk_level_N.json`")
     ap.add_argument("--compare-with", type=Path, default=None, help="v2 directory to compare against")
+    ap.add_argument("--catalog", type=Path, help="extract all published chunks as hanzi.json and words.json")
     args = ap.parse_args(argv)
+    if args.catalog:
+        extract_catalog(args.catalog, args.out_dir)
+        return 0
 
     total = 0
     all_errs: List[str] = []

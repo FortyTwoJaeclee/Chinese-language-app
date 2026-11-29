@@ -40,3 +40,14 @@ def test_count_and_todo_guards(v1_sample):
     bad["characters"][0]["readings"][0]["modern_meanings_ko"][0] = "TODO: love"
     with pytest.raises(SystemExit):
         X.extract(bad, 1, check_count=False)
+
+
+def test_catalog_restores_traditional_details_and_numbered_words(mini_pwa, tmp_path):
+    import json
+
+    dst = tmp_path / "published"
+    X.extract_catalog(mini_pwa / "data/catalog.json", dst)
+    hanzi = json.loads((dst / "hanzi.json").read_text())
+    words = json.loads((dst / "words.json").read_text())
+    assert hanzi["髮"]["hun_eum_ko"] and hanzi["髮"]["distinction_note_ko"]
+    assert {"点1", "点2"} <= words.keys()

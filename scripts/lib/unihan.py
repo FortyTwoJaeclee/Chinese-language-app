@@ -109,22 +109,22 @@ def resolve_simplified_ref(
     cedict_t2s: Dict[str, List[str]],
     in_dataset: Callable[[str], bool],
     sort_key: Callable[[str], tuple],
+    compound_ref: Optional[str] = None,
 ) -> Dict:
     """Return ``{simplified_ref, simplified_ref_resolved, sibling_traditionals}`` for a traditional-only char.
 
-    Candidates = (kSimplifiedVariant(T) − T) ∪ CEDICT t→s ∪ kSimplifiedVariant(kSemanticVariant(T)),
-    filtered to the dataset and sorted by ``sort_key`` (hsk before ext, frequency, codepoint).
+    Prefer direct Unihan links, then dictionary spellings. A semantic variant
+    supports a link only when the proposed simplified character links back to T.
     """
     uset = [c for c in u.ksimp.get(t, []) if c != t]
-    cand: List[str] = list(uset)
-    for c in cedict_t2s.get(t, []):
-        if c != t and c not in cand:
-            cand.append(c)
-    for sem in u.ksem.get(t, []):
-        for c in u.ksimp.get(sem, []):
-            if c != t and c not in cand:
-                cand.append(c)
-    kept = sorted({c for c in cand if in_dataset(c)}, key=sort_key)
+    kept = sorted({c for c in uset if in_dataset(c)}, key=sort_key)
+    if not kept:
+        kept = sorted({c for c in cedict_t2s.get(t, []) if c != t and in_dataset(c)}, key=sort_key)
+    if not kept and compound_ref and in_dataset(compound_ref):
+        kept = [compound_ref]
+    if not kept:
+        kept = sorted({c for sem in u.ksem.get(t, []) for c in u.ksimp.get(sem, [])
+                       if c != t and in_dataset(c) and t in u.ktrad.get(c, [])}, key=sort_key)
     if kept:
         ref, resolved = kept, True
     else:

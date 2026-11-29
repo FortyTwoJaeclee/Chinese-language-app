@@ -71,7 +71,9 @@ def is_complete(w: Dict[str, Any]) -> bool:
 
 def cmd_build(args) -> int:
     try:
-        ko = read_json(args.ko_loc) if args.ko_loc else {}
+        ko = {}
+        for path in args.ko_loc:
+            ko.update(read_json(path))
         master = build_master(args.data_dir, ko)
     except (WordsBuildError, FileNotFoundError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
@@ -173,18 +175,19 @@ def cmd_split(args) -> int:
             plans = [p for p in K.word_chunk_plan(True) if p["hsk_band"] == band]
             half = (len(recs) + 1) // 2
             payloads = [(plans[0], chunk_payload(plans[0], recs[:half])), (plans[1], chunk_payload(plans[1], recs[half:]))]
+        oversized = [plan["key"] for plan, payload in payloads
+                     if len(dumps(payload).encode("utf-8")) > args.max_chunk_bytes]
+        if oversized:
+            print(f"ERROR: word chunks {oversized} exceed {args.max_chunk_bytes:,} bytes")
+            errors += 1
+            continue
         for plan, payload in payloads:
-            size = len(dumps(payload).encode("utf-8"))
-            if size > args.max_chunk_bytes:
-                print(f"ERROR: word chunk {plan['key']} is {size:,} bytes > {args.max_chunk_bytes:,}")
-                errors += 1
-                continue
             n = write_json_atomic(args.pwa_dir / plan["file"], payload)
             written.append((plan["key"], plan["file"], n))
-        if len(payloads) == 2:
-            stale = args.pwa_dir / "words" / "words_level_7_9.json"
-            if stale.exists():
-                stale.unlink()
+        if band == "7-9":
+            for old in K.word_chunk_plan(len(payloads) == 1):
+                if old["hsk_band"] == band:
+                    (args.pwa_dir / old["file"]).unlink(missing_ok=True)
     for key, file, n in written:
         print(f"  wrote {key:12s} {file} ({n:,} bytes)")
     for band, why in skipped:
@@ -204,7 +207,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     b = sub.add_parser("build")
     b.add_argument("--data-dir", type=Path, default=Path("raw_data"))
     b.add_argument("--out", type=Path, default=Path("dist/words_master.json"))
-    b.add_argument("--ko-loc", type=Path, default=None, help="merged words localization (dist/words_ko_loc.json)")
+    b.add_argument("--ko-loc", type=Path, nargs="+", default=[], help="word translations, later files take precedence")
     e = sub.add_parser("export-batches")
     e.add_argument("--master", type=Path, default=Path("dist/words_master.json"))
     e.add_argument("--out-dir", type=Path, default=Path("batches/words"))

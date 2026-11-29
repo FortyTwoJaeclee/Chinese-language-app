@@ -39,7 +39,7 @@ DRK_URL = "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/
 MMAH_BASE = "https://raw.githubusercontent.com/skishore/makemeahanzi/master/"
 AUDIO_REL = f"HSK-3.0/{SSOT_DIRNAME}/Audio"
 
-SSOT_SUBDIRS = ("HSK Hanzi", "HSK Handwritten", "HSK Words", "Anki xiehanzi")
+SSOT_SUBDIRS = ("HSK Hanzi", "HSK Handwritten", "HSK Words", "HSK Words/temp", "Anki xiehanzi")
 
 
 def tracked_files(data_dir: Path) -> List[str]:

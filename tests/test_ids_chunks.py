@@ -12,7 +12,7 @@ def test_real_chunk_plan_sizes_and_names():
     assert [c["count"] for c in plan[:6]] == [246, 125, 284, 441, 431, 413]
     assert [c["count"] for c in plan[6:9]] == [400, 400, 348]
     assert [c["count"] for c in plan[9:18]] == [500] * 8 + [384]
-    assert [c["count"] for c in plan[18:]] == [500] * 4 + [102]
+    assert [c["count"] for c in plan[18:]] == [430] * 4 + [382]
     assert plan[0]["file"] == "data/hsk_level_1.json" and plan[6]["file"] == "data/hsk_level_7_9_part1.json"
     assert plan[9]["key"] == "ext_p01" and plan[17]["file"] == "data/ext_simp_part09.json"
     assert plan[-1]["key"] == "trad_p05" and plan[-1]["file"] == "data/trad_only_part05.json"

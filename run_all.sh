@@ -25,24 +25,20 @@ if ! "$PY" scripts/fetch_sources.py --verify-only; then
   "$PY" scripts/fetch_sources.py
 fi
 
-echo "=== [3/9] Extract existing HSK 1-6 Korean localization ==="
-if [ ! -f dist/ko_loc_level1.json ]; then
-  "$PY" scripts/extract_existing_ko.py --git-rev 93b7d07 --in-dir pwa/data --out-dir dist
-fi
+echo "=== [3/9] Recover published translations ==="
+"$PY" scripts/extract_existing_ko.py --catalog pwa/data/catalog.json --out-dir dist/published
 
 echo "=== [4/9] Hanzi ETL build + split ==="
 shopt -s nullglob
-KO_LOC=(dist/ko_loc_*.json)
+KO_LOC=(dist/published/hanzi.json dist/ko_loc_*.json)
 "$PY" scripts/etl_pipeline.py build --data-dir raw_data --ko-loc "${KO_LOC[@]}" --out dist/master_all.json
-"$PY" scripts/etl_pipeline.py split --master dist/master_all.json --pwa-dir pwa
+"$PY" scripts/etl_pipeline.py split --master dist/master_all.json --pwa-dir pwa --require-complete
 
 echo "=== [5/9] Words build + split ==="
-if [ -f dist/words_ko_loc.json ]; then
-  "$PY" scripts/build_words.py build --data-dir raw_data --ko-loc dist/words_ko_loc.json --out dist/words_master.json
-else
-  "$PY" scripts/build_words.py build --data-dir raw_data --out dist/words_master.json
-fi
-"$PY" scripts/build_words.py split --master dist/words_master.json --pwa-dir pwa
+WORD_LOC=(dist/published/words.json)
+if [ -f dist/words_ko_loc.json ]; then WORD_LOC+=(dist/words_ko_loc.json); fi
+"$PY" scripts/build_words.py build --data-dir raw_data --ko-loc "${WORD_LOC[@]}" --out dist/words_master.json
+"$PY" scripts/build_words.py split --master dist/words_master.json --pwa-dir pwa --require-complete
 
 echo "=== [6/9] Audio ==="
 if [ "$WITH_AUDIO" = 1 ]; then
@@ -56,10 +52,11 @@ echo "=== [7/9] Catalog + search indexes ==="
 
 echo "=== [8/9] Unit tests ==="
 "$PY" -m pytest -q
+node --test tests/js/*.test.mjs
 
 echo "=== [9/9] Verifiers ==="
-"$PY" scripts/verify_master.py --catalog pwa/data/catalog.json --data-dir raw_data
-"$PY" scripts/verify_words.py --catalog pwa/data/catalog.json --data-dir raw_data
-"$PY" scripts/verify_pwa.py pwa
+"$PY" scripts/verify_master.py --catalog pwa/data/catalog.json --data-dir raw_data --expect-complete
+"$PY" scripts/verify_words.py --catalog pwa/data/catalog.json --data-dir raw_data --expect-complete
+"$PY" scripts/verify_pwa.py pwa --expect-complete
 
 echo "=== Complete ==="

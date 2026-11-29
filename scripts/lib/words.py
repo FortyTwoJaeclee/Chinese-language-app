@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .constants import BAND_LEVEL, POS_ZH_MAP, SENSE_AUDIO_OVERRIDES
 from .pinyin import pinyin_plain, segment_pinyin
-from .sources import Cedict, cedict_definitions, load_anki, load_ssot_words
+from .sources import Cedict, cedict_definitions, load_anki, load_numbered_senses, load_ssot_words
 
 ENTRY_RE = re.compile(r"^(.+?)(\d*)$")
 BRACKET_GROUP_RE = re.compile(r"（[^）]*）")
@@ -69,6 +69,7 @@ def build_word_entries(
 ) -> List[Dict[str, Any]]:
     """Build unlocalized word entries in SSOT band/line order with ids 1..N."""
     raw = load_ssot_words(data_dir)
+    numbered = load_numbered_senses(data_dir)
     anki = anki if anki is not None else load_anki(data_dir)
     anki_keys = {k for band in anki.values() for k in band}
     out: List[Dict[str, Any]] = []
@@ -92,7 +93,7 @@ def build_word_entries(
             rows = [(e["levels"][0], c)]
         rows.sort(key=lambda br: BAND_LEVEL[br[0]])
         first = rows[0][1]
-        pinyin = first["pinyin"]
+        pinyin, pos_zh = numbered.get(entry, (first["pinyin"], first.get("pos_zh", "")))
         pinyin_alt: List[str] = []
         for _, r in rows[1:]:
             if r["pinyin"] and r["pinyin"] != pinyin and r["pinyin"] not in pinyin_alt:
@@ -124,8 +125,8 @@ def build_word_entries(
             "hsk_level": BAND_LEVEL[band],
             "hsk_band": band,
             "levels": list(e["levels"]),
-            "pos": parse_pos_zh(first.get("pos_zh", "")),
-            "pos_zh": first.get("pos_zh", ""),
+            "pos": parse_pos_zh(pos_zh),
+            "pos_zh": pos_zh,
             "meanings_en": meanings_en,
             "chars": list(word),
             "audio_key": audio_key_for(word, pinyin),

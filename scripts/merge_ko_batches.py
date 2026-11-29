@@ -13,6 +13,7 @@ The words set should be written to ``dist/words_ko_loc.json`` so the hanzi glob
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -21,7 +22,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lib.io import write_json_atomic  # noqa: E402
+from lib.io import dumps, write_json_atomic  # noqa: E402
 from lib.loc_validate import validate_hanzi_loc, validate_key_set, validate_words_loc  # noqa: E402
 from lib.schema_check import schema_errors  # noqa: E402
 
@@ -169,23 +170,31 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     merged, dup_errs = merge(rows)
     out = args.out or (Path("dist/words_ko_loc.json") if args.set == "words" else Path(f"dist/ko_loc_{args.set}.json"))
-    write_json_atomic(out, merged)
+    manifest_errors = []
+    if args.strict:
+        items = [item for row in rows for item in row["input"]["items"]]
+        signature = hashlib.sha256(dumps(items).encode("utf-8")).hexdigest()
+        if (manifest.get("set") != args.set or manifest.get("batch_total") != len(rows)
+                or manifest.get("item_count") != len(items) or manifest.get("items_sha256") != signature
+                or [row["batch_no"] for row in rows] != list(range(1, len(rows) + 1))):
+            manifest_errors.append("batch inputs differ from the exported manifest")
     report = {
-        "set": args.set, **status, "duplicates": dup_errs, "merged": len(merged),
+        "set": args.set, **status, "duplicates": dup_errs, "manifest_errors": manifest_errors, "merged": len(merged),
         "invalid_details": {f"{r['batch_no']:03d}": r["errors"][:50] for r in rows if r["status"] == "invalid"},
         "examples_source_none": [it["char"] for r in rows if args.set != "words"
                                  for it in r["input"]["items"] if it.get("examples_source") == "none"],
     }
     write_json_atomic(args.report or Path(f"dist/merge_report_{args.set}.json"), report, minify=False)
-    print(f"Merged {len(merged)} entries from {len(status['done'])} batches -> {out} "
-          f"({len(status['invalid'])} invalid, {len(status['pending'])} pending, {len(dup_errs)} duplicate keys)")
-    if dup_errs:
-        for e in dup_errs[:20]:
+    if dup_errs or manifest_errors:
+        for e in (dup_errs + manifest_errors)[:20]:
             print(" -", e)
         return 1
     if args.strict and (status["invalid"] or status["pending"]):
         print("ERROR: --strict and some batches are invalid or pending")
         return 1
+    write_json_atomic(out, merged)
+    print(f"Merged {len(merged)} entries from {len(status['done'])} batches -> {out} "
+          f"({len(status['invalid'])} invalid, {len(status['pending'])} pending)")
     return 0
 
 

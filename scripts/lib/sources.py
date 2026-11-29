@@ -90,6 +90,17 @@ _LI_RE = re.compile(r"<li>(.*?)</li>", re.S)
 _TAG_RE = re.compile(r"<[^>]+>")
 
 
+def load_numbered_senses(data_dir: Path) -> Dict[str, Tuple[str, str]]:
+    """Read the 2025 syllabus rows before Anki collapsed numbered homographs."""
+    rows = {}
+    for path in sorted((ssot_root(data_dir) / "HSK Words" / "temp").glob("HSK_Level_*_words.txt")):
+        for line in read_lines_utf8(path):
+            cols = line.split("\t")
+            if len(cols) >= 5 and re.search(r"[0-9]$", cols[2]):
+                rows[cols[2]] = (cols[3], cols[4])
+    return rows
+
+
 def parse_anki_meanings(html_text: str) -> List[str]:
     out = []
     for m in _LI_RE.findall(html_text or ""):
@@ -182,6 +193,7 @@ def load_drkameleon(data_dir: Path) -> Tuple[Dict[str, List[Dict[str, Any]]], Di
 class Cedict:
     by_simp: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     t2s: Dict[str, List[str]] = field(default_factory=dict)  # single traditional char → simplified chars
+    compound_t2s: Dict[str, str] = field(default_factory=dict)
     by_trad_char: Dict[str, List[str]] = field(default_factory=dict)  # trad char → simplified words containing it
 
 
@@ -195,6 +207,7 @@ def load_cedict(data_dir: Path) -> Cedict:
     if not p.exists():
         return c
     data = json.loads(p.read_text(encoding="utf-8"))
+    spellings = {}
     for simp, e in data.items():
         trad = e.get("traditional") or simp
         c.by_simp[simp] = e
@@ -203,9 +216,17 @@ def load_cedict(data_dir: Path) -> Cedict:
             if simp not in lst:
                 lst.append(simp)
         if len(simp) >= 2 and len(trad) == len(simp):
-            for tc, sc in zip(trad, simp):
+            for tc, sc in set(zip(trad, simp)):
                 if tc != sc:
+                    counts = spellings.setdefault(tc, {})
+                    counts[sc] = counts.get(sc, 0) + 1
                     c.by_trad_char.setdefault(tc, []).append(simp)
+    # Infer a missing headword only from two distinct compounds which agree.
+    for tc, counts in spellings.items():
+        if len(counts) == 1:
+            sc, count = next(iter(counts.items()))
+            if count >= 2:
+                c.compound_t2s[tc] = sc
     return c
 
 

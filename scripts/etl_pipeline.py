@@ -123,7 +123,8 @@ def build_master(
     ids: Dict[str, int] = {}
     for c in cats["hsk"] + ext_sorted:
         ids[c] = len(ids) + 1
-    resolved = {t: resolve_simplified_ref(t, u, cedict.t2s, in_simp_dataset, sort_key_simp) for t in cats["traditional_only"]}
+    resolved = {t: resolve_simplified_ref(t, u, cedict.t2s, in_simp_dataset, sort_key_simp,
+                                         cedict.compound_t2s.get(t)) for t in cats["traditional_only"]}
     trad_sorted = sorted(
         cats["traditional_only"],
         key=lambda t: (min([ids[r] for r in resolved[t]["simplified_ref"] if r in ids] or [INF]), ord(t)),

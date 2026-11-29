@@ -76,3 +76,10 @@ def test_words_loc():
     assert validate_words_loc(item, {"meanings_ko": ["a bit"], "usage_note_ko": None})
     assert validate_words_loc(item, {"meanings_ko": ["조금"]})
     assert validate_words_loc(item, {"meanings_ko": ["조금"] * 9, "usage_note_ko": None})
+
+
+def test_attested_shared_spelling_requires_the_exact_pair():
+    from lib.loc_validate import validate_example
+    example = {"word": "玛瑙", "trad_word": "瑪瑙", "pinyin": "mǎnǎo", "meaning_ko": "마노"}
+    assert validate_example(example, "瑙", "traditional_only", "test", {"瑙"}) == []
+    assert validate_example(dict(example, word="瑪瑙"), "瑙", "traditional_only", "test", {"瑙"})

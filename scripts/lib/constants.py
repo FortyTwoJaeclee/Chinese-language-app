@@ -79,7 +79,7 @@ def _chunk_plan() -> List[Dict]:
         plan.append({
             "key": f"trad_p{p:02d}", "file": f"data/trad_only_part{p:02d}.json", "category": "traditional_only",
             "hsk_level": None, "hsk_band": None, "part": p, "parts": 5,
-            "count": 500 if p < 5 else 102, "label_ko": f"번체 전용 파트 {p}/5",
+            "count": 430 if p < 5 else TOTAL_TRAD_ONLY - 4 * 430, "label_ko": f"번체 전용 파트 {p}/5",
         })
     first = 1
     for c in plan:

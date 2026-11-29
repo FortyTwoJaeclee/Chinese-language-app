@@ -161,16 +161,26 @@ def check_data(pwa: Path, errs: List[str], warns: List[str], expect_complete: bo
     for c in cat["word_chunks"]:
         for w in read_json(pwa / c["file"]).get("words", []) if (pwa / c["file"]).exists() else []:
             needed.setdefault(w["audio_key"], w["pinyin"])
-    for k in needed:
+    for k in needed.keys() - items.keys():
+        errs.append(f"AUDIO: {k} not in audio/index.json items")
+    if expect_complete and items.keys() - needed.keys():
+        errs.append(f"AUDIO: {len(items.keys() - needed.keys())} indexed keys have no learning entry")
+    total_bytes = 0
+    for k in items:
         p = pwa / "audio" / audio_filename(k)
-        if k not in items:
-            errs.append(f"AUDIO: {k} not in audio/index.json items")
-        elif not p.exists() or p.stat().st_size < K.AUDIO_MIN_BYTES:
+        size = p.stat().st_size if p.is_file() else 0
+        total_bytes += size
+        if size < K.AUDIO_MIN_BYTES:
             errs.append(f"AUDIO: {audio_filename(k)} missing or < {K.AUDIO_MIN_BYTES} bytes")
+    native = sum(value == "n" for value in items.values())
+    for field, actual in (("count", len(items)), ("total_bytes", total_bytes),
+                          ("native", native), ("tts", len(items) - native)):
+        if idx.get(field) != actual:
+            errs.append(f"AUDIO: index.{field}={idx.get(field)} differs from actual {actual}")
     on_disk = {p.name for p in (pwa / "audio").glob("cmn-*.mp3")}
     orphans = on_disk - {audio_filename(k) for k in items}
     if orphans:
-        warns.append(f"AUDIO: {len(orphans)} orphan MP3 files")
+        (errs if expect_complete else warns).append(f"AUDIO: {len(orphans)} orphan MP3 files")
     if not skip_hash:
         groups: Dict[str, List[str]] = {}
         for k in items:

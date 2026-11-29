@@ -79,6 +79,34 @@ test('sw.js registers install/activate/fetch and declares CACHE_NAME v6', () => 
   assert.ok(SRC.includes('206') && SRC.includes('Content-Range'));
 });
 
+test('visiting the source notices preserves the offline app entry point', async () => {
+  const { ctx, listeners } = loadSw();
+  const pages = new Map();
+  const requestKey = (req) => typeof req === 'string' ? req : req.url;
+  ctx.caches = {
+    open: async () => ({ put: (req, body) => pages.set(requestKey(req), body) }),
+    match: async (req) => pages.get(requestKey(req)),
+  };
+  ctx.fetch = async (req) => ({ status: 200, type: 'basic', clone: () => req.url });
+  async function navigate(path) {
+    const work = [];
+    let response;
+    listeners.fetch({
+      request: { method: 'GET', mode: 'navigate', url: 'https://example.org/app/' + path },
+      respondWith: (promise) => { response = promise; },
+      waitUntil: (promise) => work.push(promise),
+    });
+    const result = await response;
+    await Promise.all(work);
+    return result;
+  }
+  await navigate('');
+  await navigate('notices/index.html');
+  ctx.fetch = async () => { throw new Error('offline'); };
+  assert.equal(await navigate('index.html'), 'https://example.org/app/');
+  assert.equal(await navigate('notices/index.html'), 'https://example.org/app/notices/index.html');
+});
+
 test('ASSETS is set-equal to required files ∪ css/* ∪ js/* on disk', () => {
   const { ctx } = loadSw();
   const expected = new Set(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',

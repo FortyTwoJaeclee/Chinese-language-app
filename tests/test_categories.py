@@ -50,6 +50,12 @@ def test_resolve_unresolved_case():
     assert r["simplified_ref"] == ["X"] and r["simplified_ref_resolved"] is False
 
 
+def test_direct_spelling_takes_precedence_over_semantic_relative():
+    u = Unihan(ksimp={"簫": ["箫"], "燒": ["烧"]}, ksem={"簫": ["燒"]})
+    r = resolve_simplified_ref("簫", u, {}, lambda c: c in {"烧", "箫"}, _key)
+    assert r["simplified_ref"] == ["箫"]
+
+
 def test_ordering(mini_master):
     recs = mini_master["characters"]
     cats = [r["category"] for r in recs]
