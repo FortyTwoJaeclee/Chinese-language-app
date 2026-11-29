@@ -1,0 +1,7 @@
+raw_data/
+dist/
+batches/
+.venv/
+__pycache__/
+*.pyc
+inspect.txt

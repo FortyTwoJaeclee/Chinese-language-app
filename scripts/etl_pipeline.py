@@ -241,6 +241,60 @@ def load_drkameleon_index(complete_json_path: Path) -> Dict[str, List[Dict[str, 
     return char_to_words
 
 
+def load_ssot_hsk2025(
+    hsk_root: Path, levels: List[int]
+) -> List[Dict[str, Any]]:
+    """
+    Load Single Source of Truth (SSOT) character & handwritten lists strictly from
+    raw_data/HSK-3.0/New HSK (2025)/.
+    Never reads New HSK (2021) or drkameleon level tags.
+    """
+    base_2025 = hsk_root / "New HSK (2025)"
+    hanzi_dir = base_2025 / "HSK Hanzi"
+    hw_dir = base_2025 / "HSK Handwritten"
+
+    # Load handwritten set for requested levels
+    handwritten_set: set[str] = set()
+    hw_files: List[Path] = []
+    if any(lvl in (1, 2) for lvl in levels):
+        hw_files.append(hw_dir / "HSK_Level_1-2_handwritten.txt")
+    for lvl in levels:
+        if lvl in (3, 4, 5, 6):
+            hw_files.append(hw_dir / f"HSK_Level_{lvl}_handwritten.txt")
+    if any(lvl >= 7 for lvl in levels):
+        hw_files.append(hw_dir / "HSK_Level_7-9_handwritten.txt")
+
+    for p in hw_files:
+        if not p.exists():
+            raise FileNotFoundError(f"Missing New HSK (2025) handwritten file: {p}")
+        for line in p.read_text(encoding="utf-8").splitlines():
+            ch = line.strip().lstrip("\ufeff")
+            if len(ch) == 1:
+                handwritten_set.add(ch)
+
+    ssot_chars: List[Dict[str, Any]] = []
+    seen: set[str] = set()
+    for lvl in sorted(set(levels)):
+        if lvl in (1, 2, 3, 4, 5, 6):
+            p = hanzi_dir / f"HSK_Level_{lvl}_hanzi.txt"
+        else:
+            p = hanzi_dir / "HSK_Level_7-9_hanzi.txt"
+        if not p.exists():
+            raise FileNotFoundError(f"Missing New HSK (2025) hanzi file: {p}")
+        for line in p.read_text(encoding="utf-8").splitlines():
+            ch = line.strip().lstrip("\ufeff")
+            if len(ch) != 1 or ch in seen:
+                continue
+            seen.add(ch)
+            ssot_chars.append({
+                "char": ch,
+                "hsk_level": lvl,
+                "is_handwritten": ch in handwritten_set,
+            })
+
+    return ssot_chars
+
+
 def build_master_skeleton(
     ssot_chars: List[Dict[str, Any]],
     graphics: Dict[str, Any],
@@ -285,8 +339,11 @@ def build_master_skeleton(
                 "distinction_note_ko": t_loc.get("distinction_note_ko"),
             })
 
-        # Select top 3 multi-character example words from drkameleon
-        candidates = [w for w in word_index.get(ch, []) if len(w["word"]) >= 2][:3]
+        # Select top 3 multi-character example words from drkameleon (fallback to single-char)
+        all_words = word_index.get(ch, [])
+        candidates = [w for w in all_words if len(w["word"]) >= 2][:3]
+        if not candidates and all_words:
+            candidates = all_words[:1]
         if "examples" in loc:
             examples_out = loc["examples"]
         else:
@@ -300,6 +357,16 @@ def build_master_skeleton(
                 for w in candidates
             ]
 
+        freq_rank = item.get("frequency_rank")
+        if freq_rank is None and all_words:
+            single = [w["frequency"] for w in all_words if w["word"] == ch and w["frequency"] < 999999]
+            if single:
+                freq_rank = int(min(single))
+            else:
+                valid = [w["frequency"] for w in all_words if w["frequency"] < 999999]
+                if valid:
+                    freq_rank = int(min(valid))
+
         readings_out = loc.get("readings") or [
             {
                 "pinyin": py,
@@ -312,12 +379,12 @@ def build_master_skeleton(
         ]
 
         records.append({
-            "id": idx,
+            "id": len(records) + 1,
             "char": ch,
             "codepoint": f"U+{ord(ch):04X}",
             "hsk_level": int(item["hsk_level"]),
             "is_handwritten": bool(item.get("is_handwritten", False)),
-            "frequency_rank": item.get("frequency_rank"),
+            "frequency_rank": freq_rank,
             "radical": d_info.get("radical") or item.get("radical") or ch,
             "stroke_count": len(norm_strokes) if norm_strokes else int(item.get("stroke_count", 0)),
             "is_polyphone": len(readings_out) > 1,
@@ -384,10 +451,98 @@ def export_localization_batches(master: Dict[str, Any], out_dir: Path, batch_siz
     return created
 
 
+def load_ko_localizations(paths: Optional[List[Path]]) -> Dict[str, Any]:
+    """Merge one or more Korean localization JSON dictionaries keyed by simplified char."""
+    merged: Dict[str, Any] = {}
+    if not paths:
+        return merged
+    for p in paths:
+        if not p.exists():
+            raise FileNotFoundError(f"Missing localization file: {p}")
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError(f"Localization file {p} must be a JSON object keyed by char.")
+        merged.update(data)
+    return merged
+
+
+def print_summary(master: Dict[str, Any], out_path: Path) -> None:
+    chars = master["characters"]
+    by_level: Dict[int, Dict[str, int]] = {}
+    svg_missing_list: List[str] = []
+    count_1n = 0
+    count_poly = 0
+
+    for c in chars:
+        lvl = c["hsk_level"]
+        slot = by_level.setdefault(lvl, {"total": 0, "handwritten": 0})
+        slot["total"] += 1
+        if c["is_handwritten"]:
+            slot["handwritten"] += 1
+        if c["qa_flags"]["svg_missing"]:
+            svg_missing_list.append(c["char"])
+        if c["qa_flags"]["has_1_to_n_traditional"]:
+            count_1n += 1
+        if c["is_polyphone"]:
+            count_poly += 1
+
+    size_bytes = out_path.stat().st_size if out_path.exists() else 0
+    print("=== ETL Summary ===")
+    for lvl in sorted(by_level):
+        s = by_level[lvl]
+        print(f"  HSK {lvl}: {s['total']} chars (is_handwritten={s['handwritten']})")
+    print(f"  Total: {len(chars)} chars")
+    print(f"  svg_missing ({len(svg_missing_list)}): {svg_missing_list}")
+    print(f"  has_1_to_n_traditional: {count_1n}")
+    print(f"  is_polyphone: {count_poly}")
+    print(f"  Output: {out_path} ({size_bytes:,} bytes / {size_bytes / (1024 * 1024):.2f} MB)")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="HSK 3.0 (2025) Dual-Target ETL Pipeline")
     parser.add_argument("--data-dir", type=Path, default=Path("./raw_data"))
-    parser.add_argument("--out", type=Path, default=Path("./master_hsk30_2025.json"))
+    parser.add_argument("--out", type=Path, default=Path("./dist/master_hsk30_2025_raw.json"))
+    parser.add_argument("--levels", type=int, nargs="+", default=[1, 2, 3, 4, 5, 6])
+    parser.add_argument("--minify", action="store_true", help="Write compact minified JSON")
+    parser.add_argument("--export-batches", type=Path, default=None, help="Export localization batches to directory")
+    parser.add_argument("--batch-size", type=int, default=50)
+    parser.add_argument("--ko-loc", type=Path, nargs="*", default=None, help="Korean localization JSON file(s) to merge")
     args = parser.parse_args()
-    print(f"Configured data-dir={args.data_dir}, out={args.out}")
-    print("Import functions or place raw open-source datasets in --data-dir to run full ETL.")
+
+    ssot_chars = load_ssot_hsk2025(args.data_dir / "HSK-3.0", args.levels)
+    graphics, mmah_dict = load_makemeahanzi(
+        args.data_dir / "makemeahanzi" / "graphics.txt",
+        args.data_dir / "makemeahanzi" / "dictionary.txt",
+    )
+    khangul_map = parse_unihan_readings(args.data_dir / "unihan" / "Unihan_Readings.txt")
+    trad_map = parse_unihan_variants(args.data_dir / "unihan" / "Unihan_Variants.txt")
+    word_index = load_drkameleon_index(args.data_dir / "drkameleon" / "complete.json")
+    ko_loc = load_ko_localizations(args.ko_loc)
+
+    master = build_master_skeleton(
+        ssot_chars=ssot_chars,
+        graphics=graphics,
+        mmah_dict=mmah_dict,
+        khangul_map=khangul_map,
+        trad_map=trad_map,
+        word_index=word_index,
+        ko_localization=ko_loc,
+    )
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    if args.minify:
+        args.out.write_text(
+            json.dumps(master, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+    else:
+        args.out.write_text(
+            json.dumps(master, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+    print_summary(master, args.out)
+
+    if args.export_batches is not None:
+        created = export_localization_batches(master, args.export_batches, batch_size=args.batch_size)
+        print(f"  Exported {len(created)} batch files to {args.export_batches}")

@@ -514,18 +514,91 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. Load Master JSON (./master_hsk30_2025_sample.json or user-loaded file)
+    // 3. Split-Level Master JSON Loader (./data/hsk_level_{1..6}.json)
     // -----------------------------------------------------------------------
-    async function loadDefaultDataset() {
+    const SPLIT_LEVELS = [1, 2, 3, 4, 5, 6];
+    const LEVEL_COUNTS = { 1: 246, 2: 125, 3: 284, 4: 441, 5: 431, 6: 413 };
+    const loadedLevels = new Map();
+    let isManualDataset = false;
+    let audioAvailableSet = new Set();
+    let currentAudio = null;
+
+    async function loadAudioIndex() {
       try {
-        const res = await fetch('./master_hsk30_2025_sample.json');
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        initDataset(json);
+        const res = await fetch('./audio/index.json');
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list)) audioAvailableSet = new Set(list);
+        }
+      } catch (_) {}
+    }
+
+    async function fetchLevel(lvl) {
+      if (loadedLevels.has(lvl)) return loadedLevels.get(lvl);
+      const res = await fetch(`./data/hsk_level_${lvl}.json`);
+      if (!res.ok) throw new Error(`HSK ${lvl}급 데이터 로드 실패 (HTTP ${res.status})`);
+      const json = await res.json();
+      if (!json || !Array.isArray(json.characters)) {
+        throw new Error(`HSK ${lvl}급 JSON 형식이 올바르지 않습니다.`);
+      }
+      loadedLevels.set(lvl, json.characters);
+      return json.characters;
+    }
+
+    function rebuildSplitMasterData() {
+      const merged = [];
+      for (const lvl of SPLIT_LEVELS) {
+        if (loadedLevels.has(lvl)) merged.push(...loadedLevels.get(lvl));
+      }
+      masterData = {
+        meta: { hsk_standard: 'HSK 3.0 (2025)' },
+        characters: merged,
+      };
+      const loadedLabel = [...loadedLevels.keys()].sort((a, b) => a - b).join(',');
+      document.getElementById('datasetMeta').textContent =
+        `HSK 3.0 (2025) · ${merged.length}자 로드 (${loadedLabel}급)`;
+      updateProgressUI();
+    }
+
+    async function loadDefaultDataset() {
+      isManualDataset = false;
+      const lvlSel = document.getElementById('levelFilter');
+      lvlSel.innerHTML =
+        SPLIT_LEVELS.map(l => `<option value="${l}">HSK ${l}급 (${LEVEL_COUNTS[l]}자)</option>`).join('') +
+        '<option value="all">전체 1~6급 (1,940자)</option>';
+      lvlSel.value = '1';
+
+      loadAudioIndex();
+      try {
+        setFeedback('HSK 1급 데이터를 불러오는 중...', '');
+        await fetchLevel(1);
+        rebuildSplitMasterData();
+        applyFilters(true);
       } catch (err) {
         document.getElementById('datasetMeta').textContent = 'JSON 수동 로드 필요';
-        setFeedback('로컬 file:// 환경이거나 JSON을 찾을 수 없습니다. 상단 [JSON 불러오기]로 master_hsk30_2025_sample.json을 열어주세요.', 'err');
+        setFeedback('로컬 file:// 환경이거나 JSON을 찾을 수 없습니다. 상단 [JSON 불러오기]로 master_hsk30_2025 JSON을 열어주세요.', 'err');
       }
+    }
+
+    async function handleLevelChange() {
+      if (isManualDataset) {
+        applyFilters(true);
+        return;
+      }
+      const val = document.getElementById('levelFilter').value;
+      const needed = val === 'all' ? SPLIT_LEVELS : [Number(val)];
+      const missing = needed.filter(l => !loadedLevels.has(l));
+      if (missing.length) {
+        setFeedback(`HSK ${missing.join(', ')}급 데이터를 불러오는 중...`, '');
+        try {
+          await Promise.all(missing.map(l => fetchLevel(l)));
+          rebuildSplitMasterData();
+        } catch (err) {
+          setFeedback(err.message, 'err');
+          return;
+        }
+      }
+      applyFilters(true);
     }
 
     function initDataset(json) {
@@ -533,6 +606,7 @@
         setFeedback('유효한 master_hsk30_2025.json 형식이 아닙니다.', 'err');
         return;
       }
+      isManualDataset = true;
       masterData = json;
       const meta = json.meta || {};
       document.getElementById('datasetMeta').textContent =
@@ -608,7 +682,7 @@
       });
     }
 
-    document.getElementById('levelFilter').addEventListener('change', () => applyFilters(true));
+    document.getElementById('levelFilter').addEventListener('change', handleLevelChange);
     document.getElementById('modeFilter').addEventListener('change', () => applyFilters(true));
 
     // -----------------------------------------------------------------------
@@ -972,14 +1046,67 @@
       renderBoardSvg();
     }
 
-    function speakCurrent() {
-      const c = filteredChars[currentIdx];
-      if (!c || !('speechSynthesis' in window)) return;
+    let cachedZhVoice = null;
+    function pickChineseVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return cachedZhVoice;
+      const norm = (v) => (v.lang || '').toLowerCase().replace('_', '-');
+      const match =
+        voices.find(v => norm(v) === 'zh-cn') ||
+        voices.find(v => norm(v).startsWith('zh-hans')) ||
+        voices.find(v => norm(v) === 'zh-sg') ||
+        voices.find(v => norm(v).startsWith('zh-tw')) ||
+        voices.find(v => norm(v).startsWith('zh'));
+      if (match) cachedZhVoice = match;
+      return cachedZhVoice;
+    }
+
+    if ('speechSynthesis' in window) {
+      pickChineseVoice();
+      window.speechSynthesis.onvoiceschanged = () => { pickChineseVoice(); };
+    }
+
+    function speakWithZhTts(ch) {
+      if (!('speechSynthesis' in window)) {
+        setFeedback('이 브라우저에서는 음성 합성을 지원하지 않습니다.', 'err');
+        return;
+      }
+      const zhVoice = pickChineseVoice();
+      if (!zhVoice) {
+        setFeedback(
+          '원어민 음원이 없는 글자이며 기기에 중국어(zh-CN) TTS 음성이 없습니다. 설정 > 텍스트 읽어주기(TTS)에서 중국어(중국) 음성을 설치해 주세요.',
+          'err'
+        );
+        return;
+      }
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(c.char);
-      utter.lang = 'zh-CN';
+      const utter = new SpeechSynthesisUtterance(ch);
+      utter.voice = zhVoice;
+      utter.lang = zhVoice.lang || 'zh-CN';
       utter.rate = 0.85;
       window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrent() {
+      const c = filteredChars[currentIdx];
+      if (!c) return;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (audioAvailableSet.has(c.char)) {
+        const audio = new Audio(`./audio/cmn-${encodeURIComponent(c.char)}.mp3`);
+        currentAudio = audio;
+        audio.play().catch(() => {
+          speakWithZhTts(c.char);
+        });
+        return;
+      }
+      speakWithZhTts(c.char);
     }
 
     document.getElementById('btnSpen').addEventListener('click', (e) => {

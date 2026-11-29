@@ -25,7 +25,20 @@ def read_png_size(path: Path) -> tuple[int, int]:
 def verify_pwa(pwa_dir: Path) -> list[str]:
     errors: list[str] = []
 
-    required = ["index.html", "manifest.json", "sw.js", "icon-192.png", "icon-512.png", "master_hsk30_2025_sample.json"]
+    required = [
+        "index.html",
+        "manifest.json",
+        "sw.js",
+        "icon-192.png",
+        "icon-512.png",
+        "audio/index.json",
+        "data/hsk_level_1.json",
+        "data/hsk_level_2.json",
+        "data/hsk_level_3.json",
+        "data/hsk_level_4.json",
+        "data/hsk_level_5.json",
+        "data/hsk_level_6.json",
+    ]
     for name in required:
         if not (pwa_dir / name).exists():
             errors.append(f"MISSING: {pwa_dir / name}")

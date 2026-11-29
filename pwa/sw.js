@@ -1,9 +1,10 @@
-const CACHE_NAME = 'hsk30-hanzi-pwa-v2';
+const CACHE_NAME = 'hsk30-hanzi-pwa-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './master_hsk30_2025_sample.json',
+  './data/hsk_level_1.json',
+  './audio/index.json',
   './icon-192.png',
   './icon-512.png',
 ];

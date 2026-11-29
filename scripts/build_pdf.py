@@ -21,6 +21,8 @@ import argparse
 import html
 import json
 import math
+import shutil
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List
@@ -363,23 +365,56 @@ def build_pdfs(
     if html_only:
         return outputs
 
-    from playwright.sync_api import sync_playwright
+    try:
+        from playwright.sync_api import sync_playwright
+        has_playwright = True
+    except ImportError:
+        has_playwright = False
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page()
+    if has_playwright:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page()
+            for lvl, html_path in html_files:
+                pdf_path = html_path.with_suffix(".pdf")
+                page.goto(html_path.resolve().as_uri(), wait_until="networkidle")
+                page.pdf(
+                    path=str(pdf_path),
+                    format="A4",
+                    print_background=True,
+                    prefer_css_page_size=True,
+                )
+                outputs.append(pdf_path)
+                print(f"[PDF] Generated {pdf_path} (via Playwright)")
+            browser.close()
+    else:
+        chromium_bin = (
+            shutil.which("chromium-browser")
+            or shutil.which("chromium")
+            or shutil.which("google-chrome")
+        )
+        if not chromium_bin:
+            raise RuntimeError(
+                "Neither Python 'playwright' nor system Chromium ('chromium-browser'/'chromium'/'google-chrome') is available."
+            )
         for lvl, html_path in html_files:
             pdf_path = html_path.with_suffix(".pdf")
-            page.goto(html_path.resolve().as_uri(), wait_until="networkidle")
-            page.pdf(
-                path=str(pdf_path),
-                format="A4",
-                print_background=True,
-                prefer_css_page_size=True,
+            subprocess.run(
+                [
+                    chromium_bin,
+                    "--headless",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--print-to-pdf-no-header",
+                    f"--print-to-pdf={pdf_path.resolve()}",
+                    html_path.resolve().as_uri(),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
             )
             outputs.append(pdf_path)
-            print(f"[PDF] Generated {pdf_path}")
-        browser.close()
+            print(f"[PDF] Generated {pdf_path} (via {Path(chromium_bin).name})")
 
     return outputs
 
